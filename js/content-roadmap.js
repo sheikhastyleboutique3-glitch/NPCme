@@ -10,6 +10,7 @@ window.NPCME_ROADMAP = [
       { s: "done", en: "Whitepaper draft v0.1, roadmap page, Join & Build hub", ar: "مسودة الورقة البيضاء ٠٫١ وصفحة خارطة الطريق ومركز الانضمام" },
       { s: "done", en: "NPC Cards v1: 9 cards, 4 tiers with transformations, daily pack, 4 card games, 3 add-ons", ar: "بطاقات NPC الإصدار ١: ٩ بطاقات و٤ مستويات بتحولات وحزمة يومية و٤ ألعاب و٣ إضافات" },
       { s: "done", en: "Cards v2: holo trading-card design, 3-card daily pack, Card Duel battle game vs a 5-agent ladder, sound effects", ar: "البطاقات الإصدار ٢: تصميم بطاقات هولوغرافية وحزمة يومية من ٣ بطاقات ولعبة مبارزة البطاقات ضد ٥ عملاء ومؤثرات صوتية" },
+      { s: "done", en: "NPC Power Clash v2: 10 fighters (world-leader parodies + rival meme-coin animals), skeletal animation, 14 actions, signature specials, ultimates, dynamic camera and impact effects", ar: "صراع القوة الإصدار ٢: ١٠ مقاتلين (محاكاة لقادة عالم وحيوانات عملات ميم منافسة) وحركة هيكلية و١٤ حركة وحركات خاصة وضربات قصوى وكاميرا ديناميكية ومؤثرات اصطدام" },
       { s: "done", en: "Hidden Messages page with sourced cases and the audio Reverse Lab", ar: "صفحة الرسائل الخفية مع حالات موثقة المصادر ومختبر الصوت المعكوس" },
       { s: "active", en: "Fill official links, contract and tokenomics in the config file", ar: "تعبئة الروابط الرسمية والعقد والتوكنوميكس في ملف الإعداد" },
       { s: "planned", en: "Publish the site on a public host and custom domain", ar: "نشر الموقع على استضافة عامة ونطاق خاص" },

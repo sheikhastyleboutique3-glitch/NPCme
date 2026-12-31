@@ -729,3 +729,7 @@ button:disabled{cursor:not-allowed}
 html:not(.rtl) .hero h1{font-size:clamp(36px,6vw,82px)}
 .trailer{padding:8px;overflow:hidden}
 .trailer video{display:block;width:100%;height:auto;border-radius:12px;background:#000}
+.apad{grid-template-columns:repeat(4,52px)}.clpad button{width:52px;height:52px}
+@media(max-width:420px){.apad{grid-template-columns:repeat(4,46px)}.dpad{grid-template-columns:repeat(2,50px)}.clpad button{width:46px;height:46px}}
+.clfac{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--hud);margin-top:6px}
+.clfac .ic{width:16px;height:16px}

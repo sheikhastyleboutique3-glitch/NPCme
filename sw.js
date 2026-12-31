@@ -1,7 +1,7 @@
 /* NPCme service worker: offline support + installable app.
    HTML/JS/CSS: network first (updates show immediately), cached copy when offline.
    Images, fonts, CDN libraries: cache first. Bump VERSION to drop old caches. */
-var VERSION = "npcme-v4.0";
+var VERSION = "npcme-v4.1";
 var CORE = ["./", "index.html", "cards.html", "apps.html", "secrets.html", "roadmap.html", "whitepaper.html", "join.html", "404.html", "game.html", "js/clash.js",
   "css/style.css", "manifest.webmanifest", "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png",
   "js/config.js", "js/sfx.js", "js/i18n.js", "js/i18n-pages.js", "js/i18n-cards.js", "js/icons.js", "js/mascot.js", "js/illustrations.js",

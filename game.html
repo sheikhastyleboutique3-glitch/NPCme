@@ -36,13 +36,16 @@
     <div class="clroster" id="clRoster"></div>
     <h3 class="th" data-icon="swords" data-i18n="cl.opponent">Opponent ladder</h3>
     <div class="ladder" id="clLadder"></div>
+    <h3 class="th" data-icon="bolt" data-i18n="cl.difficulty">Difficulty</h3>
+    <div class="chips" id="clDiff"></div>
     <h3 class="th" data-icon="map" data-i18n="cl.arena">Arena</h3>
     <div class="chips" id="clArenas"></div>
     <div class="row"><button class="btn pri big" id="clFight" type="button" data-icon="bolt" data-i18n="cl.start">Fight</button></div>
     <details class="howto"><summary data-icon="info" data-i18n="cl.controls">Controls</summary>
       <div class="ctlgrid">
         <span><kbd>A</kbd><kbd>D</kbd> <i data-i18n="cl.k.move">move</i></span><span><kbd>W</kbd> <i data-i18n="cl.k.jump">jump</i></span><span><kbd>S</kbd> <i data-i18n="cl.k.block">block</i></span>
-        <span><kbd>J</kbd> <i data-i18n="cl.k.punch">punch (3-hit combo)</i></span><span><kbd>K</kbd> <i data-i18n="cl.k.blast">energy blast</i></span><span><kbd>U</kbd> <i data-i18n="cl.k.charge">hold to charge energy</i></span>
+        <span><kbd>J</kbd> <i data-i18n="cl.k.punch">punch (3-hit combo)</i></span><span><kbd>L</kbd> <i data-i18n="cl.k.kick">kick</i></span><span><kbd>S</kbd>+<kbd>J</kbd> <i data-i18n="cl.k.upper">uppercut launcher</i></span><span><kbd>W</kbd> → <kbd>J</kbd>/<kbd>L</kbd> <i data-i18n="cl.k.air">air dive-kick</i></span>
+        <span><kbd>G</kbd> <i data-i18n="cl.k.grab">throw (breaks blocks)</i></span><span><kbd>Q</kbd> <i data-i18n="cl.k.tele">teleport behind (20 energy)</i></span><span><kbd>E</kbd> <i data-i18n="cl.k.special">signature special (35 energy)</i></span><span><kbd>O</kbd> <i data-i18n="cl.k.ult">while awakened: ultimate (80 energy)</i></span><span><kbd>S</kbd> <i data-i18n="cl.k.parry">tap block right before a hit to parry</i></span><span><kbd>K</kbd> <i data-i18n="cl.k.blast">energy blast</i></span><span><kbd>U</kbd> <i data-i18n="cl.k.charge">hold to charge energy</i></span>
         <span><kbd>I</kbd> <i data-i18n="cl.k.beam">power beam (55 energy)</i></span><span><kbd>O</kbd> <i data-i18n="cl.k.awaken">awaken (full power bar)</i></span><span><kbd>Shift</kbd> <i data-i18n="cl.k.dash">dash</i></span><span><kbd>P</kbd> <i data-i18n="cl.k.pause">pause</i></span>
       </div></details>
   </div>
@@ -50,7 +53,7 @@
     <div class="clcanvas"><canvas id="clCanvas" width="960" height="540" aria-label="NPC Power Clash fight"></canvas></div>
     <div class="clpad" id="clPad">
       <div class="dpad"><button type="button" data-k="left" aria-label="left" data-icon="arrow" class="flipx"></button><button type="button" data-k="up" aria-label="jump" data-icon="vote"></button><button type="button" data-k="right" aria-label="right" data-icon="arrow"></button><button type="button" data-k="block" aria-label="block" data-icon="shield"></button></div>
-      <div class="apad"><button type="button" data-k="punch" aria-label="punch">J</button><button type="button" data-k="blast" aria-label="energy blast" data-icon="bolt"></button><button type="button" data-k="charge" aria-label="charge energy" data-icon="sparkle"></button><button type="button" data-k="beam" aria-label="power beam" data-icon="signal"></button><button type="button" data-k="awaken" aria-label="awaken" data-icon="star"></button><button type="button" data-k="dash" aria-label="dash" data-icon="arrow"></button></div>
+      <div class="apad"><button type="button" data-k="punch" aria-label="punch">J</button><button type="button" data-k="kick" aria-label="kick">L</button><button type="button" data-k="grab" aria-label="throw">G</button><button type="button" data-k="teleport" aria-label="teleport" data-icon="glitch"></button><button type="button" data-k="special" aria-label="signature special">E</button><button type="button" data-k="blast" aria-label="energy blast" data-icon="bolt"></button><button type="button" data-k="charge" aria-label="charge energy" data-icon="sparkle"></button><button type="button" data-k="beam" aria-label="power beam" data-icon="signal"></button><button type="button" data-k="awaken" aria-label="awaken" data-icon="star"></button><button type="button" data-k="dash" aria-label="dash" data-icon="arrow"></button></div>
     </div>
     <div class="row center"><button class="btn" id="clPause" type="button" data-icon="stop" data-i18n="cl.pause">Pause</button><button class="btn" id="clQuit" type="button" data-icon="close" data-i18n="cl.quit">Quit</button></div>
     <div id="clResult" class="duelover" hidden></div>

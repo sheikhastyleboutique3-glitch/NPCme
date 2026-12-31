@@ -1,0 +1,217 @@
+/* Shared shell for every page: language, header, footer, toast, awareness colour, code rain, reveal. */
+(function () {
+  "use strict";
+  var C = window.NPCME_CONFIG || {};
+  var D = window.NPCME_I18N || { en: {} };
+  var NP = (window.NPCME = { C: C });
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  NP.$ = $; NP.$$ = $$;
+  NP.LS = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  };
+  NP.reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  NP.TOTAL = 7;
+
+  /* ----- language ----- */
+  NP.lang = NP.LS.get("npcme_lang", (navigator.language || "en").slice(0, 2) === "ar" ? "ar" : "en");
+  var listeners = [];
+  NP.onLang = function (f) { listeners.push(f); };
+  NP.t = function (k, fb) {
+    var L = D[NP.lang] || {}, E = D.en || {};
+    if (C.FATHER_AGREEMENT === "confirmed" && (L[k + "Ok"] || E[k + "Ok"])) k = k + "Ok";
+    return L[k] || E[k] || fb || k;
+  };
+  NP.pick = function (o) { return (o && (o[NP.lang] || o.en)) || ""; };
+  NP.applyI18n = function (root) {
+    $$("[data-i18n]", root).forEach(function (el) { var v = NP.t(el.getAttribute("data-i18n"), ""); if (v) el.textContent = v; });
+    $$("[data-i18n-ph]", root).forEach(function (el) { var v = NP.t(el.getAttribute("data-i18n-ph"), ""); if (v) el.placeholder = v; });
+  };
+  NP.setLang = function (l) {
+    NP.lang = l; NP.LS.set("npcme_lang", l);
+    document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.documentElement.classList.toggle("rtl", l === "ar");
+    NP.applyI18n(document);
+    var b = $("#langBtn"); if (b) b.textContent = l === "ar" ? "EN" : "عربي";
+    NP.renderAw();
+    var mq = (NP.t("marq", "") + "").repeat(8); var m1 = $("#marq1"), m2 = $("#marq2"); if (m1) m1.textContent = mq; if (m2) m2.textContent = mq;
+    listeners.forEach(function (f) { try { f(l); } catch (e) { console.error(e); } });
+  };
+
+  /* ----- helpers ----- */
+  var toastT;
+  NP.toast = function (msg) {
+    var el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("show"); }, 3200);
+  };
+  NP.real = function (v) { return typeof v === "string" && v.length > 0 && v.indexOf("[") === -1; };
+  NP.safeUrl = function (v) { return NP.real(v) && /^https?:\/\//i.test(v) ? v : ""; };
+  NP.setLink = function (el, url) {
+    if (!el) return;
+    var u = NP.safeUrl(url);
+    if (u) { el.href = u; el.removeAttribute("aria-disabled"); return; }
+    el.href = "#"; el.setAttribute("aria-disabled", "true");
+    el.addEventListener("click", function (e) { if (el.getAttribute("aria-disabled") === "true") { e.preventDefault(); NP.toast(NP.t("jn.soon")); } });
+  };
+  NP.fnv = function (str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
+  NP.today = function () { return new Date().toISOString().slice(0, 10); };
+  NP.download = function (canvas, name) {
+    canvas.toBlob(function (b) { if (!b) return; var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); }, "image/png");
+  };
+  NP.shareX = function (msg) { return "https://x.com/intent/tweet?text=" + encodeURIComponent(msg) + "&url=" + encodeURIComponent(location.href.split("#")[0]); };
+
+  /* ----- awareness (shared across pages) ----- */
+  var found = NP.LS.get("npcme_found", []); if (!Array.isArray(found)) found = [];
+  NP.found = function () { return found; };
+  NP.setFound = function (arr) { found = arr; NP.LS.set("npcme_found", arr); NP.renderAw(); };
+  NP.aw = found.length / NP.TOTAL;
+  NP.renderAw = function () {
+    NP.aw = found.length / NP.TOTAL;
+    document.documentElement.style.setProperty("--aw", NP.aw.toFixed(3));
+    var l = $("#lvlLabel"); if (l) l.textContent = NP.t("lvl" + found.length);
+    window.dispatchEvent(new CustomEvent("npcme:awareness", { detail: NP.aw }));
+  };
+  window.NPCME_STATE = { get aw() { return NP.aw; } };
+
+
+  /* ----- NPC cards (state + XP + effects). Catalogue lives in content-cards.js ----- */
+  var CAT = window.NPCME_CARDS || { cards: [], tierXp: [0, 60, 180, 420], dailyGameXpCap: 60 };
+  function freshCards() { return { own: { dormant: 0 }, eq: "dormant", draw: "", claim: "", daily: { d: "", x: {} }, best: {}, journal: [], rain: { speed: 1, hue: null } }; }
+  var cs = NP.LS.get("npcme_cards", null);
+  if (!cs || typeof cs !== "object" || !cs.own || typeof cs.own !== "object") cs = freshCards();
+  cs.daily = cs.daily || { d: "", x: {} }; cs.best = cs.best || {}; cs.journal = Array.isArray(cs.journal) ? cs.journal : []; cs.rain = cs.rain || { speed: 1, hue: null };
+  var CARDS = (NP.cards = {});
+  CARDS.state = function () { return cs; };
+  CARDS.save = function () { NP.LS.set("npcme_cards", cs); };
+  CARDS.cat = function (id) { for (var i = 0; i < CAT.cards.length; i++) if (CAT.cards[i].id === id) return CAT.cards[i]; return null; };
+  CARDS.tierOf = function (xp) { var t = 0; for (var i = 0; i < CAT.tierXp.length; i++) if (xp >= CAT.tierXp[i]) t = i + 1; return t; };
+  CARDS.owns = function (id) { return Object.prototype.hasOwnProperty.call(cs.own, id); };
+  CARDS.tier = function (id) { return CARDS.owns(id) ? CARDS.tierOf(cs.own[id]) : 0; };
+  CARDS.can = function (id, minTier) { if (CARDS.tier(id) >= (minTier || 1)) return true; return CARDS.tier("child") >= 1 && true; };
+  CARDS.boost = function (id) {
+    var c = CARDS.cat(id), t = CARDS.tier(id), b = 1;
+    if (c && c.xpBoost) Object.keys(c.xpBoost).forEach(function (k) { if (t >= +k) b += c.xpBoost[k]; });
+    if (CARDS.tier("child") >= 2) b += 0.25;
+    return b;
+  };
+  CARDS.grant = function (id) { if (CARDS.owns(id) || !CARDS.cat(id)) return false; cs.own[id] = 0; CARDS.save(); return true; };
+  function cname(id) { var c = CARDS.cat(id); return c ? NP.pick(c.name) : id; }
+  CARDS.addXp = function (id, n, reason, raw) {
+    if (!CARDS.owns(id) || !(n > 0)) return 0;
+    var amt = raw ? Math.round(n) : Math.max(1, Math.round(n * CARDS.boost(id)));
+    var before = CARDS.tier(id); cs.own[id] += amt; var after = CARDS.tier(id); CARDS.save();
+    window.dispatchEvent(new CustomEvent("npcme:xp", { detail: { id: id, amount: amt, reason: reason || "" } }));
+    if (after > before) {
+      var tn = (CAT.tierNames[NP.lang] || CAT.tierNames.en)[after - 1];
+      NP.toast("✦ " + cname(id) + " → " + tn);
+      window.dispatchEvent(new CustomEvent("npcme:tierup", { detail: { id: id, tier: after } }));
+    }
+    CARDS.checkMythic(); CARDS.applyFx();
+    return amt;
+  };
+  CARDS.addXpEquipped = function (n, reason) { return CARDS.addXp(cs.eq, n, reason); };
+  CARDS.gameXp = function (gameId, cardId, n) {
+    var today = NP.today(); if (cs.daily.d !== today) cs.daily = { d: today, x: {} };
+    var used = cs.daily.x[gameId] || 0, room = Math.max(0, CAT.dailyGameXpCap - used), give = Math.min(room, Math.round(n));
+    if (give <= 0) return 0;
+    cs.daily.x[gameId] = used + give; CARDS.save();
+    return CARDS.addXp(cardId, give, gameId, true);
+  };
+  CARDS.dailyLeft = function (gameId) { var today = NP.today(); if (cs.daily.d !== today) return CAT.dailyGameXpCap; return Math.max(0, CAT.dailyGameXpCap - (cs.daily.x[gameId] || 0)); };
+  CARDS.checkMythic = function () {
+    if (CARDS.owns("child") || found.length < NP.TOTAL) return false;
+    var n = 0; CAT.cards.forEach(function (c) { if (c.id !== "child" && CARDS.tier(c.id) >= 2) n++; });
+    if (n < 3) return false;
+    CARDS.grant("child"); CARDS.save();
+    NP.toast("★ " + cname("child"));
+    window.dispatchEvent(new CustomEvent("npcme:tierup", { detail: { id: "child", tier: 1, mythic: true } }));
+    return true;
+  };
+  CARDS.equip = function (id) { if (!CARDS.owns(id)) return; cs.eq = id; CARDS.save(); CARDS.applyFx(); };
+  CARDS.shieldActive = function () { return CARDS.tier("loop") >= 2; };
+  CARDS.rainCfg = function () {
+    var arch = CARDS.tier("architect"), r = cs.rain || {};
+    return { speed: arch >= 1 ? Math.min(3, Math.max(0.3, +r.speed || 1)) : 1, hue: arch >= 2 && typeof r.hue === "number" ? r.hue : null, rainbow: arch >= 3 && r.hue === "rainbow" };
+  };
+  CARDS.applyFx = function () {
+    var de = document.documentElement;
+    // Perks belong to the cards you OWN (by tier). Equipping only decides which card earns XP.
+    de.className = de.className.replace(/\bfx-[a-z]+-\d\b/g, "").replace(/\s+/g, " ").trim();
+    CAT.cards.forEach(function (c) { var t = CARDS.tier(c.id); for (var i = 1; i <= t; i++) de.classList.add("fx-" + c.id + "-" + i); });
+    var c = CARDS.cat(cs.eq); if (!c) return;
+    de.setAttribute("data-card", c.id); de.style.setProperty("--card-hue", String(c.hue));
+    var chip = $("#cardChip"); if (chip) { chip.textContent = c.glyph + " T" + CARDS.tier(c.id); chip.title = cname(c.id); }
+    var sb = $("#sigBars"); if (sb) sb.hidden = CARDS.tier("signal") < 4;
+  };
+  CARDS.onEvent = function (kind) {
+    var n = { glitch: 10, loop: 15 }[kind] || 0;
+    if (kind === "glitch" && CARDS.tier("glitch") >= 3) n += 5;
+    if (kind === "loop" && CARDS.tier("loop") >= 3) n += 5;
+    if (kind === "quiz") return CARDS.gameXp("quiz", cs.eq, 20);
+    return CARDS.addXpEquipped(n, kind);
+  };
+
+  /* ----- header / footer ----- */
+  var path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var NAV = [["index.html", "nav.home"], ["cards.html", "nav.cards"], ["apps.html", "nav.apps"], ["secrets.html", "nav.secrets"], ["roadmap.html", "nav.roadmap"], ["whitepaper.html", "nav.whitepaper"], ["join.html", "nav.join"], ["index.html#buy", "nav.buy"]];
+  function buildHeader() {
+    var h = document.createElement("header");
+    var links = NAV.map(function (n) {
+      var file = n[0].split("#")[0], cur = file === path && n[0].indexOf("#") === -1;
+      return '<a href="' + n[0] + '" data-i18n="' + n[1] + '"' + (cur ? ' aria-current="page"' : "") + "></a>";
+    }).join("");
+    h.innerHTML = '<div class="wrap nav"><a class="brand" href="index.html">$NPC<b>me</b></a><nav id="mainNav">' + links + '</nav>' +
+      '<span class="sigbars" id="sigBars" hidden><i></i><i></i><i></i><i></i></span><a class="cardchip" id="cardChip" href="cards.html" title="Equipped card"></a>' +
+      '<div class="meter" title="Awareness"><span id="lvlLabel"></span><div class="bar"><i></i></div></div>' +
+      '<button class="lang" id="langBtn" type="button" aria-label="Language"></button>' +
+      '<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>';
+    document.body.insertBefore(h, document.body.firstChild);
+    $("#langBtn").addEventListener("click", function () { NP.setLang(NP.lang === "ar" ? "en" : "ar"); });
+    $("#burger").addEventListener("click", function () { var o = $("#mainNav").classList.toggle("open"); this.setAttribute("aria-expanded", o ? "true" : "false"); });
+    $("#mainNav").addEventListener("click", function (e) { if (e.target.tagName === "A") $("#mainNav").classList.remove("open"); });
+  }
+  function buildFooter() {
+    var f = document.createElement("footer"); f.className = "site site-full";
+    f.innerHTML = '<div class="wrap"><div class="fcols">' +
+      '<div><h4 data-i18n="ft.links"></h4><a href="apps.html" data-i18n="nav.apps"></a><a href="roadmap.html" data-i18n="nav.roadmap"></a><a href="whitepaper.html" data-i18n="nav.whitepaper"></a><a href="join.html" data-i18n="nav.join"></a></div>' +
+      '<div><h4 data-i18n="ft.social"></h4><a id="fX" target="_blank" rel="noopener noreferrer" data-i18n="jn.channel.x"></a><a id="fTg" target="_blank" rel="noopener noreferrer" data-i18n="jn.channel.tg"></a><a id="fGh" target="_blank" rel="noopener noreferrer" data-i18n="jn.channel.gh"></a><a id="fFa" target="_blank" rel="noopener noreferrer">NPC (father) on X</a></div>' +
+      '<div><h4 data-i18n="ft.legal"></h4><p class="small" data-i18n="risk"></p><p class="small" data-i18n="ft.privacy"></p></div></div>' +
+      '<div class="copy" data-i18n="ft.copy"></div></div>';
+    document.body.appendChild(f);
+    NP.setLink($("#fX"), C.X_URL); NP.setLink($("#fTg"), C.TELEGRAM_URL); NP.setLink($("#fGh"), C.GITHUB_URL); NP.setLink($("#fFa"), C.FATHER_X);
+  }
+
+  /* ----- reveal ----- */
+  var io = null;
+  NP.reveal = function (root) {
+    var els = $$(".rv:not(.in)", root);
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    if (!io) io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }); }, { threshold: 0.1 });
+    els.forEach(function (e) { io.observe(e); });
+  };
+
+  /* ----- code rain ----- */
+  function rain() {
+    var cv = $("#rain"); if (!cv) { cv = document.createElement("canvas"); cv.id = "rain"; cv.setAttribute("aria-hidden", "true"); document.body.insertBefore(cv, document.body.firstChild); }
+    var cx = cv.getContext("2d"), fs = 16, cols, drops, chars = "NPC01アイウエオカキクケコ$#<>/\\";
+    function size() { cv.width = innerWidth; cv.height = innerHeight; cols = Math.ceil(cv.width / fs); drops = []; for (var i = 0; i < cols; i++) drops.push(Math.random() * cv.height / fs); }
+    size(); addEventListener("resize", size);
+    function step() {
+      if (document.hidden) return;
+      cx.fillStyle = "rgba(10,10,11,.12)"; cx.fillRect(0, 0, cv.width, cv.height);
+      var rc = CARDS.rainCfg(), hue = rc.hue !== null ? rc.hue : 200 + NP.aw * 40, sat = rc.hue !== null || rc.rainbow ? 90 : Math.round(NP.aw * 90);
+      cx.font = fs + "px monospace";
+      for (var i = 0; i < cols; i++) {
+        cx.fillStyle = "hsl(" + (rc.rainbow ? (i * 7 + Date.now() / 40) % 360 : hue) + " " + sat + "% 62%)";
+        cx.fillText(chars.charAt(Math.floor(Math.random() * chars.length)), i * fs, drops[i] * fs);
+        if (drops[i] * fs > cv.height && Math.random() > 0.975) drops[i] = 0; drops[i] += rc.speed;
+      }
+    }
+    if (NP.reduce) step(); else setInterval(step, 50);
+  }
+
+  buildHeader(); CARDS.applyFx(); rain();
+  buildFooter();
+  NP.init = function () { NP.setLang(NP.lang); CARDS.checkMythic(); CARDS.applyFx(); NP.reveal(document); };
+})();

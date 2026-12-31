@@ -1,0 +1,33 @@
+# $NPCme website
+
+Static site: plain HTML, CSS and JavaScript. No build step, no npm, no backend.
+
+## Pages
+- `index.html`: home. It has the 3D NPC crowd, the Awakening glitch game, the Script Detector, the PFP Maker, the Support Wall, Father & Son and the Buy hub.
+- `cards.html`: NPC digital trading cards.
+  - There are 9 cards with 4 tiers each, and each card's art changes at every tier.
+  - Visitors get one daily pack.
+  - The cards unlock 4 card games (Glitch Reflex, Loop Memory, Signal Tuner, Reverse Word) and 3 add-ons (Lore Vault, Dream Journal, Architect Mode).
+  - Each card also changes something on the rest of the site.
+- `secrets.html`: Hidden Messages.
+  - It lists songs and films played backwards, each labelled deliberate, alleged, court or science, with its source link.
+  - It includes the audio Reverse Lab, which the Backmasker card unlocks.
+  - It also has an "Exploring reality" section.
+- `apps.html`: Awakening Quiz, Loop Breaker (daily) and NPC Meme Maker.
+- `roadmap.html`: phases and launch schedule. Dates are calculated from `LAUNCH_DATE`.
+- `whitepaper.html`: the whitepaper. The "Print / Save as PDF" button makes a PDF.
+- `join.html`: where to take part, roles, open tasks, rules, brand kit and donations.
+
+## Edit
+- `js/config.js`: links, contract address, chain, launch date, tokenomics and `FATHER_AGREEMENT`. Set it to `"confirmed"` only after NPC officially agrees; this switches the site's wording.
+- `js/content-*.js`: all texts (whitepaper, roadmap, join, cards, hidden-message cases).
+- `js/i18n*.js`: English and Arabic interface text.
+
+## Publish
+Turn on GitHub Pages: Settings > Pages > Deploy from branch > `main` / root.
+
+## Important notes
+- Cards, glitch progress, votes, posts and the Dream Journal are stored only in each visitor's own browser. Cards are free in-game items. They are not tokens or NFTs and have no cash value.
+- The Support Wall is local to each visitor until a shared backend or `SUBMIT_ENDPOINT` is added.
+- The 3D crowd loads Three.js from the jsDelivr CDN. Without it, the page shows a gradient instead.
+- Cards and samples marked SAMPLE are placeholders.

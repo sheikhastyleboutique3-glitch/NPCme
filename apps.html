@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps · $NPCme</title>
+<meta name="description" content="Awakening quiz, daily Loop Breaker and NPC meme maker.">
+<meta property="og:title" content="Apps · $NPCme">
+<meta property="og:description" content="Awakening quiz, daily Loop Breaker and NPC meme maker.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%233aa0e8'/%3E%3Cellipse cx='50' cy='52' rx='26' ry='31' fill='%239b9b9b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="apps">
+<main>
+<section class="pagehead"><div class="wrap">
+  <h1 class="rv" data-i18n="ap.title">NPCme Apps</h1>
+  <p class="sub rv" data-i18n="ap.sub"></p>
+  <div class="tabs rv" role="tablist">
+    <button class="chip" id="tab-quiz" type="button" role="tab" data-i18n="ap.quiz">Awakening Quiz</button>
+    <button class="chip" id="tab-loop" type="button" role="tab" data-i18n="ap.loop">Loop Breaker</button>
+    <button class="chip" id="tab-meme" type="button" role="tab" data-i18n="ap.meme">NPC Meme Maker</button>
+    <a class="chip" href="index.html#tools" data-i18n="ap.det">Script Detector</a>
+    <a class="chip" href="index.html#tools" data-i18n="ap.pfp">Awakening PFP</a>
+  </div>
+</div></section>
+<section class="tight"><div class="wrap">
+  <div id="app-quiz" class="card appcard"><p class="verdict" data-i18n="ap.quizd"></p><div id="quizBox"></div></div>
+  <div id="app-loop" class="card appcard" hidden><p class="verdict" data-i18n="ap.loopd"></p><div id="loopBox"></div></div>
+  <div id="app-meme" class="card appcard" hidden>
+    <p class="verdict" data-i18n="ap.memed"></p>
+    <div class="grid2">
+      <canvas id="memeCv" width="800" height="800" class="memecv"></canvas>
+      <div>
+        <div class="verdict" data-i18n="ap.tpl">Template</div>
+        <div class="seg"><button type="button" id="tpl1" data-i18n="ap.tpl1">Asleep</button><button type="button" id="tpl2" class="on" data-i18n="ap.tpl2">Awake</button><button type="button" id="tpl3" data-i18n="ap.tpl3">Father &amp; Son</button></div>
+        <label class="verdict" for="memeTop" data-i18n="ap.top" style="display:block;margin-top:14px">Top text</label>
+        <input type="text" id="memeTop" maxlength="60">
+        <label class="verdict" for="memeBot" data-i18n="ap.bottom" style="display:block;margin-top:10px">Bottom text</label>
+        <input type="text" id="memeBot" maxlength="60">
+        <div class="row"><button class="btn pri" id="memeDl" type="button" data-i18n="ap.dl">Download meme</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="verdict" style="margin-top:20px" data-i18n="ap.soon"></p>
+</div></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-pages.js"></script>
+<script src="js/i18n-cards.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/content-cards.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/apps.js"></script>
+</body>
+</html>

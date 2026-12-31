@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$NPCme — The NPC child awakens</title>
+<meta name="description" content="NPCme: community tribute to $NPC. Find the glitches, wake up, and support the current coin.">
+<meta property="og:title" content="$NPCme — The NPC child awakens">
+<meta property="og:description" content="Find the glitches. Break the loop. A community project for the awake.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%233aa0e8'/%3E%3Cellipse cx='50' cy='52' rx='26' ry='31' fill='%239b9b9b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="boot" role="button" aria-label="Skip intro"><pre id="bootText"></pre></div>
+
+
+<main id="top">
+<section class="hero">
+  <div id="scene" aria-hidden="true"></div>
+  <button class="spot" data-spot="1" style="top:16%;inset-inline-start:6%" aria-label="glitch">▪</button>
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker" data-i18n="hero.kicker">Community tribute · not officially affiliated unless confirmed by NPC</span>
+      <h1><span class="glitch" data-t="THE NPC CHILD" id="h1a"><span data-i18n="hero.t1">The NPC child</span></span>
+        <span class="l2" data-i18n="hero.t2">awakens</span></h1>
+      <p class="lead" data-i18n="hero.sub">The father is non-playable. The child noticed the script. Find the glitches. Break the loop.</p>
+      <div class="cta">
+        <a class="btn pri" id="ctaBuy" href="#buy" data-i18n="cta.buy">Buy $NPCme</a>
+        <a class="btn" href="#game" data-i18n="cta.play">Play the Awakening</a>
+        <a class="btn" id="ctaTg" href="#" target="_blank" rel="noopener noreferrer" data-i18n="cta.tg">Telegram</a>
+        <a class="btn" id="ctaX" href="#" target="_blank" rel="noopener noreferrer" data-i18n="cta.x">X / Twitter</a>
+      </div>
+    </div>
+    <div class="mascot rv" id="heroMascot"></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="marq1"></div></div>
+
+<section id="explore">
+  <div class="wrap">
+    <h2 class="rv" data-i18n="explore.title">Explore the world</h2>
+    <div class="grid4">
+      <a class="card xcard rv" href="cards.html"><span class="ico">&#127183;</span><h3 data-i18n="explore.cards">NPC Cards</h3><p data-i18n="explore.cardsd"></p></a>
+      <a class="card xcard rv" href="secrets.html"><span class="ico">&#9194;</span><h3 data-i18n="explore.secrets">Hidden Messages</h3><p data-i18n="explore.secretsd"></p></a>
+      <a class="card xcard rv" href="apps.html"><span class="ico">&#9889;</span><h3 data-i18n="explore.apps">Apps</h3><p data-i18n="explore.appsd"></p></a>
+      <a class="card xcard rv" href="roadmap.html"><span class="ico">&#128197;</span><h3 data-i18n="explore.roadmap">Roadmap</h3><p data-i18n="explore.roadmapd"></p></a>
+      <a class="card xcard rv" href="whitepaper.html"><span class="ico">&#128220;</span><h3 data-i18n="explore.wp">Whitepaper</h3><p data-i18n="explore.wpd"></p></a>
+      <a class="card xcard rv" href="join.html"><span class="ico">&#128295;</span><h3 data-i18n="explore.join">Join &amp; Build</h3><p data-i18n="explore.joind"></p></a>
+    </div>
+  </div>
+</section>
+
+<section id="game">
+  <button class="spot" data-spot="2" style="top:30%;inset-inline-end:9%" aria-label="glitch">∷</button>
+  <div class="wrap">
+    <h2 class="rv" data-i18n="game.title">The Awakening</h2>
+    <p class="sub rv" data-i18n="game.sub">7 glitches are hidden on this page.</p>
+    <div class="grid2">
+      <div class="card rv">
+        <div data-i18n="game.found">Glitches found</div>
+        <div class="bignum"><span id="foundN">0</span>/7</div>
+        <div class="levels" id="levels"></div>
+        <div id="lvlName" class="tag"></div>
+        <p class="verdict" data-i18n="game.hint">Hint: look for things that don't belong.</p>
+        <button class="btn" id="resetBtn" type="button" data-i18n="game.reset">Go back to sleep (reset)</button>
+      </div>
+      <div class="card rv"><ul class="lorelist" id="lore"></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq alt" aria-hidden="true"><div id="marq2"></div></div>
+
+<section id="tools">
+  <button class="spot" data-spot="3" style="bottom:7%;inset-inline-start:42%" aria-label="glitch">▒</button>
+  <div class="wrap">
+    <h2 class="rv" data-i18n="tools.title">NPC Tools</h2>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card rv">
+        <h3 data-i18n="det.title">NPC Script Detector</h3>
+        <p class="verdict" data-i18n="det.sub">Paste a message.</p>
+        <textarea id="detIn" data-i18n-ph="det.ph" placeholder="Paste text here…" maxlength="2000"></textarea>
+        <div class="row"><button class="btn pri" id="detBtn" type="button" data-i18n="det.btn">Scan</button></div>
+        <div id="detOut" hidden>
+          <div class="score"><span id="detScore">0</span>%</div>
+          <p class="verdict" id="detVerdict"></p>
+          <div class="row">
+            <button class="btn" id="detDl" type="button" data-i18n="det.dl">Download card</button>
+            <a class="btn" id="detShare" href="#" target="_blank" rel="noopener noreferrer" data-i18n="det.share">Share on X</a>
+          </div>
+        </div>
+      </div>
+      <div class="card rv">
+        <h3 data-i18n="pfp.title">Awakening PFP Maker</h3>
+        <p class="verdict" data-i18n="pfp.sub">Upload a picture.</p>
+        <canvas id="pfp" width="800" height="800"></canvas>
+        <div class="row">
+          <label class="btn" for="pfpFile" data-i18n="pfp.upload">Upload image</label>
+          <input id="pfpFile" type="file" accept="image/*" hidden>
+          <div class="seg"><button type="button" id="pfpGrey" data-i18n="pfp.grey">Asleep</button><button type="button" id="pfpAwake" class="on" data-i18n="pfp.awake">Awake</button></div>
+          <button class="btn" id="pfpDl" type="button" data-i18n="pfp.dl">Download PFP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wall">
+  <button class="spot" data-spot="4" style="top:10%;inset-inline-end:4%" aria-label="glitch">▫</button>
+  <div class="wrap">
+    <h2 class="rv" data-i18n="wall.title">Support Wall</h2>
+    <p class="sub rv" data-i18n="wall.sub">Ideas, designs, code, raids and donations.</p>
+    <div class="daily rv" id="daily"></div>
+    <div class="chips" id="chips"></div>
+    <div class="wall" id="wallGrid"></div>
+
+    <div class="card rv" style="margin-top:26px">
+      <h3 data-i18n="form.title">Add your contribution</h3>
+      <form id="wallForm" class="formgrid" novalidate>
+        <input class="" type="text" id="fHandle" maxlength="32" data-i18n-ph="form.handle" placeholder="Your handle (e.g. @name)" autocomplete="off">
+        <select id="fCat"></select>
+        <textarea class="full" id="fText" maxlength="280" data-i18n-ph="form.text" placeholder="What did you do? (max 280 characters)"></textarea>
+        <div class="full"><label for="fImg" class="verdict" data-i18n="form.img">Screenshot (optional)</label><input type="file" id="fImg" accept="image/*"></div>
+        <div class="full"><button class="btn pri" type="submit" data-i18n="form.send">Submit</button>
+          <div class="msg" id="fMsg" role="status"></div>
+          <small class="verdict" data-i18n="form.note">Submissions are moderated.</small></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="father">
+  <button class="spot" data-spot="5" style="top:44%;inset-inline-start:3%" aria-label="glitch">∷</button>
+  <div class="wrap">
+    <h2 class="rv" data-i18n="father.title">Father &amp; Son</h2>
+    <p class="sub rv" data-i18n="father.sub">$NPC is the father. $NPCme is the child who wakes up.</p>
+    <div class="pair rv">
+      <div id="pairFather"></div>
+      <div class="small" id="pairSon"></div>
+    </div>
+    <div class="tl">
+      <div class="card rv"><div class="n">01</div><h3 data-i18n="father.t1">The Father</h3><p data-i18n="father.t1d"></p></div>
+      <div class="card rv"><div class="n">02</div><h3 data-i18n="father.t2">The Crowd</h3><p data-i18n="father.t2d"></p></div>
+      <div class="card rv"><div class="n">03</div><h3 data-i18n="father.t3">The Child</h3><p data-i18n="father.t3d"></p></div>
+      <div class="card rv"><div class="n">04</div><h3 data-i18n="father.t4">The Awakening</h3><p data-i18n="father.t4d"></p></div>
+    </div>
+    <div class="cta" style="margin-top:22px">
+      <a class="btn" id="fatherX" href="#" target="_blank" rel="noopener noreferrer" data-i18n="father.x">Father on X</a>
+      <a class="btn" id="fatherTg" href="#" target="_blank" rel="noopener noreferrer" data-i18n="father.tg">Father on Telegram</a>
+    </div>
+  </div>
+</section>
+
+<section id="buy">
+  <button class="spot" data-spot="6" style="bottom:18%;inset-inline-end:7%" aria-label="glitch">▪</button>
+  <div class="wrap">
+    <h2 class="rv" data-i18n="buy.title">Get $NPCme</h2>
+    <div class="card rv">
+      <div class="verdict"><span data-i18n="buy.chain">Chain</span>: <b id="chainVal"></b></div>
+      <div class="verdict" style="margin-top:10px" data-i18n="buy.ca">Contract address</div>
+      <div class="ca"><code id="caVal"></code><button class="btn" id="caCopy" type="button" data-i18n="buy.copy">Copy</button></div>
+      <div class="row">
+        <a class="btn pri" id="buyLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buy.buy">Buy</a>
+        <a class="btn" id="chartLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buy.chart">Chart</a>
+        <a class="btn" id="expLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buy.explorer">Explorer</a>
+      </div>
+      <ul class="steps" style="margin-top:18px">
+        <li data-i18n="buy.s1"></li><li data-i18n="buy.s2"></li><li data-i18n="buy.s3"></li>
+      </ul>
+    </div>
+    <div class="risk" data-i18n="risk">Not financial advice.</div>
+  </div>
+</section>
+</main>
+
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-pages.js"></script>
+<script src="js/i18n-cards.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/content-cards.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/app.js"></script>
+
+<!-- 3D crowd. Gated: skipped for reduced-motion users and browsers without WebGL; CSS gradient stays as fallback. -->
+<script type="module">
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasWebGL(){ try{ const c=document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2')||c.getContext('webgl'))); }catch(e){ return false; } }
+const host = document.getElementById('scene');
+if (host && !reduce && hasWebGL()) {
+  try {
+    const THREE = await import('three');
+    const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+    host.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x0a0a0b, 12, 34);
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.set(0, 3.2, 15);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(4, 8, 6); scene.add(dl);
+    const blue = new THREE.PointLight(0x3aa0e8, 40, 30); blue.position.set(0, 3, 6); scene.add(blue);
+
+    const COLS = 15, ROWS = 7, N = COLS * ROWS;
+    const geo = new THREE.CapsuleGeometry(0.34, 0.9, 4, 10);
+    const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, metalness: 0.05 });
+    const crowd = new THREE.InstancedMesh(geo, mat, N);
+    const head = new THREE.SphereGeometry(0.26, 14, 12);
+    const heads = new THREE.InstancedMesh(head, mat, N);
+    scene.add(crowd, heads);
+    const rnd = []; for (let i=0;i<N;i++) rnd.push(Math.random());
+    const col = new THREE.Color();
+    function paint(aw){
+      for (let i=0;i<N;i++){
+        const on = rnd[i] < aw;
+        if (on) col.setHSL((i*0.071)%1, 0.85, 0.58); else col.setHSL(0, 0, 0.42);
+        crowd.setColorAt(i, col); heads.setColorAt(i, col);
+      }
+      crowd.instanceColor.needsUpdate = true; heads.instanceColor.needsUpdate = true;
+    }
+    paint(window.NPCME_STATE ? window.NPCME_STATE.aw : 0);
+    window.addEventListener('npcme:awareness', e => paint(e.detail));
+
+    // the one who is awake
+    const awake = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 1.1, 4, 14),
+      new THREE.MeshStandardMaterial({ color: 0x3fb6ff, emissive: 0x1673b8, emissiveIntensity: 0.8, roughness: 0.3 }));
+    awake.position.set(0, 0.2, 7); scene.add(awake);
+    const aHead = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 14), new THREE.MeshStandardMaterial({ color: 0xffd7ad, roughness: 0.5 }));
+    scene.add(aHead);
+
+    const dummy = new THREE.Object3D();
+    let mx = 0, my = 0;
+    addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - 0.5); my = (e.clientY / innerHeight - 0.5); }, { passive:true });
+    function resize(){ const w = host.clientWidth || 1, h = host.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+    new ResizeObserver(resize).observe(host); resize();
+
+    let visible = true;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(host);
+    const clock = new THREE.Clock();
+    function frame(){
+      requestAnimationFrame(frame);
+      if (!visible || document.hidden) return;
+      const t = clock.getElapsedTime();
+      for (let r=0;r<ROWS;r++) for (let c=0;c<COLS;c++){
+        const i = r*COLS + c;
+        const x = (c - (COLS-1)/2) * 1.5, z = -r * 1.7;
+        const y = Math.sin(t*2 + r*0.0) * 0.12;       // every NPC bobs in perfect sync = "the script"
+        dummy.position.set(x, y, z); dummy.rotation.set(0,0,0); dummy.scale.set(1,1,1); dummy.updateMatrix(); crowd.setMatrixAt(i, dummy.matrix);
+        dummy.position.set(x, y + 0.95, z); dummy.updateMatrix(); heads.setMatrixAt(i, dummy.matrix);
+      }
+      crowd.instanceMatrix.needsUpdate = true; heads.instanceMatrix.needsUpdate = true;
+      awake.position.y = 0.25 + Math.sin(t*1.3) * 0.35; awake.rotation.y = t * 0.8;
+      aHead.position.set(awake.position.x, awake.position.y + 1.0, awake.position.z);
+      camera.position.x += ((mx * 3) - camera.position.x) * 0.04;
+      camera.position.y += ((3.2 - my * 1.6) - camera.position.y) * 0.04;
+      camera.lookAt(0, 1, 0);
+      renderer.render(scene, camera);
+    }
+    frame();
+    host.classList.add('on');
+  } catch (err) { console.warn('3D scene skipped:', err); }
+}
+</script>
+</body>
+</html>

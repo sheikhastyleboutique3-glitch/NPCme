@@ -74,7 +74,7 @@
     [["jn.channel.x", C.X_URL, "x"], ["jn.channel.tg", C.TELEGRAM_URL, "telegram"], ["jn.channel.gh", C.GITHUB_URL, "github"]].forEach(function (c) {
       var a = NP.ib("a", "btn", t(c[0]), c[2]); a.target = "_blank"; a.rel = "noopener noreferrer"; NP.setLink(a, c[1]); ch.appendChild(a);
     });
-    var w = NP.ib("a", "btn pri", t("jn.channel.wall"), "pen"); w.href = "index.html#wall"; ch.appendChild(w);
+    var w = NP.ib("a", "btn pri", t("jn.channel.wall"), "pen"); w.href = "join.html#wall"; ch.appendChild(w);
 
     var roles = $("#roles"); roles.textContent = "";
     J.roles.forEach(function (r) { var c = el("div", "card role rv in"); var ri = el("div", "ico"); ri.innerHTML = NP.icon(r.ico); c.appendChild(ri); c.appendChild(el("h3", "", NP.pick(r.t))); c.appendChild(el("p", "", NP.pick(r.d))); roles.appendChild(c); });

@@ -171,16 +171,25 @@
 
   /* ----- header / footer ----- */
   var path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  var NAV = [["index.html", "nav.home", "sparkle"], ["cards.html", "nav.cards", "cards"], ["game.html", "nav.game", "swords"], ["apps.html", "nav.apps", "apps"], ["secrets.html", "nav.secrets", "eye"], ["roadmap.html", "nav.roadmap", "map"], ["whitepaper.html", "nav.whitepaper", "scroll"], ["join.html", "nav.join", "team"], ["index.html#buy", "nav.buy", "wallet"]];
+  /* grouped navigation: [labelKey, icon, items[[href, key, icon, keywords]]] */
+  var GROUPS = [
+    ["nav.awaken", "eye", [["awaken.html", "nav.hub", "eye", "daily glitch puzzle story journey passport quests خلل"], ["awaken.html#script", "aw.t.script", "shield", "scam manipulation"], ["secrets.html", "nav.secrets", "backmask", "reverse music movies"]]],
+    ["nav.play", "swords", [["cards.html", "nav.cards", "cards", "pack duel collection بطاقات"], ["game.html", "nav.game", "swords", "fight dragon clash قتال"], ["apps.html", "nav.apps", "apps", "quiz loop meme"], ["apps.html#tools", "nav.tools", "scan", "detector pfp avatar"]]],
+    ["nav.community", "team", [["join.html", "nav.join", "team", "developer roles donate"], ["join.html#wall", "nav.wall", "star", "support ideas"]]],
+    ["nav.project", "scroll", [["roadmap.html", "nav.roadmap", "map", "schedule launch"], ["whitepaper.html", "nav.whitepaper", "scroll", "tokenomics risk"]]]
+  ];
+  function link(n) { var cur = n[0] === path; return '<a href="' + n[0] + '" data-icon="' + n[2] + '" data-i18n="' + n[1] + '"' + (cur ? ' aria-current="page"' : "") + "></a>"; }
   function buildHeader() {
     var h = document.createElement("header");
-    var links = NAV.map(function (n) {
-      var file = n[0].split("#")[0], cur = file === path && n[0].indexOf("#") === -1;
-      return '<a href="' + n[0] + '" data-icon="' + n[2] + '" data-i18n="' + n[1] + '"' + (cur ? ' aria-current="page"' : "") + "></a>";
-    }).join("");
+    var links = '<a href="index.html" class="navhome" data-icon="sparkle" data-i18n="nav.home"' + (path === "index.html" ? ' aria-current="page"' : "") + "></a>" +
+      GROUPS.map(function (g) {
+        var on = g[2].some(function (n) { return n[0].split("#")[0] === path; });
+        return '<div class="ngroup' + (on ? " on" : "") + '"><button type="button" class="ntop" aria-expanded="false" data-icon="' + g[1] + '" data-i18n="' + g[0] + '"></button><div class="ndrop">' + g[2].map(link).join("") + "</div></div>";
+      }).join("") + '<a href="index.html#buy" class="navbuy" data-icon="wallet" data-i18n="nav.buy"></a>';
     h.innerHTML = '<div class="wrap nav"><a class="brand" href="index.html" aria-label="NPCme home">' + (window.NPCME_LOGO ? window.NPCME_LOGO(34) : "") + '<span>$NPC<b>me</b></span></a><nav id="mainNav">' + links + '</nav>' +
       '<span class="sigbars" id="sigBars" hidden><i></i><i></i><i></i><i></i></span><a class="cardchip" id="cardChip" href="cards.html" title="Equipped card"></a>' +
       '<div class="meter" title="Awareness"><span id="lvlLabel"></span><div class="bar"><i></i></div></div>' +
+      '<button class="lang icbtn" id="searchBtn" type="button" aria-label="Search"></button>' +
       '<button class="lang icbtn" id="sfxBtn" type="button" aria-label="Sound"></button>' +
       '<button class="lang" id="langBtn" type="button" aria-label="Language"></button>' +
       '<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>';
@@ -191,12 +200,48 @@
     sfxIcon(); sb.addEventListener("click", function () { if (SFX) { SFX.toggle(); sfxIcon(); } });
     var bar = document.createElement("div"); bar.id = "scrollProg"; document.body.appendChild(bar);
     $("#burger").addEventListener("click", function () { var o = $("#mainNav").classList.toggle("open"); this.setAttribute("aria-expanded", o ? "true" : "false"); });
-    $("#mainNav").addEventListener("click", function (e) { if (e.target.tagName === "A") $("#mainNav").classList.remove("open"); });
+    $("#mainNav").addEventListener("click", function (e) { if (e.target.closest("a")) { $("#mainNav").classList.remove("open"); closeGroups(); } });
+    $$(".ntop").forEach(function (b) { b.addEventListener("click", function () { var g = b.parentNode, open = !g.classList.contains("open"); closeGroups(); g.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); }); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".ngroup")) closeGroups(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeGroups(); });
+    buildSearch(); buildTabbar();
+  }
+  function closeGroups() { $$(".ngroup.open").forEach(function (g) { g.classList.remove("open"); g.querySelector(".ntop").setAttribute("aria-expanded", "false"); }); }
+  /* quick search (button, Ctrl/Cmd+K or "/") */
+  function buildSearch() {
+    var d = document.createElement("dialog"); d.id = "search"; d.className = "search";
+    d.innerHTML = '<input type="text" id="srIn" autocomplete="off" data-i18n-ph="sr.ph" aria-label="Search"><div id="srList" role="listbox"></div><small data-i18n="sr.hint"></small>';
+    document.body.appendChild(d);
+    var sel = 0, items = [];
+    function all() { var out = [["index.html", "nav.home", "sparkle", "home start"], ["index.html#game", "game.title", "glitch", "hunt"], ["index.html#buy", "nav.buy", "wallet", "contract price"]]; GROUPS.forEach(function (g) { out = out.concat(g[2]); }); return out; }
+    function draw() {
+      var q = $("#srIn").value.trim().toLowerCase(), box = $("#srList"); box.textContent = "";
+      items = all().filter(function (n) { var en = (D.en[n[1]] || ""), ar = (D.ar && D.ar[n[1]]) || ""; return !q || (en + " " + ar + " " + n[3]).toLowerCase().indexOf(q) !== -1; });
+      sel = Math.max(0, Math.min(sel, items.length - 1));
+      if (!items.length) { var p = document.createElement("p"); p.textContent = NP.t("sr.none"); box.appendChild(p); }
+      items.forEach(function (n, i) { var a = document.createElement("a"); a.href = n[0]; a.className = i === sel ? "on" : ""; a.setAttribute("role", "option"); a.innerHTML = NP.icon(n[2]); a.appendChild(document.createTextNode(NP.t(n[1]))); a.addEventListener("click", function () { d.close(); }); box.appendChild(a); });
+    }
+    function open() { if (d.open || !d.showModal) return; d.showModal(); $("#srIn").value = ""; sel = 0; draw(); $("#srIn").focus(); }
+    $("#searchBtn").innerHTML = NP.icon("search"); $("#searchBtn").addEventListener("click", open);
+    $("#srIn").addEventListener("input", function () { sel = 0; draw(); });
+    $("#srIn").addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % Math.max(1, items.length); draw(); }
+      if (e.key === "Enter" && items[sel]) { d.close(); location.href = items[sel][0]; }
+    });
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    document.addEventListener("keydown", function (e) { var tag = (e.target.tagName || ""); if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(tag))) { e.preventDefault(); open(); } });
+  }
+  /* phone tab bar */
+  function buildTabbar() {
+    var n = document.createElement("nav"); n.id = "tabbar"; n.setAttribute("aria-label", "Quick");
+    n.innerHTML = [["index.html", "nav.home", "sparkle"], ["awaken.html", "nav.awaken", "eye"], ["cards.html", "nav.cards", "cards"], ["game.html", "nav.game", "swords"]].map(link).join("") + '<button type="button" id="tabMore" data-icon="menu" data-i18n="nav.more"></button>';
+    document.body.appendChild(n);
+    $("#tabMore").addEventListener("click", function (e) { e.stopPropagation(); $("#mainNav").classList.toggle("open"); });
   }
   function buildFooter() {
     var f = document.createElement("footer"); f.className = "site site-full";
     f.innerHTML = '<div class="wrap"><div class="fcols">' +
-      '<div><h4 data-i18n="ft.links"></h4><a href="apps.html" data-i18n="nav.apps"></a><a href="roadmap.html" data-i18n="nav.roadmap"></a><a href="whitepaper.html" data-i18n="nav.whitepaper"></a><a href="join.html" data-i18n="nav.join"></a></div>' +
+      '<div><h4 data-i18n="ft.links"></h4><a href="awaken.html" data-i18n="nav.hub"></a><a href="apps.html" data-i18n="nav.apps"></a><a href="roadmap.html" data-i18n="nav.roadmap"></a><a href="whitepaper.html" data-i18n="nav.whitepaper"></a><a href="join.html" data-i18n="nav.join"></a></div>' +
       '<div><h4 data-i18n="ft.social"></h4><a id="fX" target="_blank" rel="noopener noreferrer" data-icon="x" data-i18n="jn.channel.x"></a><a id="fTg" target="_blank" rel="noopener noreferrer" data-icon="telegram" data-i18n="jn.channel.tg"></a><a id="fGh" target="_blank" rel="noopener noreferrer" data-icon="github" data-i18n="jn.channel.gh"></a><a id="fFa" target="_blank" rel="noopener noreferrer" data-icon="x">NPC (father) on X</a></div>' +
       '<div><h4 data-i18n="ft.legal"></h4><p class="small" data-i18n="risk"></p><p class="small" data-i18n="ft.privacy"></p></div></div>' +
       '<div class="row center"><button class="btn" id="installBtn" type="button" data-icon="download" data-i18n="ft.install" hidden>Install app</button></div><div class="copy" data-i18n="ft.copy"></div></div>';

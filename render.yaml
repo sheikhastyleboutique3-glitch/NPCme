@@ -65,5 +65,8 @@ services:
         source: /game
         destination: /game.html
       - type: redirect
+        source: /awaken
+        destination: /awaken.html
+      - type: redirect
         source: /apps
         destination: /apps.html

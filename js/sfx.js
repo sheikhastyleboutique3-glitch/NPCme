@@ -81,6 +81,7 @@
     get on() { return on; },
     play: function (name, delay) { if (!on || !S[name]) return; if (!ensure()) return; try { S[name](ctx.currentTime + (delay || 0)); } catch (e) {} },
     toggle: function () { on = !on; try { localStorage.setItem("npcme_sfx", on ? "1" : "0"); } catch (e) {} if (on) { ensure(); S.toggle(ctx.currentTime); } return on; },
-    hum: hum
+    hum: hum,
+    note: function (f, dur, type, vol, f2) { if (!on || !ctx || ctx.state !== "running") return; try { tone(f, ctx.currentTime, dur, type, vol, f2); } catch (e) {} }
   };
 })();

@@ -51,26 +51,25 @@
 
 <div class="marq" aria-hidden="true"><div id="marq1"></div></div>
 
+<section id="explore">
+  <button class="spot" data-spot="4" style="top:8%;inset-inline-end:5%" aria-label="glitch">▫</button>
+  <div class="wrap">
+    <h2 class="rv" data-i18n="home.path">Choose your path</h2>
+    <div class="paths">
+      <a class="card xcard rv path p1" href="awaken.html"><span class="ico" data-icon="eye"></span><h3 data-i18n="home.path1">Wake up</h3><p data-i18n="home.path1d"></p></a>
+      <a class="card xcard rv path p2" href="cards.html"><span class="ico" data-icon="swords"></span><h3 data-i18n="home.path2">Play</h3><p data-i18n="home.path2d"></p></a>
+      <a class="card xcard rv path p3" href="join.html"><span class="ico" data-icon="team"></span><h3 data-i18n="home.path3">Join</h3><p data-i18n="home.path3d"></p></a>
+    </div>
+  </div>
+</section>
+
 <section id="trailer" class="tight"><div class="wrap">
+  <button class="spot" data-spot="3" style="top:12%;inset-inline-start:46%" aria-label="glitch">▒</button>
+
   <div class="sechead"><div><span class="eyebrow" data-i18n="tr.eyebrow">Trailer</span><h2 data-i18n="tr.title">See NPCme in action</h2></div>
     <a class="btn" href="game.html" data-icon="swords" data-i18n="explore.game">Power Clash</a></div>
   <div class="trailer card rv"><video id="trailerVid" src="assets/trailer.webm" poster="assets/trailer-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" controls aria-label="NPCme trailer: 3D crowd, holo cards and Power Clash"></video></div>
 </div></section>
-
-<section id="explore">
-  <div class="wrap">
-    <h2 class="rv" data-i18n="explore.title">Explore the world</h2>
-    <div class="grid4">
-      <a class="card xcard rv" href="cards.html"><span class="ico" data-icon="cards"></span><h3 data-i18n="explore.cards">NPC Cards</h3><p data-i18n="explore.cardsd"></p></a>
-      <a class="card xcard rv" href="game.html"><span class="ico" data-icon="swords"></span><h3 data-i18n="explore.game">Power Clash</h3><p data-i18n="explore.gamed"></p></a>
-      <a class="card xcard rv" href="secrets.html"><span class="ico" data-icon="eye"></span><h3 data-i18n="explore.secrets">Hidden Messages</h3><p data-i18n="explore.secretsd"></p></a>
-      <a class="card xcard rv" href="apps.html"><span class="ico" data-icon="apps"></span><h3 data-i18n="explore.apps">Apps</h3><p data-i18n="explore.appsd"></p></a>
-      <a class="card xcard rv" href="roadmap.html"><span class="ico" data-icon="map"></span><h3 data-i18n="explore.roadmap">Roadmap</h3><p data-i18n="explore.roadmapd"></p></a>
-      <a class="card xcard rv" href="whitepaper.html"><span class="ico" data-icon="scroll"></span><h3 data-i18n="explore.wp">Whitepaper</h3><p data-i18n="explore.wpd"></p></a>
-      <a class="card xcard rv" href="join.html"><span class="ico" data-icon="team"></span><h3 data-i18n="explore.join">Join &amp; Build</h3><p data-i18n="explore.joind"></p></a>
-    </div>
-  </div>
-</section>
 
 <section id="game">
   <button class="spot" data-spot="2" style="top:30%;inset-inline-end:9%" aria-label="glitch">∷</button>
@@ -92,64 +91,6 @@
 </section>
 
 <div class="marq alt" aria-hidden="true"><div id="marq2"></div></div>
-
-<section id="tools">
-  <button class="spot" data-spot="3" style="bottom:7%;inset-inline-start:42%" aria-label="glitch">▒</button>
-  <div class="wrap">
-    <h2 class="rv" data-i18n="tools.title">NPC Tools</h2>
-    <div class="grid2" style="margin-top:22px">
-      <div class="card rv">
-        <h3 class="th" data-icon="scan" data-i18n="det.title">NPC Script Detector</h3>
-        <p class="verdict" data-i18n="det.sub">Paste a message.</p>
-        <textarea id="detIn" data-i18n-ph="det.ph" placeholder="Paste text here…" maxlength="2000"></textarea>
-        <div class="row"><button class="btn pri" id="detBtn" type="button" data-icon="scan" data-i18n="det.btn">Scan</button></div>
-        <div id="detOut" hidden>
-          <div class="score"><span id="detScore">0</span>%</div>
-          <p class="verdict" id="detVerdict"></p>
-          <div class="row">
-            <button class="btn" id="detDl" type="button" data-icon="download" data-i18n="det.dl">Download card</button>
-            <a class="btn" id="detShare" href="#" target="_blank" rel="noopener noreferrer" data-icon="x" data-i18n="det.share">Share on X</a>
-          </div>
-        </div>
-      </div>
-      <div class="card rv">
-        <h3 class="th" data-icon="user" data-i18n="pfp.title">Awakening PFP Maker</h3>
-        <p class="verdict" data-i18n="pfp.sub">Upload a picture.</p>
-        <canvas id="pfp" width="800" height="800"></canvas>
-        <div class="row">
-          <label class="btn" for="pfpFile" data-icon="upload" data-i18n="pfp.upload">Upload image</label>
-          <input id="pfpFile" type="file" accept="image/*" hidden>
-          <div class="seg"><button type="button" id="pfpGrey" data-i18n="pfp.grey">Asleep</button><button type="button" id="pfpAwake" class="on" data-i18n="pfp.awake">Awake</button></div>
-          <button class="btn" id="pfpDl" type="button" data-icon="download" data-i18n="pfp.dl">Download PFP</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="wall">
-  <button class="spot" data-spot="4" style="top:10%;inset-inline-end:4%" aria-label="glitch">▫</button>
-  <div class="wrap">
-    <h2 class="rv" data-i18n="wall.title">Support Wall</h2>
-    <p class="sub rv" data-i18n="wall.sub">Ideas, designs, code, raids and donations.</p>
-    <div class="daily rv" id="daily"></div>
-    <div class="chips" id="chips"></div>
-    <div class="wall" id="wallGrid"></div>
-
-    <div class="card rv" style="margin-top:26px">
-      <h3 class="th" data-icon="pen" data-i18n="form.title">Add your contribution</h3>
-      <form id="wallForm" class="formgrid" novalidate>
-        <input class="" type="text" id="fHandle" maxlength="32" data-i18n-ph="form.handle" placeholder="Your handle (e.g. @name)" autocomplete="off">
-        <select id="fCat"></select>
-        <textarea class="full" id="fText" maxlength="280" data-i18n-ph="form.text" placeholder="What did you do? (max 280 characters)"></textarea>
-        <div class="full"><label for="fImg" class="verdict" data-i18n="form.img">Screenshot (optional)</label><input type="file" id="fImg" accept="image/*"></div>
-        <div class="full"><button class="btn pri" type="submit" data-icon="arrow" data-i18n="form.send">Submit</button>
-          <div class="msg" id="fMsg" role="status"></div>
-          <small class="verdict" data-i18n="form.note">Submissions are moderated.</small></div>
-      </form>
-    </div>
-  </div>
-</section>
 
 <section id="father">
   <button class="spot" data-spot="5" style="top:44%;inset-inline-start:3%" aria-label="glitch">∷</button>
@@ -203,10 +144,10 @@
 <script src="js/i18n.js"></script>
 <script src="js/i18n-pages.js"></script>
 <script src="js/i18n-cards.js"></script>
+<script src="js/i18n-awaken.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/mascot.js"></script>
 <script src="js/content-cards.js"></script>
-<script src="js/illustrations.js"></script>
 <script src="js/shell.js"></script>
 <script src="js/app.js"></script>
 

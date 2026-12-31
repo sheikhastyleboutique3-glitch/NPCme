@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wake Up: the Awakening Hub · $NPCme</title>
+<meta name="description" content="A daily glitch puzzle, an interactive awakening story, a manipulation-spotting game and your NPC Passport.">
+<meta property="og:title" content="Wake Up · $NPCme">
+<meta property="og:description" content="A daily glitch puzzle, an interactive awakening story, a manipulation-spotting game and your NPC Passport.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image" content="https://raw.githubusercontent.com/sheikhastyleboutique3-glitch/NPCme/main/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/sheikhastyleboutique3-glitch/NPCme/main/assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap">
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" integrity="sha384-/Ko/tqVwPYurnBe+Mj8WWw+39WmyOZn/kU+neqXn4hRxGI575k07mB/hIekAT51+" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="awaken">
+<main>
+<section class="pagehead awhead"><div class="wrap">
+  <span class="eyebrow" data-i18n="aw.eyebrow">New every day</span>
+  <h1 data-i18n="aw.title">Wake Up</h1>
+  <p class="sub" data-i18n="aw.sub"></p>
+  <div class="card questbox">
+    <div class="sechead"><h3 class="th" data-icon="bolt" data-i18n="aw.quests">Today's quests</h3><span class="tag" id="qCount"></span></div>
+    <div class="xpbar"><i id="qBar"></i></div>
+    <div class="quests" id="quests"></div>
+    <div class="tag" id="qAll" role="status"></div>
+  </div>
+  <nav class="subnav" aria-label="Sections"><a href="#daily" data-icon="glitch" data-i18n="aw.t.daily">Daily Glitch</a><a href="#story" data-icon="book" data-i18n="aw.t.story">The Journey</a><a href="#script" data-icon="shield" data-i18n="aw.t.script">Spot the Script</a><a href="#passport" data-icon="user" data-i18n="aw.t.pass">NPC Passport</a></nav>
+</div></section>
+<section class="tight" id="daily"><div class="wrap narrow"><h2 data-i18n="dg.title">Daily Glitch</h2><p class="verdict" data-i18n="dg.how"></p><div class="card" id="dgBox"></div></div></section>
+<section class="tight" id="story"><div class="wrap narrow"><h2 data-i18n="st.title">The Journey</h2><div class="card stcard" id="stBox"></div></div></section>
+<section class="tight" id="script"><div class="wrap narrow"><h2 data-i18n="ss.title">Spot the Script</h2><div class="card sscard" id="ssBox"></div></div></section>
+<section class="tight" id="passport"><div class="wrap narrow"><h2 data-i18n="pp.title">NPC Passport</h2><p class="verdict" data-i18n="pp.how"></p>
+  <div class="card ppcard"><canvas id="ppCv" width="1080" height="1350" role="img" aria-label="Your NPC Passport"></canvas>
+    <div><label class="verdict" for="ppName" data-i18n="pp.name">Your name or handle</label><input type="text" id="ppName" maxlength="24" autocomplete="off">
+    <div class="row"><button class="btn pri" id="ppDl" type="button" data-icon="download" data-i18n="pp.dl">Download passport</button><a class="btn" id="ppShare" target="_blank" rel="noopener noreferrer" data-icon="x" data-i18n="pp.share">Share on X</a></div></div>
+  </div></div></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-pages.js"></script>
+<script src="js/i18n-cards.js"></script>
+<script src="js/i18n-awaken.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/content-cards.js"></script>
+<script src="js/content-awaken.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/awaken.js"></script>
+</body>
+</html>

@@ -3,7 +3,8 @@
 Static site: plain HTML, CSS and JavaScript. No build step, no npm, no backend.
 
 ## Pages
-- `index.html`: home. It has the 3D NPC crowd, the Awakening glitch game, the Script Detector, the PFP Maker, the Support Wall, Father & Son and the Buy hub.
+- `awaken.html`: Awakening Hub. Daily Glitch (same code for everyone each day, shareable result), The Journey (interactive story), Spot the Script (manipulation/scam awareness), NPC Passport and daily quests. Texts are in `js/content-awaken.js`. The daily code is derived from the date in the browser, so a determined player can compute it; do not attach prizes to it.
+- `index.html`: home. It has the 3D NPC crowd, the three paths, the trailer, the Awakening glitch game, Father & Son and the Buy hub.
 - `cards.html`: NPC digital trading cards.
   - There are 9 cards with 4 tiers each, and each card's art changes at every tier.
   - Visitors get one daily pack.
@@ -13,10 +14,11 @@ Static site: plain HTML, CSS and JavaScript. No build step, no npm, no backend.
   - It lists songs and films played backwards, each labelled deliberate, alleged, court or science, with its source link.
   - It includes the audio Reverse Lab, which the Backmasker card unlocks.
   - It also has an "Exploring reality" section.
-- `apps.html`: Awakening Quiz, Loop Breaker (daily) and NPC Meme Maker.
+- `apps.html`: Awakening Quiz, Loop Breaker, Meme Maker, Script Detector and PFP Maker.
 - `roadmap.html`: phases and launch schedule. Dates are calculated from `LAUNCH_DATE`.
 - `whitepaper.html`: the whitepaper. The "Print / Save as PDF" button makes a PDF.
-- `join.html`: where to take part, roles, open tasks, rules, brand kit and donations.
+- `game.html`: NPC Power Clash.
+- `join.html`: Support Wall, where to take part, roles, open tasks, rules, brand kit and donations.
 
 ## Libraries (open source, loaded from jsDelivr with SRI integrity hashes; the site still works if they fail)
 - Three.js 0.160 (MIT): 3D crowd on the home page.

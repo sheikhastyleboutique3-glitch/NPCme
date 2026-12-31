@@ -199,7 +199,7 @@
       '<div><h4 data-i18n="ft.links"></h4><a href="apps.html" data-i18n="nav.apps"></a><a href="roadmap.html" data-i18n="nav.roadmap"></a><a href="whitepaper.html" data-i18n="nav.whitepaper"></a><a href="join.html" data-i18n="nav.join"></a></div>' +
       '<div><h4 data-i18n="ft.social"></h4><a id="fX" target="_blank" rel="noopener noreferrer" data-icon="x" data-i18n="jn.channel.x"></a><a id="fTg" target="_blank" rel="noopener noreferrer" data-icon="telegram" data-i18n="jn.channel.tg"></a><a id="fGh" target="_blank" rel="noopener noreferrer" data-icon="github" data-i18n="jn.channel.gh"></a><a id="fFa" target="_blank" rel="noopener noreferrer" data-icon="x">NPC (father) on X</a></div>' +
       '<div><h4 data-i18n="ft.legal"></h4><p class="small" data-i18n="risk"></p><p class="small" data-i18n="ft.privacy"></p></div></div>' +
-      '<div class="copy" data-i18n="ft.copy"></div></div>';
+      '<div class="row center"><button class="btn" id="installBtn" type="button" data-icon="download" data-i18n="ft.install" hidden>Install app</button></div><div class="copy" data-i18n="ft.copy"></div></div>';
     document.body.appendChild(f);
     NP.setLink($("#fX"), C.X_URL); NP.setLink($("#fTg"), C.TELEGRAM_URL); NP.setLink($("#fGh"), C.GITHUB_URL); NP.setLink($("#fFa"), C.FATHER_X);
   }
@@ -251,5 +251,17 @@
     try { var lenis = new window.Lenis({ lerp: 0.12, smoothWheel: true, prevent: function (n) { return !!(n.closest && n.closest("dialog, #mainNav, .playarea textarea")); } }); (function raf(tm) { lenis.raf(tm); requestAnimationFrame(raf); })(performance.now()); NP.lenis = lenis; } catch (e) {}
   });
   buildFooter();
+  /* Offline support + "Install app" (PWA). */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+  var deferredInstall = null;
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstall = e; var b = $("#installBtn"); if (b) b.hidden = false; });
+  addEventListener("appinstalled", function () { var b = $("#installBtn"); if (b) b.hidden = true; NP.toast(NP.t("ft.installed"), "check"); });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("#installBtn")) return;
+    if (deferredInstall) { deferredInstall.prompt(); deferredInstall.userChoice.finally(function () { deferredInstall = null; $("#installBtn").hidden = true; }); }
+  });
+  addEventListener("offline", function () { NP.toast(NP.t("ft.offline"), "info"); });
   NP.init = function () { NP.setLang(NP.lang); CARDS.checkMythic(); CARDS.applyFx(); NP.reveal(document); };
 })();

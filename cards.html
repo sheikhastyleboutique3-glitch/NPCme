@@ -33,6 +33,7 @@
     <div class="cta">
       <button class="btn pri" id="heroPack" type="button" data-icon="gift" data-i18n="cd.openPack">Open today's pack</button>
       <button class="btn" id="heroDuel" type="button" data-icon="swords" data-i18n="pl.duel">Card Duel</button>
+      <button class="btn" id="tiltBtn" type="button" data-icon="sparkle" data-i18n="cd.tilt" hidden>Enable tilt</button>
     </div>
   </div>
   <div class="showcase rv" id="showcase" aria-hidden="true"></div>
@@ -46,6 +47,12 @@
   <div class="sechead"><div><span class="eyebrow" data-i18n="cd.binder">Binder</span><h2 data-i18n="cd.collection">Collection</h2></div>
     <div class="setprog"><span class="tag" id="ownCount"></span><div class="xpbar" id="setBar"><i></i></div><span class="tag"><span data-i18n="cd.equipped">Equipped</span>: <b id="eqName"></b></span></div></div>
   <div class="collection" id="collection"></div>
+  <details class="howto card" id="backupBox"><summary data-icon="copy" data-i18n="cd.backup">Backup / move to another device</summary>
+    <p class="verdict" data-i18n="cd.backupHow"></p>
+    <div class="row"><button class="btn pri" id="bkExport" type="button" data-icon="download" data-i18n="cd.bkExport">Create backup code</button><button class="btn" id="bkCopy" type="button" data-icon="copy" data-i18n="buy.copy">Copy</button></div>
+    <textarea id="bkCode" rows="3" spellcheck="false" autocomplete="off" aria-label="backup code" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:12px"></textarea>
+    <div class="row"><button class="btn" id="bkImport" type="button" data-icon="upload" data-i18n="cd.bkImport">Restore from code</button><span class="tag" id="bkMsg" role="status"></span></div>
+  </details>
   <details class="howto card"><summary data-icon="info" data-i18n="cd.how">How cards work</summary>
     <ol class="steps2 small2"><li data-i18n="cd.h1"></li><li data-i18n="cd.h2"></li><li data-i18n="cd.h3"></li><li data-i18n="cd.h4"></li><li data-i18n="cd.h5"></li><li data-i18n="cd.h6"></li></ol></details>
 </div></section>

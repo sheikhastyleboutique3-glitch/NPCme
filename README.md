@@ -30,6 +30,12 @@ Static site: plain HTML, CSS and JavaScript. No build step, no npm, no backend.
 - `js/cardart.js` draws each card as a trading card: rarity frame, AWR (HP), type energy, 2 moves, weakness/resistance/retreat, flavour text, set number, and a card back.
 - `js/content-battle.js` holds the types, card stats/moves and the 5-agent ladder. Edit numbers there to rebalance.
 
+## Balance
+`node tools/sim-duel.cjs` simulates 4,000 duels per card, tier and Agent and prints win rates. Re-run it after changing numbers in `js/content-battle.js`.
+
+## Offline / app
+`sw.js` caches the site so it works offline and can be installed ("Install the NPCme app" button in the footer on Android/desktop Chrome; "Add to Home Screen" on iPhone). Pages and scripts load network-first, so updates appear immediately. Bump `VERSION` in `sw.js` when you add new files.
+
 ## Design system
 - `js/icons.js`: 75 custom SVG icons drawn on one 24px grid with the same stroke weight, plus the NPCme logo mark. In HTML, write `<span data-icon="cards"></span>`; in JS, call `NPCME_ICON("cards")`. The whole set is shown on `join.html` (Brand kit), where each icon can be downloaded as an SVG.
 - `js/mascot.js` and `js/cardart.js`: the mascot and the card art are generated as vector graphics. Each card's art changes at every tier.

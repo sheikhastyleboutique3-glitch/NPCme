@@ -28,9 +28,25 @@
     if (!opts.still) tiltable(w);
     return w;
   }
+  /* Phone tilt: cards follow the gyroscope (deviceorientation). iOS needs a permission tap (see #tiltBtn). */
+  var tilters = [], gyroOn = false;
+  function onGyro(e) {
+    if (e.gamma === null || e.beta === null) return;
+    var gx = 50 + Math.max(-1, Math.min(1, e.gamma / 28)) * 50, gy = 50 + Math.max(-1, Math.min(1, (e.beta - 40) / 28)) * 50;
+    tilters = tilters.filter(function (f) { return f.alive(); });
+    tilters.forEach(function (f) { f.gyro(gx, gy); });
+  }
+  function startGyro() { if (gyroOn) return; gyroOn = true; window.addEventListener("deviceorientation", onGyro, { passive: true }); }
+  var coarse = matchMedia("(pointer: coarse)").matches;
+  if (coarse && !NP.reduce && window.DeviceOrientationEvent) {
+    if (typeof DeviceOrientationEvent.requestPermission === "function") {
+      var tb = $("#tiltBtn"); if (tb) { tb.hidden = false; tb.addEventListener("click", function () { DeviceOrientationEvent.requestPermission().then(function (r) { if (r === "granted") { startGyro(); tb.hidden = true; NP.toast(t("cd.tiltOn"), "sparkle"); } }).catch(function () {}); }); }
+    } else startGyro();
+  }
   function tiltable(w) {
     if (NP.reduce) return;
     var tx = 50, ty = 50, cx = 50, cy = 50, raf = 0, active = false;
+    tilters.push({ alive: function () { return w.isConnected; }, gyro: function (x, y) { if (active) return; var r = w.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; tx = x; ty = y; w.classList.add("live"); kick(); } });
     function loop() {
       cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14;
       var rx = (cy - 50) / 50 * -14, ry = (cx - 50) / 50 * 18;
@@ -352,9 +368,11 @@
           var fx = m.fx || {};
           var go = function (bonus) {
             var dmg = m.dmg + (bonus || 0) - A.weak; A.weak = 0;
-            var k = mult(A, D);
-            if (k === 2) dmg *= 2; if (k === -1) dmg -= 20;
+            var k = mult(A, D), crit = false;
+            if (dmg > 0) { var v = dmg * (0.85 + Math.random() * 0.3); if (Math.random() < (B.critChance || 0)) { v *= 1.5; crit = true; } dmg = Math.max(5, Math.round(v / 5) * 5); }
+            if (k === 2) dmg = Math.round(dmg * (B.weakMult || 2) / 5) * 5; if (k === -1) dmg -= (B.resist || 20);
             dmg = Math.max(0, dmg);
+            if (crit) { floatText(D.node, t("pl.crit"), "eff crit"); }
             D.hp -= dmg;
             SFX.play(dmg >= 50 ? "bigHit" : "hit"); shake(D.cw); D.cw.classList.add("flash"); later(function () { D.cw.classList.remove("flash"); }, 300);
             floatText(D.cw, "−" + dmg, "dmgf");
@@ -571,6 +589,40 @@
     if (tier >= 3) [["Matrix", 120], ["Rainbow", "rainbow"]].forEach(function (p) { var b = el("button", "btn", p[0]); b.type = "button"; b.addEventListener("click", function () { s.rain.hue = p[1]; K.save(); SFX.play("toggle"); }); row.appendChild(b); });
     var rs = NP.ib("button", "btn", t("pl.reset"), "loop"); rs.addEventListener("click", function () { s.rain = { speed: 1, hue: null }; K.save(); sp.value = 10; }); row.appendChild(rs);
   }
+
+  /* ---------------- backup code: NPCME1.<base64 json>.<fnv checksum> ---------------- */
+  function b64e(str) { return btoa(unescape(encodeURIComponent(str))); }
+  function b64d(str) { return decodeURIComponent(escape(atob(str))); }
+  function makeCode() {
+    var s = K.state(), loop = NP.LS.get("npcme_loop", []);
+    var data = { v: 1, own: s.own, eq: s.eq, best: s.best, duel: s.duel || 0, found: NP.found(), loop: Array.isArray(loop) ? loop.slice(-60) : [] };
+    var body = b64e(JSON.stringify(data));
+    return "NPCME1." + body + "." + NP.fnv(body).toString(36);
+  }
+  function readCode(code) {
+    var m = /^NPCME1\.([A-Za-z0-9+/=]+)\.([a-z0-9]+)$/.exec(String(code).trim());
+    if (!m || NP.fnv(m[1]).toString(36) !== m[2]) throw new Error("checksum");
+    var d = JSON.parse(b64d(m[1])); if (!d || d.v !== 1 || typeof d.own !== "object") throw new Error("format");
+    var own = {}, ids = CAT.cards.map(function (c) { return c.id; });
+    Object.keys(d.own).forEach(function (k) { var x = +d.own[k]; if (ids.indexOf(k) !== -1 && isFinite(x) && x >= 0 && x <= 100000) own[k] = Math.floor(x); });
+    if (!Object.prototype.hasOwnProperty.call(own, "dormant")) own.dormant = 0;
+    var best = {}; Object.keys(d.best || {}).forEach(function (k) { var x = +d.best[k]; if (/^[a-z]{2,12}$/.test(k) && isFinite(x) && x >= 0 && x < 1e6) best[k] = Math.floor(x); });
+    var found = (Array.isArray(d.found) ? d.found : []).filter(function (x) { return /^[1-7]$/.test(String(x)); }).map(String).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    var loop = (Array.isArray(d.loop) ? d.loop : []).filter(function (x) { return /^\d{4}-\d{2}-\d{2}$/.test(x); }).slice(-60);
+    return { own: own, eq: own[d.eq] !== undefined ? d.eq : "dormant", best: best, duel: Math.max(0, Math.min(B.enemies.length, Math.floor(+d.duel || 0))), found: found, loop: loop };
+  }
+  (function () {
+    var ta = $("#bkCode"), msg = $("#bkMsg"); if (!ta) return;
+    $("#bkExport").addEventListener("click", function () { ta.value = makeCode(); ta.select(); msg.textContent = t("cd.bkMade"); SFX.play("xp"); });
+    $("#bkCopy").addEventListener("click", function () { if (!ta.value) ta.value = makeCode(); if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(function () {}); else { ta.select(); try { document.execCommand("copy"); } catch (e) {} } NP.toast(t("jn.copied"), "copy"); });
+    $("#bkImport").addEventListener("click", function () {
+      var r; try { r = readCode(ta.value); } catch (e) { msg.textContent = t("cd.bkBad"); SFX.play("wrong"); return; }
+      if (!confirm(t("cd.bkConfirm"))) return;
+      var s = K.state(); s.own = r.own; s.eq = r.eq; s.best = r.best; s.duel = r.duel; K.save();
+      NP.setFound(r.found); NP.LS.set("npcme_loop", r.loop);
+      msg.textContent = t("cd.bkDone"); SFX.play("tierup"); K.applyFx(); renderAll();
+    });
+  })();
 
   /* ---------------- wiring ---------------- */
   function renderAll() { renderShowcase(); renderCollection(); renderPack(); renderPlayHub(); }

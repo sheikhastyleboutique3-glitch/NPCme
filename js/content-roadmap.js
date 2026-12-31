@@ -44,8 +44,8 @@ window.NPCME_ROADMAP = [
   { id: "p4", offset: [60, 120], title: { en: "Phase 4 · Lucid", ar: "المرحلة ٤ · الوعي" },
     goal: { en: "Take the experience everywhere.", ar: "نقل التجربة إلى كل مكان." },
     items: [
-      { s: "planned", en: "Installable mobile app (PWA) with the daily Loop Breaker and your NPC cards", ar: "تطبيق جوال قابل للتثبيت (PWA) مع كاسر الحلقة اليومي وبطاقات NPC" },
-      { s: "planned", en: "Card backup code: move your collection to another device", ar: "رمز نسخ احتياطي للبطاقات: انقل مجموعتك إلى جهاز آخر" },
+      { s: "done", en: "Installable mobile app (PWA) with offline mode, the daily Loop Breaker and your NPC cards", ar: "تطبيق جوال قابل للتثبيت (PWA) مع كاسر الحلقة اليومي وبطاقات NPC" },
+      { s: "done", en: "Card backup code: move your collection to another device", ar: "رمز نسخ احتياطي للبطاقات: انقل مجموعتك إلى جهاز آخر" },
       { s: "planned", en: "Telegram bot: daily glitch and streaks", ar: "بوت تيليجرام: خلل يومي وسلاسل أيام" },
       { s: "planned", en: "More languages (community translators)", ar: "لغات أكثر (مترجمو المجتمع)" },
       { s: "planned", en: "Joint events with the NPC community, if agreed", ar: "فعاليات مشتركة مع مجتمع NPC إن تم الاتفاق" }

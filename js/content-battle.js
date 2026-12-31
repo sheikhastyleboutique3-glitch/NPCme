@@ -1,7 +1,10 @@
 /* Battle stats for NPC cards + the enemy ladder for Card Duel. Edit freely.
    Types form a cycle: glitch > code > signal > dream > loop > glitch. "origin" and "awake" are neutral.
-   Weakness = x2 damage. Resistance = -20 damage. Each tier adds +20 AWR (HP) and +10 to every move. */
+   Weakness = x1.5 damage. Resistance = -10 damage (see weakMult / resist). Each tier adds +20 AWR (HP) and +10 to every move. */
 window.NPCME_BATTLE = {
+  critChance: 0.1,
+  weakMult: 1.5,             // damage multiplier when the defender is weak to the attacker's type
+  resist: 10,                // damage reduction when the defender resists the attacker's type           // 10% chance of a x1.5 critical hit; every hit also varies by ±15% (rounded to 5)
   types: {
     glitch: { c: "#2fd6e8", c2: "#0b5560", icon: "glitch", en: "Glitch", ar: "خلل", beats: "code" },
     code:   { c: "#ffb938", c2: "#6b4300", icon: "terminal", en: "Code", ar: "شيفرة", beats: "signal" },
@@ -35,9 +38,9 @@ window.NPCME_BATTLE = {
   /* Card Duel ladder. Enemies are "Agents" of the script. reward = XP to the card you used (daily cap applies). */
   enemies: [
     { id: "a1", type: "origin", hp: 50, name: { en: "Script Guard", ar: "حارس النص" }, moves: [{ cost: 1, dmg: 10, en: "Repeat After Me", ar: "كرر ورائي" }, { cost: 2, dmg: 20, en: "Stay In Line", ar: "التزم الصف" }], reward: 15 },
-    { id: "a2", type: "loop", hp: 70, name: { en: "Loop Warden", ar: "حارس الحلقة" }, moves: [{ cost: 1, dmg: 10, fx: { heal: 10 }, en: "Again", ar: "مرة أخرى" }, { cost: 3, dmg: 40, en: "Groundhog Day", ar: "اليوم المتكرر" }], reward: 20 },
-    { id: "a3", type: "signal", hp: 90, name: { en: "Noise Sentinel", ar: "حارس الضجيج" }, moves: [{ cost: 2, dmg: 30, en: "White Noise", ar: "ضجيج أبيض" }, { cost: 3, dmg: 40, fx: { drain: 1 }, en: "Jam", ar: "تشويش" }], reward: 25 },
-    { id: "a4", type: "code", hp: 110, name: { en: "Code Enforcer", ar: "منفّذ الشيفرة" }, moves: [{ cost: 2, dmg: 40, en: "Patch", ar: "ترقيع" }, { cost: 4, dmg: 70, en: "Hard Reset", ar: "إعادة ضبط" }], reward: 30 },
-    { id: "a5", type: "glitch", hp: 150, name: { en: "The Overseer", ar: "المراقب الأعلى" }, moves: [{ cost: 2, dmg: 40, fx: { weaken: 10 }, en: "Surveillance", ar: "مراقبة" }, { cost: 4, dmg: 90, en: "System Override", ar: "تجاوز النظام" }], reward: 40 }
+    { id: "a2", type: "loop", hp: 60, name: { en: "Loop Warden", ar: "حارس الحلقة" }, moves: [{ cost: 1, dmg: 10, en: "Again", ar: "مرة أخرى" }, { cost: 3, dmg: 30, fx: { heal: 10 }, en: "Groundhog Day", ar: "اليوم المتكرر" }], reward: 20 },
+    { id: "a3", type: "signal", hp: 80, name: { en: "Noise Sentinel", ar: "حارس الضجيج" }, moves: [{ cost: 2, dmg: 20, en: "White Noise", ar: "ضجيج أبيض" }, { cost: 3, dmg: 30, fx: { drain: 1 }, en: "Jam", ar: "تشويش" }], reward: 25 },
+    { id: "a4", type: "code", hp: 100, name: { en: "Code Enforcer", ar: "منفّذ الشيفرة" }, moves: [{ cost: 2, dmg: 30, en: "Patch", ar: "ترقيع" }, { cost: 4, dmg: 60, en: "Hard Reset", ar: "إعادة ضبط" }], reward: 30 },
+    { id: "a5", type: "glitch", hp: 130, name: { en: "The Overseer", ar: "المراقب الأعلى" }, moves: [{ cost: 2, dmg: 30, fx: { weaken: 10 }, en: "Surveillance", ar: "مراقبة" }, { cost: 4, dmg: 80, en: "System Override", ar: "تجاوز النظام" }], reward: 40 }
   ]
 };

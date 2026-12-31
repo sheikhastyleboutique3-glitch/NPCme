@@ -110,8 +110,8 @@
     var weak = null, res = null; Object.keys(types).forEach(function (k) { if (types[k].beats === st.type) weak = k; }); res = ty.beats;
     var by = 744;
     s.push('<rect x="40" y="' + (by - 28) + '" width="550" height="44" rx="10" fill="#0b0b0d" fill-opacity=".4"/>');
-    s.push('<text x="58" y="' + (by - 2) + '" font-size="13" font-weight="700" letter-spacing="1.5" fill="#fff" fill-opacity=".7">WEAKNESS</text>' + (weak ? energy(weak, 160, by - 7, 12) + '<text x="178" y="' + (by - 1) + '" font-size="18" font-weight="700" fill="#fff">×2</text>' : '<text x="152" y="' + (by - 1) + '" font-size="18" fill="#fff">—</text>'));
-    s.push('<text x="232" y="' + (by - 2) + '" font-size="13" font-weight="700" letter-spacing="1.5" fill="#fff" fill-opacity=".7">RESISTANCE</text>' + (res ? energy(res, 348, by - 7, 12) + '<text x="366" y="' + (by - 1) + '" font-size="18" font-weight="700" fill="#fff">−20</text>' : '<text x="342" y="' + (by - 1) + '" font-size="18" fill="#fff">—</text>'));
+    s.push('<text x="58" y="' + (by - 2) + '" font-size="13" font-weight="700" letter-spacing="1.5" fill="#fff" fill-opacity=".7">WEAKNESS</text>' + (weak ? energy(weak, 160, by - 7, 12) + '<text x="178" y="' + (by - 1) + '" font-size="18" font-weight="700" fill="#fff">×' + (T().weakMult || 2) + '</text>' : '<text x="152" y="' + (by - 1) + '" font-size="18" fill="#fff">—</text>'));
+    s.push('<text x="232" y="' + (by - 2) + '" font-size="13" font-weight="700" letter-spacing="1.5" fill="#fff" fill-opacity=".7">RESISTANCE</text>' + (res ? energy(res, 348, by - 7, 12) + '<text x="366" y="' + (by - 1) + '" font-size="18" font-weight="700" fill="#fff">−' + (T().resist || 20) + '</text>' : '<text x="342" y="' + (by - 1) + '" font-size="18" fill="#fff">—</text>'));
     s.push('<text x="430" y="' + (by - 2) + '" font-size="13" font-weight="700" letter-spacing="1.5" fill="#fff" fill-opacity=".7">RETREAT</text>');
     for (var rr = 0; rr < (st.retreat || 0); rr++) s.push('<circle cx="' + (522 + rr * 22) + '" cy="' + (by - 7) + '" r="9" fill="#fff" fill-opacity=".85"/>');
     // flavor

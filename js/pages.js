@@ -82,7 +82,7 @@
     var st = $("#steps"); st.textContent = ""; J.steps[NP.lang].forEach(function (s) { st.appendChild(el("li", "", s)); });
     var bt = $("#bounties"); bt.textContent = "";
     J.bounties.forEach(function (b) {
-      var c = el("div", "card bounty"); if (b.art && window.NPCME_ART_URL) { var bi = el("img", "artimg"); bi.alt = ""; bi.loading = "lazy"; bi.src = window.NPCME_ART_URL(b.art, 0, "SAMPLE", "#ffd466"); c.appendChild(bi); } c.appendChild(NP.ib("span", "tag", t("jn.size") + " " + b.size + " · " + t("jn.open") + " · SAMPLE", "code"));
+      var c = el("div", "card bounty"); if (b.art && window.NPCME_ART_URL) { var bi = el("img", "artimg"); bi.alt = ""; bi.width = 640; bi.height = 400; bi.loading = "lazy"; bi.src = window.NPCME_ART_URL(b.art, 0, "SAMPLE", "#ffd466"); c.appendChild(bi); } c.appendChild(NP.ib("span", "tag", t("jn.size") + " " + b.size + " · " + t("jn.open") + " · SAMPLE", "code"));
       c.appendChild(el("p", "", NP.pick(b.t))); bt.appendChild(c);
     });
     var ru = $("#rules"); ru.textContent = ""; J.rules[NP.lang].forEach(function (s) { ru.appendChild(el("li", "", s)); });

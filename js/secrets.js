@@ -21,7 +21,7 @@
     var g = $("#cases"); g.textContent = "";
     S.cases.filter(function (c) { return filter === "all" || c.type === filter; }).forEach(function (c) {
       var a = el("article", "card case t-" + c.type);
-      if (c.art && window.NPCME_ART_URL) { var ci = el("img", "artimg"); ci.alt = ""; ci.loading = "lazy"; ci.src = window.NPCME_ART_URL(c.art, c.seed); a.appendChild(ci); }
+      if (c.art && window.NPCME_ART_URL) { var ci = el("img", "artimg"); ci.alt = ""; ci.width = 640; ci.height = 400; ci.loading = "lazy"; ci.src = window.NPCME_ART_URL(c.art, c.seed); a.appendChild(ci); }
       var top = el("div", "row"); top.style.marginTop = "0";
       top.appendChild(NP.ib("span", "pill tp-" + c.type, t("sc.f." + c.type), TICON[c.type])); top.appendChild(NP.ib("span", "tag", c.year, MICON[c.media] || "info"));
       a.appendChild(top);
@@ -40,7 +40,7 @@
     var g = $("#reality"); g.textContent = "";
     S.reality.forEach(function (r) {
       var a = el("article", "card");
-      if (r.art && window.NPCME_ART_URL) { var rim = el("img", "artimg"); rim.alt = ""; rim.loading = "lazy"; rim.src = window.NPCME_ART_URL(r.art, r.seed); a.appendChild(rim); }
+      if (r.art && window.NPCME_ART_URL) { var rim = el("img", "artimg"); rim.alt = ""; rim.width = 640; rim.height = 400; rim.loading = "lazy"; rim.src = window.NPCME_ART_URL(r.art, r.seed); a.appendChild(rim); }
       var ri = el("div", "rico"); ri.innerHTML = NP.icon(RICON[r.id] || "eye"); a.appendChild(ri);
       a.appendChild(el("h3", "", NP.pick(r.title)));
       a.appendChild(el("p", "verdict", NP.pick(r.text)));

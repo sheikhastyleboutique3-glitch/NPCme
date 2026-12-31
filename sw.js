@@ -1,8 +1,8 @@
 /* NPCme service worker: offline support + installable app.
    HTML/JS/CSS: network first (updates show immediately), cached copy when offline.
    Images, fonts, CDN libraries: cache first. Bump VERSION to drop old caches. */
-var VERSION = "npcme-v3.1";
-var CORE = ["./", "index.html", "cards.html", "apps.html", "secrets.html", "roadmap.html", "whitepaper.html", "join.html", "404.html",
+var VERSION = "npcme-v4.0";
+var CORE = ["./", "index.html", "cards.html", "apps.html", "secrets.html", "roadmap.html", "whitepaper.html", "join.html", "404.html", "game.html", "js/clash.js",
   "css/style.css", "manifest.webmanifest", "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png",
   "js/config.js", "js/sfx.js", "js/i18n.js", "js/i18n-pages.js", "js/i18n-cards.js", "js/icons.js", "js/mascot.js", "js/illustrations.js",
   "js/content-cards.js", "js/content-battle.js", "js/shell.js", "js/app.js", "js/apps.js", "js/cards.js", "js/cardart.js",
@@ -18,6 +18,7 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(req.url), same = url.origin === self.location.origin;
   var cdn = /^(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(url.hostname);
   if (!same && !cdn) return;
+  if (/\.(webm|mp4)$/.test(url.pathname) || req.headers.has("range")) return; // let the browser stream video directly
   var dynamic = same && (req.mode === "navigate" || /\.(html|js|css|webmanifest)$/.test(url.pathname) || url.pathname.endsWith("/"));
   if (dynamic) {
     e.respondWith(fetch(req).then(function (res) {

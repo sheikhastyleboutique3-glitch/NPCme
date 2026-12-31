@@ -171,7 +171,7 @@
 
   /* ----- header / footer ----- */
   var path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  var NAV = [["index.html", "nav.home", "sparkle"], ["cards.html", "nav.cards", "cards"], ["apps.html", "nav.apps", "apps"], ["secrets.html", "nav.secrets", "eye"], ["roadmap.html", "nav.roadmap", "map"], ["whitepaper.html", "nav.whitepaper", "scroll"], ["join.html", "nav.join", "team"], ["index.html#buy", "nav.buy", "wallet"]];
+  var NAV = [["index.html", "nav.home", "sparkle"], ["cards.html", "nav.cards", "cards"], ["game.html", "nav.game", "swords"], ["apps.html", "nav.apps", "apps"], ["secrets.html", "nav.secrets", "eye"], ["roadmap.html", "nav.roadmap", "map"], ["whitepaper.html", "nav.whitepaper", "scroll"], ["join.html", "nav.join", "team"], ["index.html#buy", "nav.buy", "wallet"]];
   function buildHeader() {
     var h = document.createElement("header");
     var links = NAV.map(function (n) {

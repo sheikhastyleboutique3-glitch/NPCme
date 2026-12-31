@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPC Power Clash · $NPCme</title>
+<meta name="description" content="NPC Power Clash: an anime-style fighting game with NPC world-leader parodies from fictional nations. Energy blasts, beams, auras and awakenings.">
+<meta property="og:title" content="NPC Power Clash · $NPCme">
+<meta property="og:description" content="NPC digital trading cards: collect, level up, transform and unlock games and add-ons.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image" content="https://raw.githubusercontent.com/sheikhastyleboutique3-glitch/NPCme/main/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/sheikhastyleboutique3-glitch/NPCme/main/assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap">
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" integrity="sha384-/Ko/tqVwPYurnBe+Mj8WWw+39WmyOZn/kU+neqXn4hRxGI575k07mB/hIekAT51+" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="game">
+<main>
+<section class="pagehead"><div class="wrap">
+  <span class="eyebrow rv" data-i18n="cl.eyebrow">Arcade · 1 vs 1 · best of 3</span>
+  <h1 class="rv" data-i18n="cl.title">NPC Power Clash</h1>
+  <p class="sub rv" data-i18n="cl.sub"></p>
+</div></section>
+<section class="tight"><div class="wrap">
+  <div id="clSelect" class="card clsel">
+    <div class="sechead"><h2 class="h2i" data-icon="user" data-i18n="cl.choose">Choose your fighter</h2><span class="tag" id="clWins"></span></div>
+    <div class="clroster" id="clRoster"></div>
+    <h3 class="th" data-icon="swords" data-i18n="cl.opponent">Opponent ladder</h3>
+    <div class="ladder" id="clLadder"></div>
+    <h3 class="th" data-icon="map" data-i18n="cl.arena">Arena</h3>
+    <div class="chips" id="clArenas"></div>
+    <div class="row"><button class="btn pri big" id="clFight" type="button" data-icon="bolt" data-i18n="cl.start">Fight</button></div>
+    <details class="howto"><summary data-icon="info" data-i18n="cl.controls">Controls</summary>
+      <div class="ctlgrid">
+        <span><kbd>A</kbd><kbd>D</kbd> <i data-i18n="cl.k.move">move</i></span><span><kbd>W</kbd> <i data-i18n="cl.k.jump">jump</i></span><span><kbd>S</kbd> <i data-i18n="cl.k.block">block</i></span>
+        <span><kbd>J</kbd> <i data-i18n="cl.k.punch">punch (3-hit combo)</i></span><span><kbd>K</kbd> <i data-i18n="cl.k.blast">energy blast</i></span><span><kbd>U</kbd> <i data-i18n="cl.k.charge">hold to charge energy</i></span>
+        <span><kbd>I</kbd> <i data-i18n="cl.k.beam">power beam (55 energy)</i></span><span><kbd>O</kbd> <i data-i18n="cl.k.awaken">awaken (full power bar)</i></span><span><kbd>Shift</kbd> <i data-i18n="cl.k.dash">dash</i></span><span><kbd>P</kbd> <i data-i18n="cl.k.pause">pause</i></span>
+      </div></details>
+  </div>
+  <div id="clArena" class="clarena" hidden>
+    <div class="clcanvas"><canvas id="clCanvas" width="960" height="540" aria-label="NPC Power Clash fight"></canvas></div>
+    <div class="clpad" id="clPad">
+      <div class="dpad"><button type="button" data-k="left" aria-label="left" data-icon="arrow" class="flipx"></button><button type="button" data-k="up" aria-label="jump" data-icon="vote"></button><button type="button" data-k="right" aria-label="right" data-icon="arrow"></button><button type="button" data-k="block" aria-label="block" data-icon="shield"></button></div>
+      <div class="apad"><button type="button" data-k="punch">J</button><button type="button" data-k="blast" data-icon="bolt"></button><button type="button" data-k="charge" data-icon="sparkle"></button><button type="button" data-k="beam" data-icon="signal"></button><button type="button" data-k="awaken" data-icon="star"></button><button type="button" data-k="dash" data-icon="arrow"></button></div>
+    </div>
+    <div class="row center"><button class="btn" id="clPause" type="button" data-icon="stop" data-i18n="cl.pause">Pause</button><button class="btn" id="clQuit" type="button" data-icon="close" data-i18n="cl.quit">Quit</button></div>
+    <div id="clResult" class="duelover" hidden></div>
+  </div>
+  <div class="risk" data-i18n="cl.disclaimer"></div>
+</div></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-pages.js"></script>
+<script src="js/i18n-cards.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/content-cards.js"></script>
+<script src="js/content-battle.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/clash.js"></script>
+</body>
+</html>

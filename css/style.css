@@ -662,3 +662,70 @@ header .wrap.nav{max-width:1340px}
 @media(max-width:640px){.vs{flex-direction:row;padding:0;justify-content:center}.vs b{font-size:24px}.coin{width:34px;height:34px}.arena{padding:10px;gap:10px}}
 .floattxt.crit{top:20%;color:#ff4fd8;font-size:20px}
 [hidden]{display:none!important}
+/* ===== NPC Power Clash ===== */
+.clsel{padding:24px}
+.clroster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0 22px}
+.clchar{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border-radius:16px;padding:0 0 10px;color:var(--fg);cursor:pointer;overflow:hidden;text-align:start;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
+.clchar:hover{transform:translateY(-4px)}
+.clchar.on{border-color:#ffd24a;box-shadow:0 0 0 2px #ffd24a,0 14px 30px -14px rgba(255,210,74,.6)}
+.clchar.locked{opacity:.4;cursor:not-allowed}
+.clp-bg{display:block;aspect-ratio:1;background:radial-gradient(circle at 50% 60%,var(--a),transparent 70%),linear-gradient(180deg,var(--s),#07080b);position:relative}
+.clp-bg svg{position:absolute;inset:8% 10% 0;width:80%;height:92%}
+.clchar.on .clp-bg{animation:auraPulse 1.2s ease-in-out infinite}
+@keyframes auraPulse{50%{filter:brightness(1.3) saturate(1.3)}}
+.clinfo{display:grid;gap:2px;padding:8px 10px 0}.clinfo b{font-size:15px}.clinfo small{color:#9aa1ad;font-size:12px}
+.clstat{font-style:normal;font-family:"JetBrains Mono",monospace;font-size:10px;color:#7df9ff}
+.cllock{position:absolute;top:10px;inset-inline-end:10px;color:#fff}
+.rung{cursor:pointer;color:var(--fg);text-align:start;font:inherit}.rung.sel{outline:2px solid #7df9ff}
+.btn.big{padding:14px 34px;font-size:18px}
+.ctlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px;color:#c9ccd2;font-size:13px}
+.ctlgrid i{font-style:normal}
+kbd{display:inline-block;min-width:24px;padding:2px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.2);border-bottom-width:3px;background:#14161b;font-family:"JetBrains Mono",monospace;font-size:12px;text-align:center;margin-inline-end:3px}
+.clarena{display:grid;gap:12px}
+.clcanvas{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px #000;background:#000;touch-action:none}
+.clcanvas canvas{display:block;width:100%;height:auto}
+.clpad{display:none;justify-content:space-between;gap:12px;user-select:none;-webkit-user-select:none;touch-action:none}
+@media (pointer:coarse){.clpad{display:flex}}
+.clpad button{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:700 18px "JetBrains Mono",monospace;display:inline-flex;align-items:center;justify-content:center;touch-action:none}
+.clpad button.on{background:rgba(125,249,255,.3);transform:scale(.94)}
+.clpad .ic{width:24px;height:24px}
+.dpad{display:grid;grid-template-columns:repeat(2,58px);gap:8px}
+.apad{display:grid;grid-template-columns:repeat(3,58px);gap:8px}
+.flipx .ic{transform:scaleX(-1)}
+
+/* ===== v4 HUD design pass (from ui-ux-pro-max: Cyberpunk UI / HUD style + pre-delivery checklist) ===== */
+:root{--font-hud:"Orbitron","Space Grotesk",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;--mut:#a3a9b4;--hud:#7df9ff;--gold:#ffd24a}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(58,160,232,.13),transparent 60%),radial-gradient(900px 700px at 50% 120%,rgba(70,209,122,.06),transparent 60%),var(--bg);background-attachment:fixed}
+html:not(.rtl) h1,html:not(.rtl) .cardhero h1,html:not(.rtl) .pagehead h1{font-family:var(--font-hud);font-weight:900;letter-spacing:.01em;text-transform:uppercase}
+html:not(.rtl) h2{font-family:var(--font-hud);font-weight:700;letter-spacing:.02em;font-size:clamp(24px,3.4vw,40px)}
+.eyebrow,.tag,.hud,.kicker,.range,.clstat,.pill{font-family:var(--font-mono);letter-spacing:.08em}
+.sub,.verdict,.tmeta span,.post p,.case p{color:#aab1bd}
+.slotempty span,.slotempty b{color:#8a909a}
+/* HUD corner brackets on panels */
+.card{background-image:
+  linear-gradient(var(--hud),var(--hud)),linear-gradient(var(--hud),var(--hud)),linear-gradient(var(--hud),var(--hud)),linear-gradient(var(--hud),var(--hud)),
+  linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  background-size:14px 1.5px,1.5px 14px,14px 1.5px,1.5px 14px,100% 100%;
+  background-position:10px 10px,10px 10px,calc(100% - 10px) calc(100% - 10px),calc(100% - 10px) calc(100% - 10px),0 0;
+  background-repeat:no-repeat;background-color:transparent}
+.card:not(:hover){--hud:rgba(125,249,255,.35)}
+.playtile.feat{background:linear-gradient(135deg,rgba(58,160,232,.18),rgba(70,209,122,.06)),rgba(255,255,255,.03)}
+#scrollProg{background:linear-gradient(90deg,#3aa0e8,#7df9ff,#46d17a)}
+/* subtle scanlines over hero areas (HUD), off for reduced motion */
+.hero::before,.cardhero::before,.pagehead::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.pagehead,.cardhero{position:relative}
+/* accessibility: focus, cursor, tap targets */
+:focus-visible{outline:2px solid var(--hud);outline-offset:3px;border-radius:10px}
+button,summary,label[for],[role=button],.chip,.slot,.fighter,.clchar,a.btn{cursor:pointer}
+button:disabled{cursor:not-allowed}
+@media (pointer:coarse){
+  .lang,#sfxBtn,.burger,.cardchip,.chip,.vote,.seg button,.icbtn,.howto summary{min-height:44px;min-width:44px}
+  .fcols a{min-height:44px;display:flex;align-items:center}
+  .nav nav a{min-height:44px}
+  .spot{width:34px;height:34px}
+  .brand{min-height:44px}
+}
+.btn,.chip,.movebtn,.opt,.nav nav a{transition-duration:.2s}
+html:not(.rtl) .hero h1{font-size:clamp(36px,6vw,82px)}
+.trailer{padding:8px;overflow:hidden}
+.trailer video{display:block;width:100%;height:auto;border-radius:12px;background:#000}

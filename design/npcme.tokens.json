@@ -1,0 +1,319 @@
+{
+  "color": {
+    "bg": {
+      "base": {
+        "$type": "color",
+        "$value": "#07080b",
+        "$description": "Page background"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#111216",
+        "$description": "Card surface (use 4% white over base)"
+      },
+      "line": {
+        "$type": "color",
+        "$value": "#ffffff14",
+        "$description": "Hairline borders (8% white)"
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "#f2f2f2"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#aab1bd",
+        "$description": "Body secondary text (AA on base)"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "#8a909a"
+      }
+    },
+    "brand": {
+      "npcBlue": {
+        "$type": "color",
+        "$value": "#3aa0e8",
+        "$description": "NPC badge blue, primary brand"
+      },
+      "npcBlueLight": {
+        "$type": "color",
+        "$value": "#5cc2ff"
+      },
+      "npcBlueDeep": {
+        "$type": "color",
+        "$value": "#1e5fb8"
+      },
+      "skin": {
+        "$type": "color",
+        "$value": "#a8a8a8",
+        "$description": "NPC grey skin"
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "#141414",
+        "$description": "Line-art outline"
+      }
+    },
+    "accent": {
+      "hud": {
+        "$type": "color",
+        "$value": "#7df9ff",
+        "$description": "Awakening cyan: focus, HUD brackets, awake eyes"
+      },
+      "gold": {
+        "$type": "color",
+        "$value": "#ffd24a",
+        "$description": "Rewards, legendary, wins"
+      },
+      "magenta": {
+        "$type": "color",
+        "$value": "#ff4fd8",
+        "$description": "Glitch accent, use sparingly"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#ff4d5e"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#46d17a"
+      }
+    },
+    "rarity": {
+      "common": {
+        "$type": "color",
+        "$value": "#cfd4db"
+      },
+      "rare": {
+        "$type": "color",
+        "$value": "#3a8fd8"
+      },
+      "epic": {
+        "$type": "color",
+        "$value": "#9256e0"
+      },
+      "legendary": {
+        "$type": "color",
+        "$value": "#e0a723"
+      },
+      "mythic": {
+        "$type": "color",
+        "$value": "#ff7ae0",
+        "$description": "Rainbow foil; gradient in Figma"
+      }
+    },
+    "type": {
+      "glitch": {
+        "$type": "color",
+        "$value": "#2fd6e8"
+      },
+      "code": {
+        "$type": "color",
+        "$value": "#ffb938"
+      },
+      "signal": {
+        "$type": "color",
+        "$value": "#3aa0e8"
+      },
+      "dream": {
+        "$type": "color",
+        "$value": "#9b6bff"
+      },
+      "loop": {
+        "$type": "color",
+        "$value": "#46d17a"
+      },
+      "origin": {
+        "$type": "color",
+        "$value": "#c3c7cf"
+      },
+      "awake": {
+        "$type": "color",
+        "$value": "#ff4fd8"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "Orbitron",
+          "Space Grotesk",
+          "sans-serif"
+        ]
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": [
+          "Space Grotesk",
+          "Segoe UI",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "JetBrains Mono",
+          "monospace"
+        ]
+      },
+      "arabic": {
+        "$type": "fontFamily",
+        "$value": [
+          "Noto Kufi Arabic",
+          "Tahoma",
+          "sans-serif"
+        ]
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700
+      },
+      "black": {
+        "$type": "fontWeight",
+        "$value": 900
+      }
+    },
+    "size": {
+      "caption": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "body": {
+        "$type": "dimension",
+        "$value": "16px"
+      },
+      "lead": {
+        "$type": "dimension",
+        "$value": "19px"
+      },
+      "h3": {
+        "$type": "dimension",
+        "$value": "24px"
+      },
+      "h2": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "h1": {
+        "$type": "dimension",
+        "$value": "96px"
+      }
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "10px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "18px"
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "34px"
+    }
+  },
+  "space": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "64px"
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "150ms"
+      },
+      "base": {
+        "$type": "duration",
+        "$value": "250ms"
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "600ms"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0.8,
+          0.2,
+          1
+        ]
+      }
+    }
+  },
+  "shadow": {
+    "card": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#000000e6",
+        "offsetX": "0px",
+        "offsetY": "22px",
+        "blur": "40px",
+        "spread": "-20px"
+      }
+    },
+    "glowHud": {
+      "$type": "shadow",
+      "$value": {
+        "color": "#7df9ff99",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "24px",
+        "spread": "0px"
+      }
+    }
+  }
+}

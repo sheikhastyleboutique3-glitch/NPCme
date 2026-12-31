@@ -200,7 +200,7 @@
   function card(p) {
     var art = document.createElement("article"); art.className = "post";
     var sw = document.createElement("div"); sw.className = "shotwrap";
-    var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.loading = "lazy"; im.src = p.img || artFor(p); sw.appendChild(im);
+    var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.width = 640; im.height = 400; im.loading = "lazy"; im.src = p.img || artFor(p); sw.appendChild(im);
     if (p.sample) { var bd = document.createElement("span"); bd.className = "badge"; bd.textContent = t("wall.sample"); sw.appendChild(bd); }
     var body = document.createElement("div"); body.className = "body";
     var tg = document.createElement("div"); tg.className = "tag has-ic"; tg.innerHTML = NP.icon(CICON[p.cat]); tg.appendChild(document.createTextNode(t("cat." + p.cat) + " · " + p.handle));
@@ -222,7 +222,7 @@
   function renderDaily() {
     var list = allPosts(), day = new Date().toISOString().slice(0, 10);
     var p = list[fnv(day) % list.length], box = $("#daily"); box.textContent = "";
-    var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.style.borderRadius = "12px"; im.src = p.img || artFor(p);
+    var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.width = 640; im.height = 400; im.style.borderRadius = "12px"; im.src = p.img || artFor(p);
     var d = document.createElement("div");
     var h = NP.ib("h3", "th", t("wall.daily"), "star");
     var tx = document.createElement("p"); tx.style.margin = "4px 0"; tx.textContent = p.handle + ": " + p.text;
@@ -274,5 +274,8 @@
   NP.onLang(function () { buildLore(); renderAwareness(); buildChips(); renderWall(); renderDaily(); fillCatSelect(); setBuy(); var g = $("#h1a"); if (g) g.setAttribute("data-t", $("[data-i18n='hero.t1']").textContent); });
   $("#heroMascot").innerHTML = window.npcmeMascot(true, "hero", true);
   setMode("awake");
+  /* trailer: autoplay (muted) only while visible and only if motion is allowed */
+  (function () { var v = $("#trailerVid"); if (!v || NP.reduce || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.4 }).observe(v); })();
   NP.init();
 })();

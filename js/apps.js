@@ -101,10 +101,10 @@
 
   /* ================= MEME MAKER ================= */
   var mc = $("#memeCv"), mx = mc.getContext("2d"), tpl = 2, imgs = {};
-  function load(awake, cb) {
-    var k = awake ? "a" : "s"; if (imgs[k]) return cb(imgs[k]);
+  function load(awake, cb, father) {
+    var k = father ? "f" : awake ? "a" : "s"; if (imgs[k]) return cb(imgs[k]);
     var im = new Image(); im.onload = function () { imgs[k] = im; cb(im); };
-    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(window.npcmeMascot(awake, "mm" + k, false).replace("<svg ", '<svg width="600" height="600" '));
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(window.npcmeMascot(awake, "mm" + k, false, { father: !!father }).replace("<svg ", '<svg width="600" height="600" '));
   }
   function fitText(txt, y, size) {
     txt = txt.toUpperCase(); var f = size;
@@ -116,7 +116,7 @@
     mx.fillStyle = "#101214"; mx.fillRect(0, 0, 800, 800);
     var g = mx.createLinearGradient(0, 0, 800, 800); g.addColorStop(0, "#16202b"); g.addColorStop(1, "#0a0a0b"); mx.fillStyle = g; mx.fillRect(0, 0, 800, 800);
     var done = function () { mx.textBaseline = "alphabetic"; fitText($("#memeTop").value || "", 120, 100); fitText($("#memeBot").value || "", 760, 100); };
-    if (tpl === 3) { load(false, function (a) { load(true, function (b) { mx.drawImage(a, 20, 230, 380, 380); mx.drawImage(b, 410, 270, 340, 340); done(); }); }); }
+    if (tpl === 3) { load(false, function (a) { load(true, function (b) { mx.drawImage(a, 20, 230, 380, 380); mx.drawImage(b, 410, 270, 340, 340); done(); }); }, true); }
     else load(tpl === 2, function (im) { mx.drawImage(im, 120, 150, 560, 560); done(); });
   }
   function setTpl(n) { tpl = n; [1, 2, 3].forEach(function (i) { $("#tpl" + i).classList.toggle("on", i === n); }); drawMeme(); }

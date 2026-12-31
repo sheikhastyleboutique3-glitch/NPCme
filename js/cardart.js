@@ -63,7 +63,7 @@ function accessory(card, t, h, anim) {
     case "backmask":
       o = '<g fill="' + c + '" opacity=".8" font-family="Impact,Arial,sans-serif" font-size="22"><text x="40" y="150">NPC</text><text x="280" y="150" text-anchor="end" transform="scale(1,1)">ƆԀN</text></g><path d="M60 280h200M60 280l12-8M60 280l12 8M260 280l-12-8M260 280l-12 8" stroke="' + c + '" stroke-width="3" fill="none"/>'; break;
     case "echo":
-      o = '<g opacity=".35" transform="translate(30 20) scale(.9)">' + window.npcmeMascot(false, "ech" + t, false).replace("<svg ", '<svg x="40" y="90" width="150" height="150" ') + "</g>"; break;
+      o = '<g opacity=".35" transform="translate(30 20) scale(.9)">' + window.npcmeMascot(false, "ech" + t, false, { father: true }).replace("<svg ", '<svg x="40" y="90" width="150" height="150" ') + "</g>"; break;
     case "dreamer":
       o = '<path d="M250 70a34 34 0 1 0 22 56 28 28 0 0 1-22-56z" fill="' + c + '" opacity=".9"/><g fill="#fff" opacity=".8"><circle cx="60" cy="90" r="2"/><circle cx="90" cy="60" r="1.5"/><circle cx="40" cy="150" r="1.5"/><circle cx="270" cy="230" r="2"/></g>'; break;
     case "architect":

@@ -99,18 +99,12 @@
   /* Brand mark: badge with the NPC head; one eye awake (cyan), glitch slice. */
   window.NPCME_LOGO = function (size) {
     var s = size || 32;
-    return '<svg class="logo-mark" width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
-      '<defs><linearGradient id="lgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc2ff"/><stop offset="1" stop-color="#1f6fd1"/></linearGradient>' +
-      '<clipPath id="lgc"><circle cx="32" cy="32" r="28"/></clipPath></defs>' +
-      '<circle cx="32" cy="32" r="30" fill="#0a0a0b" stroke="#fff" stroke-width="2.5"/>' +
-      '<circle cx="32" cy="32" r="26" fill="url(#lgb)"/>' +
-      '<g clip-path="url(#lgc)"><path d="M10 64c2-12 10-16 22-16s20 4 22 16z" fill="#7b7b7b"/>' +
-      '<ellipse cx="32" cy="31" rx="13.5" ry="16" fill="#a3a3a3"/>' +
-      '<path d="M23.5 26.5h6M34.5 26h6.5" stroke="#3a3a3a" stroke-width="2" stroke-linecap="round"/>' +
-      '<circle cx="27" cy="30.5" r="1.6" fill="#161616"/><circle cx="38" cy="30.5" r="3.2" fill="#fff"/><circle cx="38.4" cy="30.7" r="1.7" fill="#0a0a0b"/>' +
-      '<circle cx="38" cy="30.5" r="5" fill="none" stroke="#7df9ff" stroke-width="1.2"/>' +
-      '<path d="M32 31l-1.5 7c1 .8 2 .8 3 0" stroke="#7b7b7b" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
-      '<path d="M27 42.5h10" stroke="#3a3a3a" stroke-width="2" stroke-linecap="round"/>' +
-      '<rect x="14" y="35" width="13" height="2.4" fill="#ff4fd8" opacity=".85"/><rect x="40" y="19" width="10" height="2" fill="#7df9ff" opacity=".85"/></g></svg>';
+    var face = window.npcmeHead ? window.npcmeHead({ y: -4, s: 1.12, wide: 1.13, awake: true, child: true }) : "";
+    return '<svg class="logo-mark" width="' + s + '" height="' + s + '" viewBox="0 0 200 200" aria-hidden="true">' +
+      '<defs><radialGradient id="lgb" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#6fd0ff"/><stop offset=".65" stop-color="#3aa0e8"/><stop offset="1" stop-color="#1e5fb8"/></radialGradient>' +
+      '<clipPath id="lgc"><circle cx="100" cy="100" r="84"/></clipPath></defs>' +
+      '<circle cx="100" cy="100" r="96" fill="#fff"/><circle cx="100" cy="100" r="88" fill="#0a0a0b"/>' +
+      '<circle cx="100" cy="100" r="84" fill="url(#lgb)"/><g clip-path="url(#lgc)">' + face +
+      '<rect x="26" y="128" width="26" height="6" rx="2" fill="#ff4fd8" opacity=".9"/><rect x="150" y="70" width="22" height="5" rx="2" fill="#7df9ff" opacity=".9"/></g></svg>';
   };
 })();

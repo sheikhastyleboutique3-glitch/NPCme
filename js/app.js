@@ -35,7 +35,7 @@
 
   /* ---------- mascots ---------- */
   $("#heroMascot").innerHTML = window.npcmeMascot(true, "hero", true);
-  $("#pairFather").innerHTML = window.npcmeMascot(false, "father", false) + "<div>$NPC</div>";
+  $("#pairFather").innerHTML = window.npcmeMascot(false, "father", false, { father: true }) + "<div>$NPC</div>";
   $("#pairSon").innerHTML = window.npcmeMascot(true, "son", false) + "<div>$NPCme</div>";
 
   /* ---------- awareness / glitch hunt ---------- */

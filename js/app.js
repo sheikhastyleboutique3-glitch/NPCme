@@ -162,11 +162,11 @@
   /* ---------- Support wall ---------- */
   var CATS = ["idea", "design", "dev", "donation", "raid"];
   var SAMPLES = [
-    { id: "s1", handle: "@sample_designer", cat: "design", text: "Sample: alternate mascot poses for stickers.", votes: 12, sample: true },
-    { id: "s2", handle: "@sample_dev", cat: "dev", text: "Sample: open-source holder dashboard.", votes: 9, sample: true },
-    { id: "s3", handle: "@sample_idea", cat: "idea", text: "Sample: weekly awakening quiz with community-voted questions.", votes: 15, sample: true },
-    { id: "s4", handle: "@sample_raid", cat: "raid", text: "Sample: coordinated thread raid, 40 members joined.", votes: 6, sample: true },
-    { id: "s5", handle: "@sample_donor", cat: "donation", text: "Sample: donation of artwork prints for the community.", votes: 8, sample: true }
+    { id: "s1", art: "stickers", handle: "@sample_designer", cat: "design", text: "Sample: alternate mascot poses for stickers.", votes: 12, sample: true },
+    { id: "s2", art: "dashboard", handle: "@sample_dev", cat: "dev", text: "Sample: open-source holder dashboard.", votes: 9, sample: true },
+    { id: "s3", art: "quiz", handle: "@sample_idea", cat: "idea", text: "Sample: weekly awakening quiz with community-voted questions.", votes: 15, sample: true },
+    { id: "s4", art: "raid", handle: "@sample_raid", cat: "raid", text: "Sample: coordinated thread raid, 40 members joined.", votes: 6, sample: true },
+    { id: "s5", art: "prints", handle: "@sample_donor", cat: "donation", text: "Sample: donation of artwork prints for the community.", votes: 8, sample: true }
   ];
   var mine = LS.get("npcme_posts", []); if (!Array.isArray(mine)) mine = [];
   var votes = LS.get("npcme_votes", {}); if (!votes || typeof votes !== "object") votes = {};
@@ -183,6 +183,7 @@
       '<g transform="translate(136 76) scale(2)" ' + (ic.fill ? 'fill="' + col + '"' : 'fill="none" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"') + '>' + ic.body.replace(/currentColor/g, col) + "</g></svg>";
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
+  function artFor(p) { return p.art && window.NPCME_ART_URL ? window.NPCME_ART_URL(p.art) : glyphSvg(p.cat); }
   function allPosts() { return mine.concat(SAMPLES); }
   function buildChips() {
     var box = $("#chips"); box.textContent = "";
@@ -199,7 +200,7 @@
   function card(p) {
     var art = document.createElement("article"); art.className = "post";
     var sw = document.createElement("div"); sw.className = "shotwrap";
-    var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.loading = "lazy"; im.src = p.img || glyphSvg(p.cat); sw.appendChild(im);
+    var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.loading = "lazy"; im.src = p.img || artFor(p); sw.appendChild(im);
     if (p.sample) { var bd = document.createElement("span"); bd.className = "badge"; bd.textContent = t("wall.sample"); sw.appendChild(bd); }
     var body = document.createElement("div"); body.className = "body";
     var tg = document.createElement("div"); tg.className = "tag has-ic"; tg.innerHTML = NP.icon(CICON[p.cat]); tg.appendChild(document.createTextNode(t("cat." + p.cat) + " · " + p.handle));
@@ -221,7 +222,7 @@
   function renderDaily() {
     var list = allPosts(), day = new Date().toISOString().slice(0, 10);
     var p = list[fnv(day) % list.length], box = $("#daily"); box.textContent = "";
-    var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.style.borderRadius = "12px"; im.src = p.img || glyphSvg(p.cat);
+    var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.style.borderRadius = "12px"; im.src = p.img || artFor(p);
     var d = document.createElement("div");
     var h = NP.ib("h3", "th", t("wall.daily"), "star");
     var tx = document.createElement("p"); tx.style.margin = "4px 0"; tx.textContent = p.handle + ": " + p.text;

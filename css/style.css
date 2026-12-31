@@ -396,3 +396,5 @@ html{overflow-x:hidden}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,10,11,.88) 0%,rgba(10,10,11,.6) 42%,rgba(10,10,11,0) 68%)}
 [dir=rtl] .hero::after{background:linear-gradient(270deg,rgba(10,10,11,.88) 0%,rgba(10,10,11,.6) 42%,rgba(10,10,11,0) 68%)}
 .hero .spot{z-index:5}
+.artimg{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block;margin-bottom:12px;background:#0c0d0f;border:1px solid var(--line)}
+.post .shot{aspect-ratio:16/10}

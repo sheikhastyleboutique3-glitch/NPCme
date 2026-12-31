@@ -5,6 +5,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function ext(a, href) { a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
   var filter = "all";
+  var TCOL = { deliberate: "#7ff0ac", alleged: "#ffd466", court: "#e7a6ff", science: "#8fd6ff" };
   var TICON = { all: "sparkle", deliberate: "pen", alleged: "info", court: "scale", science: "flask" };
   var MICON = { music: "music", tv: "tv", film: "film", law: "scale", science: "flask" };
   var RICON = { cave: "eye", sim: "terminal", matrix: "film", butterfly: "dreamer", pareidolia: "brain" };
@@ -20,6 +21,7 @@
     var g = $("#cases"); g.textContent = "";
     S.cases.filter(function (c) { return filter === "all" || c.type === filter; }).forEach(function (c) {
       var a = el("article", "card case t-" + c.type);
+      if (c.art && window.NPCME_ART_URL) { var ci = el("img", "artimg"); ci.alt = ""; ci.loading = "lazy"; ci.src = window.NPCME_ART_URL(c.art, c.seed); a.appendChild(ci); }
       var top = el("div", "row"); top.style.marginTop = "0";
       top.appendChild(NP.ib("span", "pill tp-" + c.type, t("sc.f." + c.type), TICON[c.type])); top.appendChild(NP.ib("span", "tag", c.year, MICON[c.media] || "info"));
       a.appendChild(top);
@@ -38,6 +40,7 @@
     var g = $("#reality"); g.textContent = "";
     S.reality.forEach(function (r) {
       var a = el("article", "card");
+      if (r.art && window.NPCME_ART_URL) { var rim = el("img", "artimg"); rim.alt = ""; rim.loading = "lazy"; rim.src = window.NPCME_ART_URL(r.art, r.seed); a.appendChild(rim); }
       var ri = el("div", "rico"); ri.innerHTML = NP.icon(RICON[r.id] || "eye"); a.appendChild(ri);
       a.appendChild(el("h3", "", NP.pick(r.title)));
       a.appendChild(el("p", "verdict", NP.pick(r.text)));

@@ -832,3 +832,15 @@ html:not(.rtl) .hero h1{font-size:clamp(36px,6vw,82px)}
 #clArena:fullscreen .clpad{width:100%}
 .dpad{align-content:start}
 .shot,.artimg,.daily img{height:auto}
+.how{margin-top:22px}.how .card{padding:18px}.how h3{margin:0 0 6px}.how p{margin:0;color:var(--mut);font-size:14px}
+#cmSearch{flex:1;min-width:200px;width:auto}
+#cmGrid{align-items:start}
+.proj{display:flex;flex-direction:column;gap:8px;min-width:0}
+.proj h3{margin:0;overflow-wrap:anywhere}.proj .pill{align-self:flex-start}
+.proj-what{margin:0;white-space:pre-line;overflow-wrap:anywhere;color:#cfd2d8;font-size:14px}
+.proj-help{margin:0;font-size:13px;color:var(--gold);overflow-wrap:anywhere}
+.btn.donate{border-color:rgba(70,209,122,.5);color:#7ff0ac}
+.empty{grid-column:1/-1;text-align:center}
+#post,#charity,#board{scroll-margin-top:74px}
+#cmForm select,#cmForm input,#cmForm textarea{grid-column:1/-1}
+#cmChips{margin-top:14px}.proj .btn{justify-content:center}.proj .row{margin-top:auto}

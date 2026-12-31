@@ -63,6 +63,20 @@ Everyone is welcome. You do not need to know how to code. Contributions are **vo
 
 **No donation wallet is published yet.** Do not send money to anyone who says they collect for NPCme. When a wallet exists, it will appear on the [Join page](https://npcme.onrender.com/join.html) and in this file. A donation is a gift. It buys no ownership, rights or returns. Donating is never needed to take part.
 
+## Post your own project
+
+On the [Community Projects page](https://npcme.onrender.com/community.html) anyone can share a project, idea, talent, request for help or charity effort, for free. Others reply with skills and suggestions.
+
+[**Post a project or idea**](https://github.com/sheikhastyleboutique3-glitch/NPCme/issues/new?template=project.yml) (needs a free GitHub account)
+
+NPCme never holds or moves money. A project may link to its own page on an established donation platform, and that button appears only after a maintainer checks it.
+
+### For the maintainer
+
+1. **Approve a post:** open the issue and add the label `approved`. It appears on the site within a few minutes.
+2. **Remove a post:** close the issue, or add the label `hidden`.
+3. **Allow a donate button:** check who is behind the page, then add `issueNumber: "https://..."` to `verifiedDonations` in `js/content-community.js`.
+
 ## What you can try today
 
 ### Wake up every day

@@ -69,5 +69,8 @@ services:
         source: /awaken
         destination: /awaken.html
       - type: redirect
+        source: /community
+        destination: /community.html
+      - type: redirect
         source: /apps
         destination: /apps.html

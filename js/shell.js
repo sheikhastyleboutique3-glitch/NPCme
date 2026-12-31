@@ -175,7 +175,7 @@
   var GROUPS = [
     ["nav.awaken", "eye", [["awaken.html", "nav.hub", "eye", "daily glitch puzzle story journey passport quests خلل"], ["awaken.html#script", "aw.t.script", "shield", "scam manipulation"], ["secrets.html", "nav.secrets", "backmask", "reverse music movies"]]],
     ["nav.play", "swords", [["cards.html", "nav.cards", "cards", "pack duel collection بطاقات"], ["game.html", "nav.game", "swords", "fight dragon clash قتال"], ["apps.html", "nav.apps", "apps", "quiz loop meme"], ["apps.html#tools", "nav.tools", "scan", "detector pfp avatar"]]],
-    ["nav.community", "team", [["join.html", "nav.join", "team", "developer roles donate"], ["join.html#wall", "nav.wall", "star", "support ideas"]]],
+    ["nav.community", "team", [["community.html", "nav.projects", "bolt", "post project idea talent charity donate help مشروع فكرة تبرع"], ["join.html", "nav.join", "team", "developer roles donate"], ["join.html#wall", "nav.wall", "star", "support ideas"]]],
     ["nav.project", "scroll", [["roadmap.html", "nav.roadmap", "map", "schedule launch"], ["whitepaper.html", "nav.whitepaper", "scroll", "tokenomics risk"]]]
   ];
   function link(n) { var cur = n[0] === path; return '<a href="' + n[0] + '" data-icon="' + n[2] + '" data-i18n="' + n[1] + '"' + (cur ? ' aria-current="page"' : "") + "></a>"; }

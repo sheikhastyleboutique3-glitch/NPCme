@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Projects · $NPCme</title>
+<meta name="description" content="Share a project or idea, offer your talent, suggest improvements and support charities. Free for everyone.">
+<meta property="og:title" content="Community Projects · $NPCme">
+<meta property="og:description" content="Share a project or idea, offer your talent, suggest improvements and support charities. Free for everyone.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image" content="https://raw.githubusercontent.com/sheikhastyleboutique3-glitch/NPCme/main/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/sheikhastyleboutique3-glitch/NPCme/main/assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap">
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js" integrity="sha384-/Ko/tqVwPYurnBe+Mj8WWw+39WmyOZn/kU+neqXn4hRxGI575k07mB/hIekAT51+" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="community">
+<main>
+<section class="pagehead"><div class="wrap">
+  <span class="eyebrow" data-i18n="cm.eyebrow">Free for everyone</span>
+  <h1 data-i18n="cm.title">Community Projects</h1>
+  <p class="sub" data-i18n="cm.sub"></p>
+  <div class="row"><a class="btn pri" href="#post" data-icon="pen" data-i18n="cm.post">Post your project</a><a class="btn" href="#charity" data-icon="heart" data-i18n="cm.charity">Give to charity</a></div>
+  <div class="paths how"><div class="card"><h3 data-i18n="cm.h1">1. Share</h3><p data-i18n="cm.h1d"></p></div><div class="card"><h3 data-i18n="cm.h2">2. Help</h3><p data-i18n="cm.h2d"></p></div><div class="card"><h3 data-i18n="cm.h3">3. Support</h3><p data-i18n="cm.h3d"></p></div></div>
+</div></section>
+<section class="tight" id="board"><div class="wrap">
+  <h2 data-i18n="cm.board">The board</h2>
+  <div class="row"><input type="text" id="cmSearch" data-i18n-ph="cm.search" aria-label="Search projects"><button class="btn" id="cmRefresh" type="button" data-icon="loop" data-i18n="cm.refresh">Refresh</button></div>
+  <div class="chips" id="cmChips"></div>
+  <p class="tag" id="cmMsg" role="status"></p>
+  <div class="grid3" id="cmGrid"></div>
+</div></section>
+<section class="tight" id="post"><div class="wrap narrow">
+  <h2 data-i18n="cm.post">Post your project</h2>
+  <p class="verdict" data-i18n="cm.postHow"></p>
+  <form class="card formgrid" id="cmForm" novalidate>
+    <input class="full" type="text" id="pTitle" maxlength="90" data-i18n-ph="cm.fTitle" aria-label="Title">
+    <select class="full" id="pCat" aria-label="Category"></select>
+    <textarea class="full" id="pWhat" maxlength="1500" data-i18n-ph="cm.fWhat" aria-label="Description"></textarea>
+    <textarea class="full" id="pHelp" maxlength="500" data-i18n-ph="cm.fHelp" aria-label="Help needed"></textarea>
+    <input class="full" type="text" id="pDonate" maxlength="200" data-i18n-ph="cm.fDonate" aria-label="Donation page" inputmode="url">
+    <div class="full"><button class="btn pri" type="submit" data-icon="github" data-i18n="cm.publish">Continue on GitHub</button><div class="msg" id="pMsg" role="status"></div></div>
+  </form>
+</div></section>
+<section class="tight" id="charity"><div class="wrap">
+  <h2 data-i18n="cm.charity">Give to charity</h2>
+  <p class="verdict" data-i18n="cm.charityHow"></p>
+  <div class="grid4" id="charities"></div>
+  <div class="risk" data-i18n="cm.safety"></div>
+</div></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-pages.js"></script>
+<script src="js/i18n-cards.js"></script>
+<script src="js/i18n-awaken.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/content-cards.js"></script>
+<script src="js/content-community.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/community.js"></script>
+</body>
+</html>

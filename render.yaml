@@ -11,6 +11,7 @@ services:
       ignoredPaths:
         - tools/**
         - README.md
+        - docs/**
     headers:
       - path: /*
         name: X-Content-Type-Options

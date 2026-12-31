@@ -1,63 +1,164 @@
-# $NPCme website
+<p align="center">
+  <img src="assets/og.png" alt="NPCme: the NPC child awakens" width="820">
+</p>
 
-Static site: plain HTML, CSS and JavaScript. No build step, no npm, no backend.
+<h1 align="center">$NPCme · The NPC child awakens</h1>
 
-## Pages
-- `awaken.html`: Awakening Hub. Daily Glitch (same code for everyone each day, shareable result), The Journey (interactive story), Spot the Script (manipulation/scam awareness), NPC Passport and daily quests. Texts are in `js/content-awaken.js`. The daily code is derived from the date in the browser, so a determined player can compute it; do not attach prizes to it.
-- `index.html`: home. It has the 3D NPC crowd, the three paths, the trailer, the Awakening glitch game, Father & Son and the Buy hub.
-- `cards.html`: NPC digital trading cards.
-  - There are 9 cards with 4 tiers each, and each card's art changes at every tier.
-  - Visitors get one daily pack.
-  - The cards unlock 4 card games (Glitch Reflex, Loop Memory, Signal Tuner, Reverse Word) and 3 add-ons (Lore Vault, Dream Journal, Architect Mode).
-  - Each card also changes something on the rest of the site.
-- `secrets.html`: Hidden Messages.
-  - It lists songs and films played backwards, each labelled deliberate, alleged, court or science, with its source link.
-  - It includes the audio Reverse Lab, which the Backmasker card unlocks.
-  - It also has an "Exploring reality" section.
-- `apps.html`: Awakening Quiz, Loop Breaker, Meme Maker, Script Detector and PFP Maker.
-- `roadmap.html`: phases and launch schedule. Dates are calculated from `LAUNCH_DATE`.
-- `whitepaper.html`: the whitepaper. The "Print / Save as PDF" button makes a PDF.
-- `game.html`: NPC Power Clash.
-- `join.html`: Support Wall, where to take part, roles, open tasks, rules, brand kit and donations.
+<p align="center">
+  <b>A meme coin community, a set of games and an open experiment:<br>what can one person do alone, and what can we do together?</b>
+</p>
 
-## Libraries (open source, loaded from jsDelivr with SRI integrity hashes; the site still works if they fail)
-- Three.js 0.160 (MIT): 3D crowd on the home page.
-- Lenis 1.1.13 (MIT, github.com/darkroomengineering/lenis): smooth scrolling.
-- canvas-confetti 1.9.3 (ISC, github.com/catdad/canvas-confetti): rare-card and victory celebrations.
-- Fonts: Space Grotesk, Noto Kufi Arabic, JetBrains Mono (Google Fonts, OFL).
-- Sounds: synthesized in `js/sfx.js` with the Web Audio API; no audio files. Mute button in the header.
-- The holo card effect is an original implementation (not copied from GPL projects).
+<p align="center">
+  <a href="https://npcme.onrender.com"><b>Open the site</b></a> ·
+  <a href="https://npcme.onrender.com/awaken.html">Wake up</a> ·
+  <a href="https://npcme.onrender.com/game.html">Play</a> ·
+  <a href="#how-to-join">Join</a>
+</p>
 
-## Cards and Card Duel
-- `js/cardart.js` draws each card as a trading card: rarity frame, AWR (HP), type energy, 2 moves, weakness/resistance/retreat, flavour text, set number, and a card back.
-- `js/content-battle.js` holds the types, card stats/moves and the 5-agent ladder. Edit numbers there to rebalance.
+---
 
-## Balance
-`node tools/sim-duel.cjs` simulates 4,000 duels per card, tier and Agent and prints win rates. Re-run it after changing numbers in `js/content-battle.js`.
+## The idea
 
-## Offline / app
-`sw.js` caches the site so it works offline and can be installed ("Install the NPCme app" button in the footer on Android/desktop Chrome; "Add to Home Screen" on iPhone). Pages and scripts load network-first, so updates appear immediately. Bump `VERSION` in `sw.js` when you add new files.
+An NPC, a "non-playable character", repeats the same lines, walks the same path and never asks why.
 
-## Design system
-- `js/icons.js`: 75 custom SVG icons drawn on one 24px grid with the same stroke weight, plus the NPCme logo mark. In HTML, write `<span data-icon="cards"></span>`; in JS, call `NPCME_ICON("cards")`. The whole set is shown on `join.html` (Brand kit), where each icon can be downloaded as an SVG.
-- `js/mascot.js` and `js/cardart.js`: the mascot and the card art are generated as vector graphics. Each card's art changes at every tier.
-- `assets/`: `og.png` (1200×630 social preview), app icons, `favicon.svg`. Regenerate them with `node tools/render-assets.cjs` (needs Playwright).
-- `manifest.webmanifest`: lets visitors install the site on their phone home screen ("Add to Home Screen").
+`$NPC`, the Non Playable Coin, made that character famous. **NPCme** imagines his child: the first one who notices the script and wakes up.
 
-## Edit
-- `js/config.js`: links, contract address, chain, launch date, tokenomics and `FATHER_AGREEMENT`. Set it to `"confirmed"` only after NPC officially agrees; this switches the site's wording.
-- `js/content-*.js`: all texts (whitepaper, roadmap, join, cards, hidden-message cases).
-- `js/i18n*.js`: English and Arabic interface text.
+Waking up here is a game and a way of thinking: notice the pattern, check the claim, make something of your own, and then come back for the others.
 
-## Publish
-**Render (recommended):** open https://render.com/deploy?repo=https://github.com/sheikhastyleboutique3-glitch/NPCme and click Apply. Render reads `render.yaml` and creates a free static site (global CDN, HTTPS, security headers, short links like `/cards`). Every push to `main` redeploys it.
+> NPCme is an independent community tribute. It is not affiliated with or endorsed by NPC unless the NPC team announces an agreement.
 
-**GitHub Pages (alternative):** Settings > Pages > Deploy from branch > `main` / root.
+## Alone and together
 
-The social preview image is linked from raw.githubusercontent.com, so it works on any host.
+This project started as one person's idea. It grows only if others add what that person cannot.
 
-## Important notes
-- Cards, glitch progress, votes, posts and the Dream Journal are stored only in each visitor's own browser. Cards are free in-game items. They are not tokens or NFTs and have no cash value.
-- The Support Wall is local to each visitor until a shared backend or `SUBMIT_ENDPOINT` is added.
-- The 3D crowd loads Three.js from the jsDelivr CDN. Without it, the page shows a gradient instead.
-- Cards and samples marked SAMPLE are placeholders.
+| Alone | Together |
+|---|---|
+| One point of view | Many people spot different glitches |
+| One skill, maybe two | Code, art, words, sound, translation, marketing |
+| Easy to stop | Someone else carries on when you rest |
+| You test your own work | Real people find what is broken |
+| An idea | Something people can play |
+
+Being alone has value too. You notice things in silence that a crowd talks over. So take that quiet observation, then bring it here and see what it becomes.
+
+**Try the experiment:** make one small thing on your own. Post it. See what others add within a week. Then tell us the difference.
+
+## <a name="how-to-join"></a>How to join
+
+Everyone is welcome. You do not need to know how to code. Contributions are **voluntary and unpaid**: join to learn, to create and to have fun. No reward, token or profit is promised.
+
+| Your talent | What you can do | Start here |
+|---|---|---|
+| **Developer** | New games, glitches, tools, a shared Support Wall, a Telegram bot | [Propose or claim a task](https://github.com/sheikhastyleboutique3-glitch/NPCme/issues/new?title=%5BDev%5D%20) |
+| **Designer / artist** | NPC characters, card art, stickers, arenas, animations | [Share a design](https://github.com/sheikhastyleboutique3-glitch/NPCme/issues/new?title=%5BDesign%5D%20) |
+| **Idea maker** | Story moments, quests, game modes, new ways to "wake up" | [Post an idea](https://github.com/sheikhastyleboutique3-glitch/NPCme/issues/new?title=%5BIdea%5D%20) |
+| **Marketer** | Memes, threads, short videos, weekly challenges, community events | [Suggest a campaign](https://github.com/sheikhastyleboutique3-glitch/NPCme/issues/new?title=%5BMarketing%5D%20) |
+| **Writer / translator** | Arabic, English and new languages; clearer texts | [Offer a translation](https://github.com/sheikhastyleboutique3-glitch/NPCme/issues/new?title=%5BTranslation%5D%20) |
+| **Musician / sound** | Battle themes and effects | [Share a sound](https://github.com/sheikhastyleboutique3-glitch/NPCme/issues/new?title=%5BSound%5D%20) |
+| **Tester / player** | Play on your phone and report what breaks or bores you | [Report a problem](https://github.com/sheikhastyleboutique3-glitch/NPCme/issues/new?title=%5BBug%5D%20) |
+| **Supporter** | Play, share your Daily Glitch grid, welcome newcomers | [Play today](https://npcme.onrender.com/awaken.html) |
+| **Donor** | Art, hosting, a domain, prizes in kind, or money once a wallet is published | [Offer support](https://github.com/sheikhastyleboutique3-glitch/NPCme/issues/new?title=%5BSupport%5D%20) |
+
+### About donations
+
+**No donation wallet is published yet.** Do not send money to anyone who says they collect for NPCme. When a wallet exists, it will appear on the [Join page](https://npcme.onrender.com/join.html) and in this file. A donation is a gift. It buys no ownership, rights or returns. Donating is never needed to take part.
+
+## What you can try today
+
+### Wake up every day
+Daily Glitch (one hidden code for everyone each day), The Journey, Spot the Script (learn to catch scams and pressure tricks), daily quests and your NPC Passport.
+
+<p align="center">
+  <img src="docs/images/awaken.jpg" alt="Awakening Hub with today's quests" width="49%">
+  <img src="docs/images/daily-glitch.jpg" alt="Daily Glitch puzzle board" width="34%">
+</p>
+
+### NPC trading cards
+Nine holographic cards with four tiers each, a free daily pack, a turn-based Card Duel, mini-games and add-ons.
+
+<p align="center"><img src="docs/images/cards.jpg" alt="Holographic NPC trading cards" width="820"></p>
+
+### NPC Power Clash
+A 2D anime-style fighting game with parody world leaders and rival meme animals: combos, throws, parries, energy beams, awakenings and ultimates.
+
+<p align="center">
+  <img src="docs/images/clash.jpg" alt="A beam attack in NPC Power Clash" width="49%">
+  <img src="docs/images/fighters.jpg" alt="Fighter selection" width="49%">
+</p>
+
+### Support Wall and Hidden Messages
+Community contributions, and songs and films played backwards with their sources and the evidence for each claim. The wall currently shows sample posts, and new posts are visible only to the person who wrote them. **Building a shared wall is one of the most useful tasks you can pick up.**
+
+<p align="center">
+  <img src="docs/images/support-wall.jpg" alt="Support Wall with sample posts" width="45%">
+  <img src="docs/images/hidden-messages.jpg" alt="Hidden Messages cases" width="52%">
+</p>
+
+### On your phone, in English and Arabic
+
+<p align="center">
+  <img src="docs/images/mobile.jpg" alt="Awakening Hub on a phone" width="260">
+  <img src="docs/images/mobile-arabic.jpg" alt="Arabic home page on a phone" width="260">
+</p>
+
+## Where the project goes next
+
+Good first tasks:
+
+1. A shared, moderated Support Wall that everyone can see.
+2. A Telegram bot that posts the Daily Glitch.
+3. More Journey scenes and "Spot the Script" examples.
+4. New fighters and arenas (original characters only).
+5. A third language.
+
+The full plan is on the [Roadmap](https://npcme.onrender.com/roadmap.html), and the vision is in the [Whitepaper](https://npcme.onrender.com/whitepaper.html).
+
+## For developers
+
+Plain HTML, CSS and JavaScript. No build step, no npm, no backend.
+
+```bash
+git clone https://github.com/sheikhastyleboutique3-glitch/NPCme.git
+cd NPCme
+python3 -m http.server 8000     # then open http://localhost:8000
+```
+
+To contribute: fork the repository, make your change on a branch, test it on desktop and phone width in both languages, and open a pull request with a screenshot.
+
+| Path | What is there |
+|---|---|
+| `index.html`, `awaken.html`, `cards.html`, `game.html`, `apps.html` | Home, Awakening Hub, cards, fighting game, apps and tools |
+| `join.html`, `secrets.html`, `roadmap.html`, `whitepaper.html` | Community, Hidden Messages, plan, whitepaper |
+| `js/config.js` | Links, contract address, launch date, tokenomics |
+| `js/content-*.js` | Texts: story, cards, battle balance, roadmap, whitepaper |
+| `js/i18n*.js` | English and Arabic interface text |
+| `js/clash.js`, `js/cards.js`, `js/awaken.js` | The games |
+| `js/mascot.js`, `js/cardart.js`, `js/icons.js` | Vector art generated in code |
+| `design/` | Design tokens and Figma instructions |
+| `tools/` | Card Duel balance simulator, image renderer |
+| `sw.js` | Offline support. Bump `VERSION` when you add files |
+
+**Libraries:** Three.js (MIT), Lenis (MIT), canvas-confetti (ISC), Google Fonts (OFL). Sounds are synthesized with the Web Audio API.
+
+**Deploy:** [deploy to Render](https://render.com/deploy?repo=https://github.com/sheikhastyleboutique3-glitch/NPCme) using `render.yaml`. Every push to `main` redeploys.
+
+## Community rules
+
+- Be kind. No harassment or hate.
+- No price predictions or promises of profit.
+- Never ask anyone for a seed phrase or private key.
+- Credit other people's work. Share only what you have the right to share.
+- Original characters only: no real people and no other project's logos or mascots.
+
+## Read before you take part
+
+- This is **not financial advice**. Meme coins are very volatile and you can lose everything.
+- The `$NPCme` contract address has **not been published** here yet. Treat any address you see elsewhere as unverified.
+- Cards are free in-game items. They are not tokens or NFTs and have no cash value.
+- Daily Glitch is calculated in your browser, so it must never carry prizes.
+- Game characters, nations and coins are fictional parodies.
+- The repository has no licence file yet. The maintainer needs to choose one to set out how code and art may be reused.
+
+---
+
+<p align="center"><b>You can notice the script alone. Writing a new one takes all of us.</b></p>

@@ -831,3 +831,4 @@ html:not(.rtl) .hero h1{font-size:clamp(36px,6vw,82px)}
 #clArena:fullscreen .clcanvas{border-radius:0}
 #clArena:fullscreen .clpad{width:100%}
 .dpad{align-content:start}
+.shot,.artimg,.daily img{height:auto}

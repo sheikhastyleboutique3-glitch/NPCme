@@ -8,7 +8,7 @@ window.NPCME_CONFIG = {
   EXPLORER_URL: "[ADD EXPLORER LINK]",
   X_URL: "[ADD NPCme X LINK]",
   TELEGRAM_URL: "[ADD NPCme TELEGRAM LINK]",
-  GITHUB_URL: "[ADD GITHUB REPO LINK]",
+  GITHUB_URL: "https://github.com/sheikhastyleboutique3-glitch/NPCme",
   DONATION_ADDRESS: "[ADD COMMUNITY WALLET - only if you collect donations]",
 
   // Launch day, format YYYY-MM-DD. Leave empty and the roadmap shows "Day +N" instead of dates.

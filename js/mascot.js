@@ -26,8 +26,6 @@
       g.push(c
         ? '<path d="M58 96 C55 52 76 26 101 26 C127 26 147 52 143 94 C141 116 135 132 125 143 C117 152 109 156 100 156 C91 156 83 152 75 143 C65 132 59 116 58 96Z" fill="' + SKIN + '" stroke-width="' + sw + '"/>'
         : '<path d="M59 92 C56 50 78 28 102 28 C128 28 147 50 143 90 C142 112 137 130 127 143 C119 154 110 160 100 160 C90 160 81 154 73 143 C64 130 60 112 59 92Z" fill="' + SKIN + '" stroke-width="' + sw + '"/>');
-      // subtle cheek shading line (the NPC drawing has a faint jaw contour)
-      g.push('<path d="' + (c ? "M70 128 C76 140 86 148 96 151" : "M70 126 C76 140 86 150 96 154") + '" fill="none" stroke="' + SKIN_D + '" stroke-width="3" opacity=".7"/>');
     }
     // brows
     if (a) g.push('<path d="M72 ' + (c ? 84 : 86) + ' C78 79 86 78 93 81M109 81 C116 78 124 79 130 ' + (c ? 84 : 86) + '" fill="none" stroke-width="3.6"/>');

@@ -30,7 +30,11 @@ Static site: plain HTML, CSS and JavaScript. No build step, no npm, no backend.
 - `js/i18n*.js`: English and Arabic interface text.
 
 ## Publish
-Turn on GitHub Pages: Settings > Pages > Deploy from branch > `main` / root.
+**Render (recommended):** open https://render.com/deploy?repo=https://github.com/sheikhastyleboutique3-glitch/NPCme and click Apply. Render reads `render.yaml` and creates a free static site (global CDN, HTTPS, security headers, short links like `/cards`). Every push to `main` redeploys it.
+
+**GitHub Pages (alternative):** Settings > Pages > Deploy from branch > `main` / root.
+
+The social preview image is linked from raw.githubusercontent.com, so it works on any host.
 
 ## Important notes
 - Cards, glitch progress, votes, posts and the Dream Journal are stored only in each visitor's own browser. Cards are free in-game items. They are not tokens or NFTs and have no cash value.

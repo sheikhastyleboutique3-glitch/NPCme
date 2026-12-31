@@ -13,8 +13,10 @@ window.NPCME_ROADMAP = [
       { s: "done", en: "NPC Power Clash v2: 10 fighters (world-leader parodies + rival meme-coin animals), skeletal animation, 14 actions, signature specials, ultimates, dynamic camera and impact effects", ar: "صراع القوة الإصدار ٢: ١٠ مقاتلين (محاكاة لقادة عالم وحيوانات عملات ميم منافسة) وحركة هيكلية و١٤ حركة وحركات خاصة وضربات قصوى وكاميرا ديناميكية ومؤثرات اصطدام" },
       { s: "done", en: "Awakening Hub: Daily Glitch, The Journey, Spot the Script, NPC Passport and daily quests; grouped menu, search and phone tab bar", ar: "مركز الصحوة: خلل اليوم والرحلة واكشف النص وجواز NPC والمهام اليومية؛ قائمة منظمة وبحث وشريط سفلي للهاتف" },
       { s: "done", en: "Hidden Messages page with sourced cases and the audio Reverse Lab", ar: "صفحة الرسائل الخفية مع حالات موثقة المصادر ومختبر الصوت المعكوس" },
+      { s: "done", en: "Community Projects board: post projects and ideas, maintainer approval", ar: "لوحة مشاريع المجتمع: نشر المشاريع والأفكار بموافقة المشرف" },
+      { s: "done", en: "Public GitHub repository and public hosting", ar: "مستودع علني على GitHub واستضافة عامة" },
       { s: "active", en: "Fill official links, contract and tokenomics in the config file", ar: "تعبئة الروابط الرسمية والعقد والتوكنوميكس في ملف الإعداد" },
-      { s: "planned", en: "Publish the site on a public host and custom domain", ar: "نشر الموقع على استضافة عامة ونطاق خاص" },
+      { s: "planned", en: "Custom domain", ar: "نطاق خاص" },
       { s: "planned", en: "Announce the relationship with NPC (only after their agreement; date set then)", ar: "إعلان العلاقة مع NPC (بعد موافقتهم فقط؛ يُحدد الموعد حينها)" }
     ] },
   { id: "p1", offset: [0, 7], title: { en: "Phase 1 · Launch", ar: "المرحلة ١ · الإطلاق" },
@@ -36,7 +38,7 @@ window.NPCME_ROADMAP = [
   { id: "p3", offset: [30, 60], title: { en: "Phase 3 · Build Together", ar: "المرحلة ٣ · نبني معًا" },
     goal: { en: "Open the workshop.", ar: "فتح الورشة للجميع." },
     items: [
-      { s: "planned", en: "Open-source repository with beginner-friendly tasks", ar: "مستودع مفتوح المصدر مع مهام مناسبة للمبتدئين" },
+      { s: "planned", en: "Choose a licence and list beginner-friendly tasks", ar: "اختيار ترخيص وإدراج مهام مناسبة للمبتدئين" },
       { s: "planned", en: "Task board with sizes and statuses", ar: "لوحة مهام بأحجام وحالات" },
       { s: "planned", en: "Contributor recognition (non-transferable badges, hall of fame)", ar: "تقدير المساهمين (شارات غير قابلة للنقل وقاعة مشاهير)" },
       { s: "planned", en: "More glitches and levels for the Awakening game", ar: "المزيد من الأخطاء والمستويات للعبة الصحوة" },

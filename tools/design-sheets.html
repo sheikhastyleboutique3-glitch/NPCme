@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Noto+Kufi+Arabic:wght@500&display=swap">
+<style>
+body{margin:0;background:#07080b;color:#f2f2f2;font-family:"Space Grotesk","Noto Kufi Arabic",sans-serif}
+.sheet{width:1600px;padding:56px;box-sizing:border-box;background:linear-gradient(160deg,#0d1b2e,#07080b 55%,#170b20)}
+h1{font:900 54px Orbitron,sans-serif;margin:0 0 6px}
+.k{font:500 18px "JetBrains Mono",monospace;letter-spacing:.2em;color:#7df9ff;margin:0 0 34px;text-transform:uppercase}
+.grid{display:grid;gap:24px}
+.tile{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px;text-align:center}
+.tile b{display:block;font-size:24px;margin-top:12px}.tile span{display:block;color:#a3a9b4;font-size:17px;margin-top:4px}
+.tile svg{display:block;width:100%;height:auto}
+.sw{height:110px;border-radius:16px;display:flex;align-items:flex-end;padding:14px;font:500 17px "JetBrains Mono",monospace;text-shadow:0 1px 4px #000}
+</style></head><body>
+<div class="sheet" id="characters"><h1>THE CHARACTER</h1><p class="k">One face, from sleeping to awake</p><div class="grid" style="grid-template-columns:repeat(4,1fr)" id="chars"></div></div>
+<div class="sheet" id="brand"><h1>BRAND SYSTEM</h1><p class="k">Logo · colour · type · icons</p>
+  <div class="grid" style="grid-template-columns:420px 1fr"><div class="tile" id="logo"></div><div><div class="grid" style="grid-template-columns:repeat(3,1fr)" id="colors"></div>
+  <div class="tile" style="margin-top:24px;text-align:left"><div style="font:900 52px Orbitron">ORBITRON · HEADLINES</div><div style="font-size:30px;margin-top:8px">Space Grotesk for reading. Noto Kufi Arabic للعربية.</div><div style="font:500 22px 'JetBrains Mono';color:#7df9ff;margin-top:8px">JETBRAINS MONO · LABELS 0123456789</div></div></div></div>
+  <div class="grid" style="grid-template-columns:repeat(16,1fr);margin-top:24px;gap:12px" id="icons"></div></div>
+<div class="sheet" id="cardsheet"><h1>THE AWAKENING SET</h1><p class="k">Nine cards · four tiers each</p><div class="grid" style="grid-template-columns:repeat(5,1fr)" id="cards"></div></div>
+<script src="../js/config.js"></script><script src="../js/icons.js"></script><script src="../js/mascot.js"></script><script src="../js/content-cards.js"></script><script src="../js/content-battle.js"></script><script src="../js/cardart.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function tile(svg,t,s){return '<div class="tile">'+svg+(t?'<b>'+t+'</b><span>'+s+'</span>':'')+'</div>'}
+$('chars').innerHTML=tile(npcmeMascot(false,'a',false,{father:true}),'The Father','$NPC, asleep in the script')+tile(npcmeMascot(false,'b',false),'The Child','Same face, child proportions')+tile(npcmeMascot(true,'c',false),'Awakened','NPCme notices')+tile(npcmeMascot(false,'d',false,{agent:true}),'The Agent','Keeps the crowd in line');
+$('logo').innerHTML=NPCME_LOGO(376)+'<b>$NPCme</b><span>The awakened mark</span>';
+$('colors').innerHTML=[['#3aa0e8','NPC Blue'],['#7df9ff','Awakening Cyan'],['#ffd24a','Reward Gold'],['#46d17a','Together Green'],['#ff4fd8','Glitch Magenta'],['#9b9b9b','NPC Grey']].map(function(c){return '<div class="sw" style="background:'+c[0]+'">'+c[1]+' '+c[0]+'</div>'}).join('');
+$('icons').innerHTML=Object.keys(NPCME_ICONS).slice(0,48).map(function(n){return '<div style="background:rgba(255,255,255,.05);border-radius:12px;height:72px;display:flex;align-items:center;justify-content:center;color:#cfe8ff">'+NPCME_ICON(n).replace('class="ic"','width="34" height="34"')+'</div>'}).join('');
+$('cards').innerHTML=NPCME_CARDS.cards.map(function(c,i){return '<div>'+npcmeCardSVG(c,[1,2,2,3,3,3,3,4,4][i],{static:true,uid:'s'+i}).replace('<svg ','<svg width="100%" ')+'</div>'}).join('')+'<div>'+npcmeCardBack('bk').replace('<svg ','<svg width="100%" ')+'</div>';
+</script></body></html>

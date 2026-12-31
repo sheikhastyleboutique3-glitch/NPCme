@@ -27,6 +27,23 @@ Waking up here is a game and a way of thinking: notice the pattern, check the cl
 
 > NPCme is an independent community tribute. It is not affiliated with or endorsed by NPC unless the NPC team announces an agreement.
 
+## Our goal
+
+**Help people notice the script, then build something together that no one could build alone.**
+
+- **Wake up.** Learn to spot false urgency, impossible promises and fake authority. It protects your mind and your wallet.
+- **Create together.** Bring code, art, words, sound, translation or ideas. Contributions are voluntary and unpaid.
+- **Test it.** Compare what one person can make alone with what a group makes, and keep every contribution visible.
+- **Help each other.** Share projects, talents and charity efforts. NPCme never holds anyone's money.
+
+We judge success by people, not price: whether others join, whether their work ships and whether someone gets help. There is no price target and no promise of profit.
+
+## The design
+
+<p align="center"><img src="assets/design/design-characters.jpg" alt="The NPC characters: Father, Child, Awakened and Agent" width="820"></p>
+<p align="center"><img src="assets/design/design-brand.jpg" alt="Brand system: logo, colours, typefaces and icons" width="820"></p>
+<p align="center"><img src="assets/design/design-cards.jpg" alt="The nine Awakening Set cards and the card back" width="820"></p>
+
 ## Alone and together
 
 This project started as one person's idea. It grows only if others add what that person cannot.
@@ -148,7 +165,7 @@ To contribute: fork the repository, make your change on a branch, test it on des
 | `js/i18n*.js` | English and Arabic interface text |
 | `js/clash.js`, `js/cards.js`, `js/awaken.js` | The games |
 | `js/mascot.js`, `js/cardart.js`, `js/icons.js` | Vector art generated in code |
-| `design/` | Design tokens and Figma instructions |
+| `design/`, `assets/design/` | Design tokens, Figma instructions and design boards |
 | `tools/` | Card Duel balance simulator, image renderer |
 | `sw.js` | Offline support. Bump `VERSION` when you add files |
 

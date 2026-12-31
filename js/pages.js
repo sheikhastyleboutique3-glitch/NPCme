@@ -6,6 +6,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
   /* ---------- whitepaper ---------- */
+  var jumped = false;
   function renderWP() {
     var data = (window.NPCME_WP[NP.lang] || window.NPCME_WP.en), toc = $("#toc"), body = $("#wpBody");
     toc.textContent = ""; body.textContent = "";
@@ -14,9 +15,16 @@
       var sec = el("section", "wpsec"); sec.id = "wp-" + s.id;
       sec.appendChild(el("h2", "", s.h));
       s.p.forEach(function (p) { sec.appendChild(el("p", "", p)); });
+      (s.imgs || []).forEach(function (m) {
+        var link = el("a", "board"); link.href = m.src; link.target = "_blank"; link.rel = "noopener";
+        var img = el("img"); img.src = m.src; img.alt = m.alt; img.width = m.w; img.height = m.h; img.loading = "lazy";
+        link.appendChild(img); sec.appendChild(link);
+      });
       if (s.tokens) sec.appendChild(tokenTable());
       body.appendChild(sec);
     });
+    // sections are built after load, so jump to a linked section (#wp-design) ourselves, once
+    if (!jumped && location.hash) { jumped = true; var target = document.getElementById(location.hash.slice(1)); if (target) setTimeout(function () { target.scrollIntoView(); }, 300); }
   }
   function tokenTable() {
     var wrap = el("div", "tokbox"); wrap.appendChild(el("h3", "", t("wp.tokTitle")));

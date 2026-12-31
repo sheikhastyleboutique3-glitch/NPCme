@@ -405,7 +405,7 @@ html{overflow-x:hidden}
    ===================================================================== */
 :root{
   --font-d:"Space Grotesk","Segoe UI",system-ui,sans-serif;
-  --font-b:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-b:"Space Grotesk","Noto Kufi Arabic","Segoe UI",system-ui,sans-serif;
   --font-ar:"Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif;
   --bg:#07080b; --card:rgba(255,255,255,.035); --line:rgba(255,255,255,.08);
   --r:18px; --ease:cubic-bezier(.2,.8,.2,1);
@@ -694,7 +694,7 @@ kbd{display:inline-block;min-width:24px;padding:2px 7px;border-radius:6px;border
 .flipx .ic{transform:scaleX(-1)}
 
 /* ===== v4 HUD design pass (from ui-ux-pro-max: Cyberpunk UI / HUD style + pre-delivery checklist) ===== */
-:root{--font-hud:"Orbitron","Space Grotesk",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;--mut:#a3a9b4;--hud:#7df9ff;--gold:#ffd24a}
+:root{--font-hud:"Orbitron","Space Grotesk","Noto Kufi Arabic",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;--mut:#a3a9b4;--hud:#7df9ff;--gold:#ffd24a}
 body{background:radial-gradient(1200px 600px at 85% -10%,rgba(58,160,232,.13),transparent 60%),radial-gradient(900px 700px at 50% 120%,rgba(70,209,122,.06),transparent 60%),var(--bg);background-attachment:fixed}
 html:not(.rtl) h1,html:not(.rtl) .cardhero h1,html:not(.rtl) .pagehead h1{font-family:var(--font-hud);font-weight:900;letter-spacing:.01em;text-transform:uppercase}
 html:not(.rtl) h2{font-family:var(--font-hud);font-weight:700;letter-spacing:.02em;font-size:clamp(24px,3.4vw,40px)}
@@ -844,3 +844,9 @@ html:not(.rtl) .hero h1{font-size:clamp(36px,6vw,82px)}
 #post,#charity,#board{scroll-margin-top:74px}
 #cmForm select,#cmForm input,#cmForm textarea{grid-column:1/-1}
 #cmChips{margin-top:14px}.proj .btn{justify-content:center}.proj .row{margin-top:auto}
+
+/* goal section and design boards */
+.goal-lead{font-size:clamp(20px,2.6vw,28px);max-width:760px;margin:0 0 24px}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px}
+.goals h3{margin:0 0 6px}.goals p{margin:0;color:var(--mut)}
+.board{display:block;margin:18px 0}.board img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}

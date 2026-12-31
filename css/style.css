@@ -393,3 +393,6 @@ html.fx-child-4{--aw:1!important}
 .nav{gap:12px}
 @media(max-width:640px){.nav .meter,.nav .sigbars{display:none!important}.lang span{display:none}.lang{padding:7px}.nav{gap:8px}.brand{font-size:21px;gap:7px}.brand .logo-mark{width:30px;height:30px}.cardchip{margin-inline-start:auto}}
 html{overflow-x:hidden}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,10,11,.88) 0%,rgba(10,10,11,.6) 42%,rgba(10,10,11,0) 68%)}
+[dir=rtl] .hero::after{background:linear-gradient(270deg,rgba(10,10,11,.88) 0%,rgba(10,10,11,.6) 42%,rgba(10,10,11,0) 68%)}
+.hero .spot{z-index:5}

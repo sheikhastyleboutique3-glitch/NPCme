@@ -8,7 +8,14 @@
 <meta property="og:title" content="Join & Build · $NPCme">
 <meta property="og:description" content="Where to participate: development, design, translation, raids and support.">
 <meta name="theme-color" content="#0a0a0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%233aa0e8'/%3E%3Cellipse cx='50' cy='52' rx='26' ry='31' fill='%239b9b9b'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image" content="https://sheikhastyleboutique3-glitch.github.io/NPCme/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sheikhastyleboutique3-glitch.github.io/NPCme/assets/og.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="join">
@@ -18,18 +25,19 @@
   <p class="sub rv" data-i18n="jn.sub"></p>
 </div></section>
 <section class="tight"><div class="wrap">
-  <h2 data-i18n="jn.where">Where to participate</h2><div class="row" id="channels"></div>
-  <h2 style="margin-top:44px" data-i18n="jn.roles">Roles</h2><div class="grid3" id="roles"></div>
-  <h2 style="margin-top:44px" data-i18n="jn.how">How to contribute</h2><ol class="steps2" id="steps"></ol>
+  <h2 class="h2i" data-icon="team" data-i18n="jn.where">Where to participate</h2><div class="row" id="channels"></div>
+  <h2 class="h2i" style="margin-top:44px" data-icon="user" data-i18n="jn.roles">Roles</h2><div class="grid3" id="roles"></div>
+  <h2 class="h2i" style="margin-top:44px" data-icon="arrow" data-i18n="jn.how">How to contribute</h2><ol class="steps2" id="steps"></ol>
   <p class="verdict" data-i18n="jn.stack"></p>
-  <h2 style="margin-top:44px" data-i18n="jn.bounty">Open tasks</h2><p class="verdict" data-i18n="jn.bountyNote"></p><div class="grid3" id="bounties"></div>
-  <div class="row"><a class="btn pri" href="index.html#wall" data-i18n="jn.wallCta">Submit your contribution on the Support Wall</a></div>
-  <h2 style="margin-top:44px" data-i18n="jn.rules">Community rules</h2><ul class="steps2" id="rules"></ul>
-  <h2 style="margin-top:44px" data-i18n="jn.brand">Brand kit</h2>
-  <div class="row"><button class="btn" id="dlSleep" type="button" data-i18n="jn.dlSleep"></button><button class="btn" id="dlAwake" type="button" data-i18n="jn.dlAwake"></button></div>
+  <h2 class="h2i" style="margin-top:44px" data-icon="code" data-i18n="jn.bounty">Open tasks</h2><p class="verdict" data-i18n="jn.bountyNote"></p><div class="grid3" id="bounties"></div>
+  <div class="row"><a class="btn pri" href="index.html#wall" data-icon="arrow" data-i18n="jn.wallCta">Submit your contribution on the Support Wall</a></div>
+  <h2 class="h2i" style="margin-top:44px" data-icon="rules" data-i18n="jn.rules">Community rules</h2><ul class="steps2" id="rules"></ul>
+  <h2 class="h2i" style="margin-top:44px" data-icon="palette" data-i18n="jn.brand">Brand kit</h2>
+  <div class="row"><button class="btn" id="dlSleep" type="button" data-icon="download" data-i18n="jn.dlSleep"></button><button class="btn" id="dlAwake" type="button" data-icon="download" data-i18n="jn.dlAwake"></button></div>
   <div class="verdict" style="margin-top:14px" data-i18n="jn.colors">Colours</div><div class="swatches" id="colors"></div>
-  <h2 style="margin-top:44px" data-i18n="jn.donate">Donations</h2>
-  <div class="card"><div class="ca"><code id="donAddr"></code><button class="btn" id="donCopy" type="button" data-i18n="buy.copy">Copy</button></div><div class="risk" data-i18n="jn.donateNote"></div></div>
+  <div class="verdict" style="margin-top:18px" data-i18n="jn.iconset">Icon set</div><div class="icongal" id="iconGal"></div>
+  <h2 class="h2i" style="margin-top:44px" data-icon="heart" data-i18n="jn.donate">Donations</h2>
+  <div class="card"><div class="ca"><code id="donAddr"></code><button class="btn" id="donCopy" type="button" data-icon="copy" data-i18n="buy.copy">Copy</button></div><div class="risk" data-i18n="jn.donateNote"></div></div>
 </div></section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -37,6 +45,7 @@
 <script src="js/i18n.js"></script>
 <script src="js/i18n-pages.js"></script>
 <script src="js/i18n-cards.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/mascot.js"></script>
 <script src="js/content-cards.js"></script>
 <script src="js/shell.js"></script>

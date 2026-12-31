@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent}
+#og{width:1200px;height:630px;position:relative;overflow:hidden;background:#0a0a0b;font-family:Impact,"Arial Narrow Bold","Noto Sans",sans-serif;color:#f2f2f2}
+#og .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px}
+#og .glow{position:absolute;right:-120px;top:-80px;width:760px;height:760px;background:radial-gradient(circle,rgba(58,160,232,.45),transparent 62%)}
+#og .glow2{position:absolute;left:-200px;bottom:-300px;width:700px;height:700px;background:radial-gradient(circle,rgba(255,79,216,.25),transparent 60%)}
+#og .band{position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff;color:#000;font-size:40px;line-height:64px;white-space:nowrap;font-weight:900;letter-spacing:1px}
+#og .t{position:absolute;left:70px;top:92px;font-weight:900;text-transform:uppercase;line-height:.92}
+#og .t .c{font-size:104px;text-shadow:5px 0 0 rgba(58,160,232,.85),-4px 0 0 rgba(255,79,216,.6)}
+#og .t .b{font-size:118px;color:transparent;-webkit-text-stroke:3px #f2f2f2}
+#og .k{position:absolute;left:72px;top:46px;font-family:"Noto Sans",Arial,sans-serif;font-size:22px;color:#9aa;letter-spacing:4px;display:flex;align-items:center;gap:14px}
+#og .m{position:absolute;right:56px;top:84px;width:390px;height:390px;filter:drop-shadow(0 20px 60px rgba(58,160,232,.5))}
+#og .tick{position:absolute;left:72px;bottom:92px;font-family:"Noto Sans",Arial,sans-serif;font-size:28px;color:#c9ccd2}
+#og .tick b{color:#3aa0e8}
+.ic-only{width:512px;height:512px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#173049,#0a0a0b 70%)}
+</style></head><body>
+<div id="og"><div class="grid"></div><div class="glow"></div><div class="glow2"></div>
+<div class="k"><span id="lg"></span>$NPCME · NON PLAYABLE COMMUNITY</div>
+<div class="t"><div class="c">THE NPC</div><div class="c">CHILD</div><div class="b">AWAKENS</div></div>
+<div class="tick">Collect NPC cards · Find the glitches · <b>Wake up</b></div>
+<div class="m" id="mascot"></div>
+<div class="band">SUPPORT THE CURRENT COIN · WAKE UP · THE SCRIPT IS A LOOP · SUPPORT THE CURRENT COIN · WAKE UP ·</div></div>
+<div class="ic-only" id="appicon"></div>
+<script src="../js/icons.js"></script><script src="../js/mascot.js"></script>
+<script>
+document.getElementById('lg').innerHTML=NPCME_LOGO(44);
+document.getElementById('mascot').innerHTML=npcmeMascot(true,'og',true);
+document.getElementById('appicon').innerHTML=NPCME_LOGO(420);
+</script></body></html>

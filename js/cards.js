@@ -13,7 +13,7 @@
     b.type = "button"; b.setAttribute("aria-label", NP.pick(c.name));
     var art = el("div", "tart"); art.innerHTML = window.npcmeCardSVG(c, owned ? tier : 1, { static: !owned, uid: "g" });
     b.appendChild(art);
-    if (!owned) b.appendChild(el("div", "lockov", c.unlock ? "★" : "?"));
+    if (!owned) { var lo = el("div", "lockov"); lo.innerHTML = NP.icon(c.unlock ? "star" : "lock"); b.appendChild(lo); }
     var meta = el("div", "tmeta");
     meta.appendChild(el("b", "", NP.pick(c.name)));
     meta.appendChild(el("span", "", owned ? tierName(tier) + " · " + rar(c) : rar(c)));
@@ -46,7 +46,7 @@
     var box = $("#drawBox"), s = K.state(), today = NP.today(); box.textContent = "";
     var drawn = s.draw === today;
     var pack = el("button", "pack" + (drawn ? " opened" : "")); pack.type = "button"; pack.id = "packBtn";
-    pack.innerHTML = '<span class="packface"><b>NPC</b><small>DAILY PACK</small></span>';
+    pack.innerHTML = '<span class="packface">' + NP.icon("gift", "packic") + '<b>NPC</b><small>DAILY PACK</small></span>';
     pack.disabled = drawn;
     box.appendChild(pack);
     var info = el("div", "drawinfo");
@@ -74,7 +74,7 @@
   function openDetail(id, banner) {
     var c = K.cat(id), owned = K.owns(id), tier = K.tier(id), s = K.state();
     var body = $("#cmBody"); body.textContent = "";
-    if (banner) body.appendChild(el("div", "banner", banner));
+    if (banner) body.appendChild(NP.ib("div", "banner", banner, "sparkle"));
     var wrap = el("div", "cmgrid");
     var stage = el("div", "stage");
     var card3d = el("div", "card3d r-" + c.rarity + " t" + Math.max(1, tier) + (owned ? "" : " locked"));
@@ -96,11 +96,11 @@
       var xp = s.own[id];
       info.appendChild(el("p", "tag", xp + " XP" + (tier < 4 ? " · " + t("cd.next") + ": " + CAT.tierXp[tier] + " XP" : " · MAX")));
       var row = el("div", "row");
-      if (s.eq !== id) { var eb = el("button", "btn pri", t("cd.equip")); eb.type = "button"; eb.addEventListener("click", function () { K.equip(id); renderAll(); openDetail(id); }); row.appendChild(eb); }
-      else row.appendChild(el("span", "pill done", t("cd.equipped")));
-      if (c.game || c.addon || c.lab) { var pb = el("button", "btn", t("cd.use")); pb.type = "button"; pb.addEventListener("click", function () { closeModal(); var tgt = c.lab ? "secrets.html#lab" : "#play-" + (c.game || c.addon); if (c.lab && !c.game) location.href = tgt; else { showPlay(c.game || c.addon); } }); row.appendChild(pb); }
-      var db = el("button", "btn", t("cd.dl")); db.type = "button"; db.addEventListener("click", function () { exportPng(c, tier); }); row.appendChild(db);
-      var sh = el("a", "btn", t("ap.share")); sh.target = "_blank"; sh.rel = "noopener noreferrer";
+      if (s.eq !== id) { var eb = NP.ib("button", "btn pri", t("cd.equip"), "check"); eb.addEventListener("click", function () { K.equip(id); renderAll(); openDetail(id); }); row.appendChild(eb); }
+      else row.appendChild(NP.ib("span", "pill done", t("cd.equipped"), "check"));
+      if (c.game || c.addon || c.lab) { var pb = NP.ib("button", "btn", t("cd.use"), "bolt"); pb.addEventListener("click", function () { closeModal(); var tgt = c.lab ? "secrets.html#lab" : "#play-" + (c.game || c.addon); if (c.lab && !c.game) location.href = tgt; else { showPlay(c.game || c.addon); } }); row.appendChild(pb); }
+      var db = NP.ib("button", "btn", t("cd.dl"), "download"); db.addEventListener("click", function () { exportPng(c, tier); }); row.appendChild(db);
+      var sh = NP.ib("a", "btn", t("ap.share"), "x"); sh.target = "_blank"; sh.rel = "noopener noreferrer";
       sh.href = NP.shareX("My NPCme card: " + c.name.en + " · " + rar(c) + " · Tier " + tier + ". Wake up and collect yours."); row.appendChild(sh);
       info.appendChild(row);
     }
@@ -133,16 +133,18 @@
     { id: "reverse", card: "backmask", kind: "game" }, { id: "lore", card: "echo", kind: "addon" }, { id: "journal", card: "dreamer", kind: "addon" },
     { id: "architect", card: "architect", kind: "addon" }
   ];
+  var GICON = { glitch: "glitch", loop: "memory", signal: "wave", reverse: "backmask", lore: "book", journal: "journal", architect: "terminal" };
   function access(p) { return K.tier(p.card) >= 1 || K.tier("child") >= 1; }
   function renderPlayHub() {
     var g = $("#playHub"); g.textContent = "";
     PLAY.forEach(function (p) {
       var c = K.cat(p.card), ok = access(p);
       var b = el("button", "card playtile" + (ok ? "" : " locked")); b.type = "button";
-      b.appendChild(el("span", "ico", c.glyph));
+      var ico = el("span", "ico"); ico.innerHTML = NP.icon(GICON[p.id]); b.appendChild(ico);
+      if (!ok) { var lk = el("span", "tilelock"); lk.innerHTML = NP.icon("lock"); b.appendChild(lk); }
       b.appendChild(el("h3", "", t("pl." + p.id)));
       b.appendChild(el("p", "", ok ? t("pl." + p.id + "d") : t("cd.needs") + ": " + NP.pick(c.name)));
-      if (p.kind === "game" && ok) b.appendChild(el("span", "tag", t("cd.xpLeft") + ": " + K.dailyLeft(p.id)));
+      if (p.kind === "game" && ok) b.appendChild(NP.ib("span", "tag", t("cd.xpLeft") + ": " + K.dailyLeft(p.id), "bolt"));
       b.addEventListener("click", function () { if (!ok) { openDetail(p.card); return; } showPlay(p.id); });
       g.appendChild(b);
     });
@@ -153,8 +155,8 @@
     var p = PLAY.filter(function (x) { return x.id === id; })[0]; if (!p) return;
     var box = $("#playArea"); box.textContent = ""; box.hidden = false;
     if (!access(p)) { openDetail(p.card); return; }
-    var head = el("div", "phead"); head.appendChild(el("h3", "", t("pl." + id)));
-    var x = el("button", "btn", "✕"); x.type = "button"; x.addEventListener("click", function () { if (stopGame) stopGame(); stopGame = null; box.hidden = true; renderPlayHub(); }); head.appendChild(x);
+    var head = el("div", "phead"); var hh = NP.ib("h3", "th", t("pl." + id), GICON[id]); head.appendChild(hh);
+    var x = NP.ib("button", "btn icbtn", "", "close"); x.setAttribute("aria-label", "Close"); x.addEventListener("click", function () { if (stopGame) stopGame(); stopGame = null; box.hidden = true; renderPlayHub(); }); head.appendChild(x);
     box.appendChild(head);
     var inner = el("div", "playinner"); box.appendChild(inner);
     var fn = { glitch: gGlitch, loop: gLoop, signal: gSignal, reverse: gReverse, lore: aLore, journal: aJournal, architect: aArchitect }[id];
@@ -163,7 +165,7 @@
   }
   function reward(gameId, cardId, n, out) {
     var g = K.gameXp(gameId, cardId, n);
-    out.textContent = g > 0 ? "+" + g + " XP → " + NP.pick(K.cat(cardId).name) : t("cd.capped");
+    out.innerHTML = NP.icon(g > 0 ? "bolt" : "info"); out.appendChild(document.createTextNode(g > 0 ? "+" + g + " XP → " + NP.pick(K.cat(cardId).name) : t("cd.capped")));
     renderCollection();
   }
   function best(id, score) { var s = K.state(); if (!s.best[id] || score > s.best[id]) { s.best[id] = score; K.save(); return true; } return false; }
@@ -174,7 +176,7 @@
     var hud = el("div", "hud"); root.appendChild(hud);
     var grid = el("div", "ggrid"); root.appendChild(grid);
     var out = el("p", "tag"); root.appendChild(out);
-    var start = el("button", "btn pri", t("ap.start")); start.type = "button"; root.appendChild(start);
+    var start = NP.ib("button", "btn pri", t("ap.start"), "play"); root.appendChild(start);
     var timer = null, left = 30, score = 0, size = 4;
     function round() {
       grid.textContent = ""; size = Math.min(8, 4 + Math.floor(score / 4)); grid.style.gridTemplateColumns = "repeat(" + size + ",1fr)";
@@ -199,11 +201,11 @@
     var hud = el("div", "hud"); root.appendChild(hud);
     var pad = el("div", "lpad"); root.appendChild(pad);
     var out = el("p", "tag"); root.appendChild(out);
-    var start = el("button", "btn pri", t("ap.start")); start.type = "button"; root.appendChild(start);
+    var start = NP.ib("button", "btn pri", t("ap.start"), "play"); root.appendChild(start);
     var COLS = [200, 130, 50, 320], btns = [], seq = [], pos = 0, busy = true, timers = [];
     COLS.forEach(function (h, i) {
       var b = el("button", "lbtn"); b.type = "button"; b.style.setProperty("--h", h); b.setAttribute("aria-label", "pad " + (i + 1));
-      b.addEventListener("click", function () { if (busy) return; flash(i, 180); if (i !== seq[pos]) return fail(); pos++; if (pos === seq.length) { busy = true; hud.textContent = t("pl.level") + " " + seq.length + " ✔"; timers.push(setTimeout(next, 700)); } });
+      b.addEventListener("click", function () { if (busy) return; flash(i, 180); if (i !== seq[pos]) return fail(); pos++; if (pos === seq.length) { busy = true; hud.textContent = t("pl.level") + " " + seq.length + " · OK"; timers.push(setTimeout(next, 700)); } });
       btns.push(b); pad.appendChild(b);
     });
     function flash(i, ms) { btns[i].classList.add("lit"); timers.push(setTimeout(function () { btns[i].classList.remove("lit"); }, ms)); }
@@ -229,7 +231,7 @@
     var lock = el("button", "btn pri", t("pl.lock")); lock.type = "button"; root.appendChild(lock);
     var claim = null;
     if (K.tier("signal") >= 2) {
-      claim = el("button", "btn", t("pl.daily")); claim.type = "button"; root.appendChild(claim);
+      claim = NP.ib("button", "btn", t("pl.daily"), "bolt"); root.appendChild(claim);
       var s = K.state(); claim.disabled = s.claim === NP.today();
       claim.addEventListener("click", function () { if (s.claim === NP.today()) return; s.claim = NP.today(); K.save(); K.addXp("signal", 10, "daily", true); claim.disabled = true; out.textContent = "+10 XP"; renderCollection(); });
     }
@@ -264,20 +266,20 @@
     var list = WORDS[NP.lang] || WORDS.en, cur = "", n = 0, ok = 0;
     function nx() { cur = list[Math.floor(Math.random() * list.length)]; show.textContent = Array.from(cur).reverse().join(""); inp.value = ""; n++; hud.textContent = t("pl.round") + " " + n + " / 8 · " + t("pl.score") + ": " + ok; inp.focus(); }
     function check() {
-      if (inp.value.trim().toLowerCase() === cur) { ok++; out.textContent = "✔"; } else out.textContent = "✕ " + cur;
+      if (inp.value.trim().toLowerCase() === cur) { ok++; out.innerHTML = NP.icon("check", "ok"); } else { out.innerHTML = NP.icon("close", "bad"); out.appendChild(document.createTextNode(cur)); }
       if (n >= 8) { best("reverse", ok); reward("reverse", "backmask", ok * 4, out); n = 0; ok = 0; }
       nx();
     }
     go.addEventListener("click", check); inp.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
     nx();
-    var lab = el("a", "btn", t("pl.toLab")); lab.href = "secrets.html#lab"; root.appendChild(lab);
+    var lab = NP.ib("a", "btn", t("pl.toLab"), "backmask"); lab.href = "secrets.html#lab"; root.appendChild(lab);
   }
 
   /* Add-on: Lore Vault */
   function aLore(root) {
     var tier = Math.max(K.tier("echo"), K.tier("child") >= 1 ? 4 : 0), L = CAT.lore[NP.lang] || CAT.lore.en;
     L.forEach(function (txt, i) {
-      var c = el("div", "card lore" + (i < tier ? "" : " locked"));
+      var c = el("div", "card lore" + (i < tier ? "" : " locked")); c.insertAdjacentHTML("afterbegin", NP.icon(i < tier ? "book" : "lock", "loreic"));
       c.appendChild(el("p", "", i < tier ? txt : "▒▒▒▒▒▒▒▒▒▒ " + t("cd.reachTier") + " " + (i + 1)));
       root.appendChild(c);
     });
@@ -289,8 +291,8 @@
     if (tier >= 3) { var P = CAT.prompts[NP.lang] || CAT.prompts.en; root.appendChild(el("p", "tag", t("pl.prompt") + ": " + P[NP.fnv("p" + NP.today()) % P.length])); }
     var ta = el("textarea"); ta.maxLength = 1000; ta.setAttribute("aria-label", "journal"); root.appendChild(ta);
     var row = el("div", "row"); root.appendChild(row);
-    var save = el("button", "btn pri", t("pl.save")); save.type = "button"; row.appendChild(save);
-    if (tier >= 2) { var ex = el("button", "btn", t("pl.export")); ex.type = "button"; row.appendChild(ex); ex.addEventListener("click", function () { var blob = new Blob([s.journal.map(function (j) { return j.d + "\n" + j.x; }).join("\n\n---\n\n")], { type: "text/plain;charset=utf-8" }); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "npcme-dream-journal.txt"; document.body.appendChild(a); a.click(); a.remove(); }); }
+    var save = NP.ib("button", "btn pri", t("pl.save"), "check"); row.appendChild(save);
+    if (tier >= 2) { var ex = NP.ib("button", "btn", t("pl.export"), "download"); row.appendChild(ex); ex.addEventListener("click", function () { var blob = new Blob([s.journal.map(function (j) { return j.d + "\n" + j.x; }).join("\n\n---\n\n")], { type: "text/plain;charset=utf-8" }); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "npcme-dream-journal.txt"; document.body.appendChild(a); a.click(); a.remove(); }); }
     var list = el("div", "jlist"); root.appendChild(list);
     function draw() { list.textContent = ""; s.journal.slice(0, 30).forEach(function (j) { var c = el("div", "card"); c.appendChild(el("div", "tag", j.d)); c.appendChild(el("p", "", j.x)); list.appendChild(c); }); }
     save.addEventListener("click", function () {

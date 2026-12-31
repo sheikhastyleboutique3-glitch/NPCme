@@ -38,7 +38,9 @@ window.npcmeCardSVG = function (card, tier, opts) {
   var m = window.npcmeMascot(awake, id, false).replace("<svg ", '<svg x="80" y="110" width="160" height="160" ');
   s.push(m);
   // glyph + tier stars + name strip
-  s.push('<text x="160" y="320" text-anchor="middle" font-size="40" fill="hsl(' + h + ',90%,72%)" font-family="Arial,sans-serif">' + card.glyph + "</text>");
+  var ic = window.NPCME_ICON_RAW ? window.NPCME_ICON_RAW(card.icon || card.id) : { body: "", fill: false }, icc = "hsl(" + h + ",90%,72%)";
+  s.push('<circle cx="160" cy="304" r="20" fill="#000" fill-opacity=".35" stroke="' + icc + '" stroke-opacity=".5"/>');
+  s.push('<g transform="translate(146 290) scale(1.1667)" ' + (ic.fill ? 'fill="' + icc + '"' : 'fill="none" stroke="' + icc + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"') + ">" + ic.body.replace(/currentColor/g, icc) + "</g>");
   var stars = ""; for (var q = 0; q < 4; q++) stars += '<circle cx="' + (130 + q * 20) + '" cy="342" r="5" fill="' + (q < t ? "#ffd24a" : "#2a2d33") + '"/>';
   s.push(stars);
   s.push('<rect x="20" y="360" width="280" height="54" rx="12" fill="#000" fill-opacity=".45"/>');

@@ -34,8 +34,8 @@
       box.appendChild(el("div", "score", t("lvl" + lvl)));
       box.appendChild(el("p", "verdict", qScore + " / " + (Q.length * 3)));
       var row = el("div", "row");
-      var again = el("button", "btn", t("ap.again")); again.type = "button"; again.addEventListener("click", quizStart); row.appendChild(again);
-      var sh = el("a", "btn pri", t("ap.share")); sh.target = "_blank"; sh.rel = "noopener noreferrer";
+      var again = NP.ib("button", "btn", t("ap.again"), "loop"); again.addEventListener("click", quizStart); row.appendChild(again);
+      var sh = NP.ib("a", "btn pri", t("ap.share"), "x"); sh.target = "_blank"; sh.rel = "noopener noreferrer";
       sh.href = NP.shareX("My $NPCme awareness: " + (NP.t("lvl" + lvl)) + " (" + qScore + "/" + (Q.length * 3) + "). Take the quiz."); row.appendChild(sh);
       box.appendChild(row);
       var gx = NP.cards.onEvent("quiz"); if (gx) box.appendChild(el("p", "tag", "+" + gx + " XP → " + NP.pick(NP.cards.cat(NP.cards.state().eq).name)));
@@ -93,9 +93,9 @@
     var dots = el("div", "dots"), base = dayNum(today);
     for (var i = 6; i >= 0; i--) dots.appendChild(el("i", days.indexOf(iso(base - i)) !== -1 ? "on" : ""));
     box.appendChild(dots);
-    var sp = el("p", "verdict", t("ap.streak") + ": " + streak(days)); if (NP.cards.tier("loop") >= 4) { var fl = el("span", "flame", " 🔥"); sp.appendChild(fl); } box.appendChild(sp);
-    var b = el("button", "btn pri", done ? t("ap.doneToday") : t("ap.done")); b.type = "button"; b.disabled = done;
-    b.addEventListener("click", function () { days.push(today); LS.set("npcme_loop", days); renderLoop(); NP.toast("✔ " + t("ap.streak") + ": " + streak(days)); NP.cards.onEvent("loop"); });
+    var sp = el("p", "verdict", t("ap.streak") + ": " + streak(days)); if (NP.cards.tier("loop") >= 4) { var fl = el("span", "flame"); fl.innerHTML = NP.icon("flame"); sp.appendChild(fl); } box.appendChild(sp);
+    var b = NP.ib("button", "btn pri", done ? t("ap.doneToday") : t("ap.done"), "check"); b.disabled = done;
+    b.addEventListener("click", function () { days.push(today); LS.set("npcme_loop", days); renderLoop(); NP.toast(t("ap.streak") + ": " + streak(days), "check"); NP.cards.onEvent("loop"); });
     box.appendChild(b);
   }
 

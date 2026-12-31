@@ -18,6 +18,12 @@ Static site: plain HTML, CSS and JavaScript. No build step, no npm, no backend.
 - `whitepaper.html`: the whitepaper. The "Print / Save as PDF" button makes a PDF.
 - `join.html`: where to take part, roles, open tasks, rules, brand kit and donations.
 
+## Design system
+- `js/icons.js`: 81 custom SVG icons drawn on one 24px grid with the same stroke weight, plus the NPCme logo mark. In HTML, write `<span data-icon="cards"></span>`; in JS, call `NPCME_ICON("cards")`. The whole set is shown on `join.html` (Brand kit), where each icon can be downloaded as an SVG.
+- `js/mascot.js` and `js/cardart.js`: the mascot and the card art are generated as vector graphics. Each card's art changes at every tier.
+- `assets/`: `og.png` (1200×630 social preview), app icons, `favicon.svg`. Regenerate them with `node tools/render-assets.cjs` (needs Playwright).
+- `manifest.webmanifest`: lets visitors install the site on their phone home screen ("Add to Home Screen").
+
 ## Edit
 - `js/config.js`: links, contract address, chain, launch date, tokenomics and `FATHER_AGREEMENT`. Set it to `"confirmed"` only after NPC officially agrees; this switches the site's wording.
 - `js/content-*.js`: all texts (whitepaper, roadmap, join, cards, hidden-message cases).

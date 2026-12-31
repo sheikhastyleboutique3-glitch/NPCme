@@ -24,8 +24,25 @@
     return L[k] || E[k] || fb || k;
   };
   NP.pick = function (o) { return (o && (o[NP.lang] || o.en)) || ""; };
+  /* Fill every [data-icon] element with its SVG (prepended, once). */
+  NP.icon = function (n, cls, title) { return window.NPCME_ICON ? window.NPCME_ICON(n, cls, title) : ""; };
+  NP.iconize = function (root) {
+    $$("[data-icon]:not([data-iconed])", root).forEach(function (el) {
+      el.insertAdjacentHTML("afterbegin", NP.icon(el.getAttribute("data-icon")));
+      el.setAttribute("data-iconed", "1"); if (el.textContent.trim()) el.classList.add("has-ic");
+    });
+  };
+  /* Build an element with an icon + text (text via textNode = safe). */
+  NP.ib = function (tag, cls, text, icon) {
+    var e = document.createElement(tag); if (cls) e.className = cls;
+    if (icon) e.innerHTML = NP.icon(icon);
+    if (text !== undefined && text !== "") { e.appendChild(document.createTextNode(text)); if (icon) e.classList.add("has-ic"); }
+    if (tag === "button") e.type = "button";
+    return e;
+  };
   NP.applyI18n = function (root) {
-    $$("[data-i18n]", root).forEach(function (el) { var v = NP.t(el.getAttribute("data-i18n"), ""); if (v) el.textContent = v; });
+    $$("[data-i18n]", root).forEach(function (el) { var v = NP.t(el.getAttribute("data-i18n"), ""); if (v) { el.textContent = v; el.removeAttribute("data-iconed"); } });
+    NP.iconize(root);
     $$("[data-i18n-ph]", root).forEach(function (el) { var v = NP.t(el.getAttribute("data-i18n-ph"), ""); if (v) el.placeholder = v; });
   };
   NP.setLang = function (l) {
@@ -33,7 +50,7 @@
     document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
     document.documentElement.classList.toggle("rtl", l === "ar");
     NP.applyI18n(document);
-    var b = $("#langBtn"); if (b) b.textContent = l === "ar" ? "EN" : "عربي";
+    var b = $("#langBtn"); if (b) b.innerHTML = NP.icon("globe") + "<span>" + (l === "ar" ? "EN" : "عربي") + "</span>";
     NP.renderAw();
     var mq = (NP.t("marq", "") + "").repeat(8); var m1 = $("#marq1"), m2 = $("#marq2"); if (m1) m1.textContent = mq; if (m2) m2.textContent = mq;
     listeners.forEach(function (f) { try { f(l); } catch (e) { console.error(e); } });
@@ -41,9 +58,9 @@
 
   /* ----- helpers ----- */
   var toastT;
-  NP.toast = function (msg) {
+  NP.toast = function (msg, icon) {
     var el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
-    el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("show"); }, 3200);
+    el.innerHTML = icon ? NP.icon(icon) : ""; el.appendChild(document.createTextNode(msg)); el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("show"); }, 3200);
   };
   NP.real = function (v) { return typeof v === "string" && v.length > 0 && v.indexOf("[") === -1; };
   NP.safeUrl = function (v) { return NP.real(v) && /^https?:\/\//i.test(v) ? v : ""; };
@@ -104,7 +121,7 @@
     window.dispatchEvent(new CustomEvent("npcme:xp", { detail: { id: id, amount: amt, reason: reason || "" } }));
     if (after > before) {
       var tn = (CAT.tierNames[NP.lang] || CAT.tierNames.en)[after - 1];
-      NP.toast("✦ " + cname(id) + " → " + tn);
+      NP.toast(cname(id) + " → " + tn, "sparkle");
       window.dispatchEvent(new CustomEvent("npcme:tierup", { detail: { id: id, tier: after } }));
     }
     CARDS.checkMythic(); CARDS.applyFx();
@@ -124,7 +141,7 @@
     var n = 0; CAT.cards.forEach(function (c) { if (c.id !== "child" && CARDS.tier(c.id) >= 2) n++; });
     if (n < 3) return false;
     CARDS.grant("child"); CARDS.save();
-    NP.toast("★ " + cname("child"));
+    NP.toast(cname("child"), "star");
     window.dispatchEvent(new CustomEvent("npcme:tierup", { detail: { id: "child", tier: 1, mythic: true } }));
     return true;
   };
@@ -141,7 +158,7 @@
     CAT.cards.forEach(function (c) { var t = CARDS.tier(c.id); for (var i = 1; i <= t; i++) de.classList.add("fx-" + c.id + "-" + i); });
     var c = CARDS.cat(cs.eq); if (!c) return;
     de.setAttribute("data-card", c.id); de.style.setProperty("--card-hue", String(c.hue));
-    var chip = $("#cardChip"); if (chip) { chip.textContent = c.glyph + " T" + CARDS.tier(c.id); chip.title = cname(c.id); }
+    var chip = $("#cardChip"); if (chip) { chip.innerHTML = NP.icon(c.icon) + "<span>T" + CARDS.tier(c.id) + "</span>"; chip.title = cname(c.id); }
     var sb = $("#sigBars"); if (sb) sb.hidden = CARDS.tier("signal") < 4;
   };
   CARDS.onEvent = function (kind) {
@@ -154,14 +171,14 @@
 
   /* ----- header / footer ----- */
   var path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  var NAV = [["index.html", "nav.home"], ["cards.html", "nav.cards"], ["apps.html", "nav.apps"], ["secrets.html", "nav.secrets"], ["roadmap.html", "nav.roadmap"], ["whitepaper.html", "nav.whitepaper"], ["join.html", "nav.join"], ["index.html#buy", "nav.buy"]];
+  var NAV = [["index.html", "nav.home", "sparkle"], ["cards.html", "nav.cards", "cards"], ["apps.html", "nav.apps", "apps"], ["secrets.html", "nav.secrets", "eye"], ["roadmap.html", "nav.roadmap", "map"], ["whitepaper.html", "nav.whitepaper", "scroll"], ["join.html", "nav.join", "team"], ["index.html#buy", "nav.buy", "wallet"]];
   function buildHeader() {
     var h = document.createElement("header");
     var links = NAV.map(function (n) {
       var file = n[0].split("#")[0], cur = file === path && n[0].indexOf("#") === -1;
-      return '<a href="' + n[0] + '" data-i18n="' + n[1] + '"' + (cur ? ' aria-current="page"' : "") + "></a>";
+      return '<a href="' + n[0] + '" data-icon="' + n[2] + '" data-i18n="' + n[1] + '"' + (cur ? ' aria-current="page"' : "") + "></a>";
     }).join("");
-    h.innerHTML = '<div class="wrap nav"><a class="brand" href="index.html">$NPC<b>me</b></a><nav id="mainNav">' + links + '</nav>' +
+    h.innerHTML = '<div class="wrap nav"><a class="brand" href="index.html" aria-label="NPCme home">' + (window.NPCME_LOGO ? window.NPCME_LOGO(34) : "") + '<span>$NPC<b>me</b></span></a><nav id="mainNav">' + links + '</nav>' +
       '<span class="sigbars" id="sigBars" hidden><i></i><i></i><i></i><i></i></span><a class="cardchip" id="cardChip" href="cards.html" title="Equipped card"></a>' +
       '<div class="meter" title="Awareness"><span id="lvlLabel"></span><div class="bar"><i></i></div></div>' +
       '<button class="lang" id="langBtn" type="button" aria-label="Language"></button>' +
@@ -175,7 +192,7 @@
     var f = document.createElement("footer"); f.className = "site site-full";
     f.innerHTML = '<div class="wrap"><div class="fcols">' +
       '<div><h4 data-i18n="ft.links"></h4><a href="apps.html" data-i18n="nav.apps"></a><a href="roadmap.html" data-i18n="nav.roadmap"></a><a href="whitepaper.html" data-i18n="nav.whitepaper"></a><a href="join.html" data-i18n="nav.join"></a></div>' +
-      '<div><h4 data-i18n="ft.social"></h4><a id="fX" target="_blank" rel="noopener noreferrer" data-i18n="jn.channel.x"></a><a id="fTg" target="_blank" rel="noopener noreferrer" data-i18n="jn.channel.tg"></a><a id="fGh" target="_blank" rel="noopener noreferrer" data-i18n="jn.channel.gh"></a><a id="fFa" target="_blank" rel="noopener noreferrer">NPC (father) on X</a></div>' +
+      '<div><h4 data-i18n="ft.social"></h4><a id="fX" target="_blank" rel="noopener noreferrer" data-icon="x" data-i18n="jn.channel.x"></a><a id="fTg" target="_blank" rel="noopener noreferrer" data-icon="telegram" data-i18n="jn.channel.tg"></a><a id="fGh" target="_blank" rel="noopener noreferrer" data-icon="github" data-i18n="jn.channel.gh"></a><a id="fFa" target="_blank" rel="noopener noreferrer" data-icon="x">NPC (father) on X</a></div>' +
       '<div><h4 data-i18n="ft.legal"></h4><p class="small" data-i18n="risk"></p><p class="small" data-i18n="ft.privacy"></p></div></div>' +
       '<div class="copy" data-i18n="ft.copy"></div></div>';
     document.body.appendChild(f);

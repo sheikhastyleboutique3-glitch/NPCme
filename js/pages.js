@@ -44,11 +44,11 @@
       var card = el("article", "phase rv in");
       var head = el("div", "phead");
       head.appendChild(el("h3", "", NP.pick(p.title)));
-      head.appendChild(el("span", "range", fmtDay(p.offset[0]) + "  →  " + fmtDay(p.offset[1])));
+      head.appendChild(NP.ib("span", "range", fmtDay(p.offset[0]) + "  →  " + fmtDay(p.offset[1]), "calendar"));
       card.appendChild(head); card.appendChild(el("p", "goal", NP.pick(p.goal)));
       var ul = el("ul", "items");
       p.items.forEach(function (it) {
-        var li = el("li", "it " + it.s); li.appendChild(el("span", "pill " + it.s, t("rm." + it.s))); li.appendChild(el("span", "", NP.pick(it)));
+        var li = el("li", "it " + it.s); li.appendChild(NP.ib("span", "pill " + it.s, t("rm." + it.s), { done: "check", active: "progress", planned: "clock" }[it.s])); li.appendChild(el("span", "", NP.pick(it)));
         ul.appendChild(li);
       });
       card.appendChild(ul); box.appendChild(card);
@@ -71,18 +71,18 @@
   function renderJoin() {
     var J = window.NPCME_JOIN;
     var ch = $("#channels"); ch.textContent = "";
-    [["jn.channel.x", C.X_URL], ["jn.channel.tg", C.TELEGRAM_URL], ["jn.channel.gh", C.GITHUB_URL]].forEach(function (c) {
-      var a = el("a", "btn", t(c[0])); a.target = "_blank"; a.rel = "noopener noreferrer"; NP.setLink(a, c[1]); ch.appendChild(a);
+    [["jn.channel.x", C.X_URL, "x"], ["jn.channel.tg", C.TELEGRAM_URL, "telegram"], ["jn.channel.gh", C.GITHUB_URL, "github"]].forEach(function (c) {
+      var a = NP.ib("a", "btn", t(c[0]), c[2]); a.target = "_blank"; a.rel = "noopener noreferrer"; NP.setLink(a, c[1]); ch.appendChild(a);
     });
-    var w = el("a", "btn pri", t("jn.channel.wall")); w.href = "index.html#wall"; ch.appendChild(w);
+    var w = NP.ib("a", "btn pri", t("jn.channel.wall"), "pen"); w.href = "index.html#wall"; ch.appendChild(w);
 
     var roles = $("#roles"); roles.textContent = "";
-    J.roles.forEach(function (r) { var c = el("div", "card role rv in"); c.appendChild(el("div", "ico", r.ico)); c.appendChild(el("h3", "", NP.pick(r.t))); c.appendChild(el("p", "", NP.pick(r.d))); roles.appendChild(c); });
+    J.roles.forEach(function (r) { var c = el("div", "card role rv in"); var ri = el("div", "ico"); ri.innerHTML = NP.icon(r.ico); c.appendChild(ri); c.appendChild(el("h3", "", NP.pick(r.t))); c.appendChild(el("p", "", NP.pick(r.d))); roles.appendChild(c); });
 
     var st = $("#steps"); st.textContent = ""; J.steps[NP.lang].forEach(function (s) { st.appendChild(el("li", "", s)); });
     var bt = $("#bounties"); bt.textContent = "";
     J.bounties.forEach(function (b) {
-      var c = el("div", "card bounty"); c.appendChild(el("span", "tag", t("jn.size") + " " + b.size + " · " + t("jn.open") + " · SAMPLE"));
+      var c = el("div", "card bounty"); c.appendChild(NP.ib("span", "tag", t("jn.size") + " " + b.size + " · " + t("jn.open") + " · SAMPLE", "code"));
       c.appendChild(el("p", "", NP.pick(b.t))); bt.appendChild(c);
     });
     var ru = $("#rules"); ru.textContent = ""; J.rules[NP.lang].forEach(function (s) { ru.appendChild(el("li", "", s)); });
@@ -94,7 +94,16 @@
       b.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(c[0]).catch(function () {}); NP.toast(t("jn.copied") + " " + c[0]); });
       cl.appendChild(b);
     });
+    var gal = $("#iconGal"); gal.textContent = "";
+    Object.keys(window.NPCME_ICONS).forEach(function (n) {
+      var b = el("button", "icg"); b.type = "button"; b.title = n; b.innerHTML = NP.icon(n); b.appendChild(el("span", "", n));
+      b.addEventListener("click", function () { dlText(NP.icon(n).replace('class="ic"', 'xmlns="http://www.w3.org/2000/svg" width="96" height="96"').replace(/currentColor/g, "#f2f2f2").replace(' aria-hidden="true" focusable="false"', ""), "npcme-icon-" + n + ".svg"); });
+      gal.appendChild(b);
+    });
     var dn = $("#donAddr"); dn.textContent = NP.real(C.DONATION_ADDRESS) ? C.DONATION_ADDRESS : t("tba");
+  }
+  function dlText(svg, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
   function dlSvg(awake, name) {
     var blob = new Blob([window.npcmeMascot(awake, "dl", true).replace("<svg ", '<svg width="800" height="800" ')], { type: "image/svg+xml" });

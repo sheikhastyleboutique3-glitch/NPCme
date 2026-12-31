@@ -8,7 +8,14 @@
 <meta property="og:title" content="$NPCme — The NPC child awakens">
 <meta property="og:description" content="Find the glitches. Break the loop. A community project for the awake.">
 <meta name="theme-color" content="#0a0a0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%233aa0e8'/%3E%3Cellipse cx='50' cy='52' rx='26' ry='31' fill='%239b9b9b'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image" content="https://sheikhastyleboutique3-glitch.github.io/NPCme/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sheikhastyleboutique3-glitch.github.io/NPCme/assets/og.png">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
@@ -27,10 +34,10 @@
         <span class="l2" data-i18n="hero.t2">awakens</span></h1>
       <p class="lead" data-i18n="hero.sub">The father is non-playable. The child noticed the script. Find the glitches. Break the loop.</p>
       <div class="cta">
-        <a class="btn pri" id="ctaBuy" href="#buy" data-i18n="cta.buy">Buy $NPCme</a>
-        <a class="btn" href="#game" data-i18n="cta.play">Play the Awakening</a>
-        <a class="btn" id="ctaTg" href="#" target="_blank" rel="noopener noreferrer" data-i18n="cta.tg">Telegram</a>
-        <a class="btn" id="ctaX" href="#" target="_blank" rel="noopener noreferrer" data-i18n="cta.x">X / Twitter</a>
+        <a class="btn pri" id="ctaBuy" href="#buy" data-icon="wallet" data-i18n="cta.buy">Buy $NPCme</a>
+        <a class="btn" href="#game" data-icon="sparkle" data-i18n="cta.play">Play the Awakening</a>
+        <a class="btn" id="ctaTg" href="#" target="_blank" rel="noopener noreferrer" data-icon="telegram" data-i18n="cta.tg">Telegram</a>
+        <a class="btn" id="ctaX" href="#" target="_blank" rel="noopener noreferrer" data-icon="x" data-i18n="cta.x">X / Twitter</a>
       </div>
     </div>
     <div class="mascot rv" id="heroMascot"></div>
@@ -43,12 +50,12 @@
   <div class="wrap">
     <h2 class="rv" data-i18n="explore.title">Explore the world</h2>
     <div class="grid4">
-      <a class="card xcard rv" href="cards.html"><span class="ico">&#127183;</span><h3 data-i18n="explore.cards">NPC Cards</h3><p data-i18n="explore.cardsd"></p></a>
-      <a class="card xcard rv" href="secrets.html"><span class="ico">&#9194;</span><h3 data-i18n="explore.secrets">Hidden Messages</h3><p data-i18n="explore.secretsd"></p></a>
-      <a class="card xcard rv" href="apps.html"><span class="ico">&#9889;</span><h3 data-i18n="explore.apps">Apps</h3><p data-i18n="explore.appsd"></p></a>
-      <a class="card xcard rv" href="roadmap.html"><span class="ico">&#128197;</span><h3 data-i18n="explore.roadmap">Roadmap</h3><p data-i18n="explore.roadmapd"></p></a>
-      <a class="card xcard rv" href="whitepaper.html"><span class="ico">&#128220;</span><h3 data-i18n="explore.wp">Whitepaper</h3><p data-i18n="explore.wpd"></p></a>
-      <a class="card xcard rv" href="join.html"><span class="ico">&#128295;</span><h3 data-i18n="explore.join">Join &amp; Build</h3><p data-i18n="explore.joind"></p></a>
+      <a class="card xcard rv" href="cards.html"><span class="ico" data-icon="cards"></span><h3 data-i18n="explore.cards">NPC Cards</h3><p data-i18n="explore.cardsd"></p></a>
+      <a class="card xcard rv" href="secrets.html"><span class="ico" data-icon="eye"></span><h3 data-i18n="explore.secrets">Hidden Messages</h3><p data-i18n="explore.secretsd"></p></a>
+      <a class="card xcard rv" href="apps.html"><span class="ico" data-icon="apps"></span><h3 data-i18n="explore.apps">Apps</h3><p data-i18n="explore.appsd"></p></a>
+      <a class="card xcard rv" href="roadmap.html"><span class="ico" data-icon="map"></span><h3 data-i18n="explore.roadmap">Roadmap</h3><p data-i18n="explore.roadmapd"></p></a>
+      <a class="card xcard rv" href="whitepaper.html"><span class="ico" data-icon="scroll"></span><h3 data-i18n="explore.wp">Whitepaper</h3><p data-i18n="explore.wpd"></p></a>
+      <a class="card xcard rv" href="join.html"><span class="ico" data-icon="team"></span><h3 data-i18n="explore.join">Join &amp; Build</h3><p data-i18n="explore.joind"></p></a>
     </div>
   </div>
 </section>
@@ -65,7 +72,7 @@
         <div class="levels" id="levels"></div>
         <div id="lvlName" class="tag"></div>
         <p class="verdict" data-i18n="game.hint">Hint: look for things that don't belong.</p>
-        <button class="btn" id="resetBtn" type="button" data-i18n="game.reset">Go back to sleep (reset)</button>
+        <button class="btn" id="resetBtn" type="button" data-icon="dormant" data-i18n="game.reset">Go back to sleep (reset)</button>
       </div>
       <div class="card rv"><ul class="lorelist" id="lore"></ul></div>
     </div>
@@ -80,28 +87,28 @@
     <h2 class="rv" data-i18n="tools.title">NPC Tools</h2>
     <div class="grid2" style="margin-top:22px">
       <div class="card rv">
-        <h3 data-i18n="det.title">NPC Script Detector</h3>
+        <h3 class="th" data-icon="scan" data-i18n="det.title">NPC Script Detector</h3>
         <p class="verdict" data-i18n="det.sub">Paste a message.</p>
         <textarea id="detIn" data-i18n-ph="det.ph" placeholder="Paste text here…" maxlength="2000"></textarea>
-        <div class="row"><button class="btn pri" id="detBtn" type="button" data-i18n="det.btn">Scan</button></div>
+        <div class="row"><button class="btn pri" id="detBtn" type="button" data-icon="scan" data-i18n="det.btn">Scan</button></div>
         <div id="detOut" hidden>
           <div class="score"><span id="detScore">0</span>%</div>
           <p class="verdict" id="detVerdict"></p>
           <div class="row">
-            <button class="btn" id="detDl" type="button" data-i18n="det.dl">Download card</button>
-            <a class="btn" id="detShare" href="#" target="_blank" rel="noopener noreferrer" data-i18n="det.share">Share on X</a>
+            <button class="btn" id="detDl" type="button" data-icon="download" data-i18n="det.dl">Download card</button>
+            <a class="btn" id="detShare" href="#" target="_blank" rel="noopener noreferrer" data-icon="x" data-i18n="det.share">Share on X</a>
           </div>
         </div>
       </div>
       <div class="card rv">
-        <h3 data-i18n="pfp.title">Awakening PFP Maker</h3>
+        <h3 class="th" data-icon="user" data-i18n="pfp.title">Awakening PFP Maker</h3>
         <p class="verdict" data-i18n="pfp.sub">Upload a picture.</p>
         <canvas id="pfp" width="800" height="800"></canvas>
         <div class="row">
-          <label class="btn" for="pfpFile" data-i18n="pfp.upload">Upload image</label>
+          <label class="btn" for="pfpFile" data-icon="upload" data-i18n="pfp.upload">Upload image</label>
           <input id="pfpFile" type="file" accept="image/*" hidden>
           <div class="seg"><button type="button" id="pfpGrey" data-i18n="pfp.grey">Asleep</button><button type="button" id="pfpAwake" class="on" data-i18n="pfp.awake">Awake</button></div>
-          <button class="btn" id="pfpDl" type="button" data-i18n="pfp.dl">Download PFP</button>
+          <button class="btn" id="pfpDl" type="button" data-icon="download" data-i18n="pfp.dl">Download PFP</button>
         </div>
       </div>
     </div>
@@ -118,13 +125,13 @@
     <div class="wall" id="wallGrid"></div>
 
     <div class="card rv" style="margin-top:26px">
-      <h3 data-i18n="form.title">Add your contribution</h3>
+      <h3 class="th" data-icon="pen" data-i18n="form.title">Add your contribution</h3>
       <form id="wallForm" class="formgrid" novalidate>
         <input class="" type="text" id="fHandle" maxlength="32" data-i18n-ph="form.handle" placeholder="Your handle (e.g. @name)" autocomplete="off">
         <select id="fCat"></select>
         <textarea class="full" id="fText" maxlength="280" data-i18n-ph="form.text" placeholder="What did you do? (max 280 characters)"></textarea>
         <div class="full"><label for="fImg" class="verdict" data-i18n="form.img">Screenshot (optional)</label><input type="file" id="fImg" accept="image/*"></div>
-        <div class="full"><button class="btn pri" type="submit" data-i18n="form.send">Submit</button>
+        <div class="full"><button class="btn pri" type="submit" data-icon="arrow" data-i18n="form.send">Submit</button>
           <div class="msg" id="fMsg" role="status"></div>
           <small class="verdict" data-i18n="form.note">Submissions are moderated.</small></div>
       </form>
@@ -148,8 +155,8 @@
       <div class="card rv"><div class="n">04</div><h3 data-i18n="father.t4">The Awakening</h3><p data-i18n="father.t4d"></p></div>
     </div>
     <div class="cta" style="margin-top:22px">
-      <a class="btn" id="fatherX" href="#" target="_blank" rel="noopener noreferrer" data-i18n="father.x">Father on X</a>
-      <a class="btn" id="fatherTg" href="#" target="_blank" rel="noopener noreferrer" data-i18n="father.tg">Father on Telegram</a>
+      <a class="btn" id="fatherX" href="#" target="_blank" rel="noopener noreferrer" data-icon="x" data-i18n="father.x">Father on X</a>
+      <a class="btn" id="fatherTg" href="#" target="_blank" rel="noopener noreferrer" data-icon="telegram" data-i18n="father.tg">Father on Telegram</a>
     </div>
   </div>
 </section>
@@ -161,11 +168,11 @@
     <div class="card rv">
       <div class="verdict"><span data-i18n="buy.chain">Chain</span>: <b id="chainVal"></b></div>
       <div class="verdict" style="margin-top:10px" data-i18n="buy.ca">Contract address</div>
-      <div class="ca"><code id="caVal"></code><button class="btn" id="caCopy" type="button" data-i18n="buy.copy">Copy</button></div>
+      <div class="ca"><code id="caVal"></code><button class="btn" id="caCopy" type="button" data-icon="copy" data-i18n="buy.copy">Copy</button></div>
       <div class="row">
-        <a class="btn pri" id="buyLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buy.buy">Buy</a>
-        <a class="btn" id="chartLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buy.chart">Chart</a>
-        <a class="btn" id="expLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="buy.explorer">Explorer</a>
+        <a class="btn pri" id="buyLink" href="#" target="_blank" rel="noopener noreferrer" data-icon="wallet" data-i18n="buy.buy">Buy</a>
+        <a class="btn" id="chartLink" href="#" target="_blank" rel="noopener noreferrer" data-icon="chart" data-i18n="buy.chart">Chart</a>
+        <a class="btn" id="expLink" href="#" target="_blank" rel="noopener noreferrer" data-icon="search" data-i18n="buy.explorer">Explorer</a>
       </div>
       <ul class="steps" style="margin-top:18px">
         <li data-i18n="buy.s1"></li><li data-i18n="buy.s2"></li><li data-i18n="buy.s3"></li>
@@ -183,6 +190,7 @@
 <script src="js/i18n.js"></script>
 <script src="js/i18n-pages.js"></script>
 <script src="js/i18n-cards.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/mascot.js"></script>
 <script src="js/content-cards.js"></script>
 <script src="js/shell.js"></script>

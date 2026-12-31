@@ -1,12 +1,12 @@
 /* Join & Build content. Edit freely. */
 window.NPCME_JOIN = {
   roles: [
-    { ico: "{ }", t: { en: "Developer", ar: "مبرمج" }, d: { en: "Add glitches, apps and tools. Plain HTML/CSS/JS, no build step.", ar: "أضف أخطاء وتطبيقات وأدوات. HTML/CSS/JS عادية بلا خطوة بناء." } },
-    { ico: "✎", t: { en: "Designer / Artist", ar: "مصمم / فنان" }, d: { en: "Mascot poses, stickers, banners, animations, 3D ideas.", ar: "أوضاع للتميمة وملصقات ولافتات ورسوم متحركة وأفكار ثلاثية الأبعاد." } },
-    { ico: "文", t: { en: "Translator / Writer", ar: "مترجم / كاتب" }, d: { en: "Translate the site and whitepaper, write lore and posts.", ar: "ترجم الموقع والورقة البيضاء واكتب القصة والمنشورات." } },
-    { ico: "☺", t: { en: "Meme Maker", ar: "صانع ميمز" }, d: { en: "Use the Meme Maker and post on X with the community tag.", ar: "استخدم صانع الميمز وانشر على إكس بوسم المجتمع." } },
-    { ico: "⚑", t: { en: "Moderator / Raider", ar: "مشرف / رائد حملات" }, d: { en: "Keep chats safe, welcome newcomers, organise friendly raids.", ar: "حافظ على أمان الدردشات ورحّب بالقادمين الجدد ونظّم حملات ودية." } },
-    { ico: "♥", t: { en: "Supporter", ar: "داعم" }, d: { en: "Vote on the wall, share, bring one friend. That counts.", ar: "صوّت على الجدار وشارك وأحضر صديقًا واحدًا. هذا يُحسب." } }
+    { ico: "code", t: { en: "Developer", ar: "مبرمج" }, d: { en: "Add glitches, apps and tools. Plain HTML/CSS/JS, no build step.", ar: "أضف أخطاء وتطبيقات وأدوات. HTML/CSS/JS عادية بلا خطوة بناء." } },
+    { ico: "pen", t: { en: "Designer / Artist", ar: "مصمم / فنان" }, d: { en: "Mascot poses, stickers, banners, animations, 3D ideas.", ar: "أوضاع للتميمة وملصقات ولافتات ورسوم متحركة وأفكار ثلاثية الأبعاد." } },
+    { ico: "translate", t: { en: "Translator / Writer", ar: "مترجم / كاتب" }, d: { en: "Translate the site and whitepaper, write lore and posts.", ar: "ترجم الموقع والورقة البيضاء واكتب القصة والمنشورات." } },
+    { ico: "smile", t: { en: "Meme Maker", ar: "صانع ميمز" }, d: { en: "Use the Meme Maker and post on X with the community tag.", ar: "استخدم صانع الميمز وانشر على إكس بوسم المجتمع." } },
+    { ico: "shield", t: { en: "Moderator / Raider", ar: "مشرف / رائد حملات" }, d: { en: "Keep chats safe, welcome newcomers, organise friendly raids.", ar: "حافظ على أمان الدردشات ورحّب بالقادمين الجدد ونظّم حملات ودية." } },
+    { ico: "heart", t: { en: "Supporter", ar: "داعم" }, d: { en: "Vote on the wall, share, bring one friend. That counts.", ar: "صوّت على الجدار وشارك وأحضر صديقًا واحدًا. هذا يُحسب." } }
   ],
   steps: {
     en: ["Pick a role above and say hi in the community chat.", "Choose a task from Open tasks (or propose your own).", "Build it. Small and finished beats big and unfinished.", "Post it on the Support Wall with a screenshot or link.", "The community votes, and good work gets featured."],

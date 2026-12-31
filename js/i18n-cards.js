@@ -2,7 +2,7 @@
 (function () {
   var add = {
     en: {
-      "nav.cards": "NPC Cards", "nav.secrets": "Hidden Messages",
+      "nav.cards": "NPC Cards", "nav.secrets": "Hidden Messages", "jn.iconset": "Icon set (click any icon to download its SVG)",
       "explore.cards": "NPC Cards", "explore.cardsd": "Collect cards. Each one unlocks its own games and powers and transforms as you level it up.",
       "explore.secrets": "Hidden Messages", "explore.secretsd": "Songs and films played backwards: claims, witnesses, sources, and the science.",
       "cd.title": "NPC Cards", "cd.sub": "Your card is your access pass. Each card unlocks its own games, add-ons and site powers. Play, succeed, and your card levels up and transforms through 4 tiers with new art and animations.",
@@ -33,7 +33,7 @@
       "sc.submit": "Know a case? Submit it with a source on the Support Wall"
     },
     ar: {
-      "nav.cards": "بطاقات NPC", "nav.secrets": "الرسائل الخفية",
+      "nav.cards": "بطاقات NPC", "nav.secrets": "الرسائل الخفية", "jn.iconset": "مجموعة الأيقونات (اضغط أي أيقونة لتنزيل SVG)",
       "explore.cards": "بطاقات NPC", "explore.cardsd": "اجمع البطاقات. كل بطاقة تفتح ألعابها وقواها الخاصة وتتحول كلما رفعت مستواها.",
       "explore.secrets": "الرسائل الخفية", "explore.secretsd": "أغانٍ وأفلام تُشغّل بالعكس: الادعاءات والشهود والمصادر والعلم.",
       "cd.title": "بطاقات NPC", "cd.sub": "بطاقتك هي تصريح دخولك. كل بطاقة تفتح ألعابها وإضافاتها وقواها الخاصة في الموقع. العب وانجح فترتفع بطاقتك وتتحول عبر ٤ مستويات برسوم وحركات جديدة.",

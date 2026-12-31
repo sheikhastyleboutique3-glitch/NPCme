@@ -172,17 +172,22 @@
   var votes = LS.get("npcme_votes", {}); if (!votes || typeof votes !== "object") votes = {};
   var filter = "all";
   var HUES = { idea: 48, design: 300, dev: 160, donation: 20, raid: 0 };
+  var CICON = { all: "sparkle", idea: "bolt", design: "pen", dev: "code", donation: "heart", raid: "shield" };
+  /* Placeholder art for posts without a screenshot: gradient + grid + category icon (pure SVG). */
   function glyphSvg(cat) {
-    var g = { idea: "💡", design: "🎨", dev: "</>", donation: "♥", raid: "⚑" }[cat] || "?";
-    var h = HUES[cat] || 200;
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(' + h + ',70%,22%)"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/><text x="160" y="120" font-size="72" text-anchor="middle" fill="#fff" font-family="Impact,sans-serif">' + g.replace("<", "&lt;").replace(">", "&gt;") + "</text></svg>";
+    var h = HUES[cat] || 200, ic = window.NPCME_ICON_RAW(CICON[cat] || "sparkle"), col = "hsl(" + h + ",90%,72%)";
+    var grid = ""; for (var x = 0; x <= 320; x += 20) grid += '<path d="M' + x + ' 0V200"/>'; for (var y = 0; y <= 200; y += 20) grid += '<path d="M0 ' + y + 'H320"/>';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(' + h + ',70%,22%)"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient><radialGradient id="r"><stop offset="0" stop-color="' + col + '" stop-opacity=".35"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect width="320" height="200" fill="url(#g)"/><g stroke="#fff" stroke-opacity=".05">' + grid + '</g><circle cx="160" cy="100" r="80" fill="url(#r)"/>' +
+      '<circle cx="160" cy="100" r="38" fill="#000" fill-opacity=".35" stroke="' + col + '" stroke-opacity=".6"/>' +
+      '<g transform="translate(136 76) scale(2)" ' + (ic.fill ? 'fill="' + col + '"' : 'fill="none" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"') + '>' + ic.body.replace(/currentColor/g, col) + "</g></svg>";
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
   function allPosts() { return mine.concat(SAMPLES); }
   function buildChips() {
     var box = $("#chips"); box.textContent = "";
     ["all"].concat(CATS).forEach(function (c) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "chip" + (filter === c ? " on" : ""); b.textContent = t("cat." + c);
+      var b = document.createElement("button"); b.type = "button"; b.className = "chip has-ic" + (filter === c ? " on" : ""); b.innerHTML = NP.icon(CICON[c]); b.appendChild(document.createTextNode(t("cat." + c)));
       b.addEventListener("click", function () { filter = c; buildChips(); renderWall(); }); box.appendChild(b);
     });
   }
@@ -197,13 +202,13 @@
     var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.loading = "lazy"; im.src = p.img || glyphSvg(p.cat); sw.appendChild(im);
     if (p.sample) { var bd = document.createElement("span"); bd.className = "badge"; bd.textContent = t("wall.sample"); sw.appendChild(bd); }
     var body = document.createElement("div"); body.className = "body";
-    var tg = document.createElement("div"); tg.className = "tag"; tg.textContent = t("cat." + p.cat) + " · " + p.handle;
+    var tg = document.createElement("div"); tg.className = "tag has-ic"; tg.innerHTML = NP.icon(CICON[p.cat]); tg.appendChild(document.createTextNode(t("cat." + p.cat) + " · " + p.handle));
     var tx = document.createElement("p"); tx.textContent = p.text;
     var ft = document.createElement("footer");
     var sp = document.createElement("span"); sp.textContent = "";
     var vb = document.createElement("button"); vb.type = "button"; vb.className = "vote" + (votes[p.id] ? " on" : "");
     var count = (p.votes || 0) + (votes[p.id] ? 1 : 0);
-    vb.textContent = "▲ " + t("wall.vote") + " · " + count;
+    vb.innerHTML = NP.icon("vote"); vb.appendChild(document.createTextNode(t("wall.vote") + " · " + count));
     vb.addEventListener("click", function () { if (votes[p.id]) delete votes[p.id]; else votes[p.id] = 1; LS.set("npcme_votes", votes); renderWall(); });
     ft.appendChild(sp); ft.appendChild(vb);
     body.appendChild(tg); body.appendChild(tx); body.appendChild(ft);
@@ -218,7 +223,7 @@
     var p = list[fnv(day) % list.length], box = $("#daily"); box.textContent = "";
     var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.style.borderRadius = "12px"; im.src = p.img || glyphSvg(p.cat);
     var d = document.createElement("div");
-    var h = document.createElement("h3"); h.textContent = t("wall.daily");
+    var h = NP.ib("h3", "th", t("wall.daily"), "star");
     var tx = document.createElement("p"); tx.style.margin = "4px 0"; tx.textContent = p.handle + ": " + p.text;
     var sm = document.createElement("small"); sm.textContent = t("wall.dailyHow") + " (" + day + ")";
     d.appendChild(h); d.appendChild(tx); d.appendChild(sm); box.appendChild(im); box.appendChild(d);

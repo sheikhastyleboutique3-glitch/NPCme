@@ -171,7 +171,7 @@ html.rtl .ca code,html.rtl .spot,html.rtl svg,html.rtl canvas{direction:ltr}
 /* ===== multi-page additions ===== */
 .burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:38px;height:34px;padding:7px;cursor:pointer;flex-direction:column;justify-content:space-between}
 .burger span{display:block;height:2px;background:var(--fg);border-radius:2px}
-@media(max-width:1240px){
+@media(max-width:1380px){
   .burger{display:flex}
   .nav .meter{margin-inline-start:auto}
   .nav nav{display:none;position:absolute;top:58px;inset-inline:0;background:#0d0e10;border-bottom:1px solid var(--line);flex-direction:column;gap:0;margin:0;padding:8px 20px}
@@ -357,3 +357,39 @@ html.fx-child-4{--aw:1!important}
 .nav nav a,.meter span,.cardchip{white-space:nowrap}
 @media(max-width:1400px){.meter span{display:none}}
 #toast{visibility:hidden}#toast.show{visibility:visible}
+
+/* ===== icon system ===== */
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;display:inline-block}
+.has-ic,.btn,.chip,.pill,.tag.has-ic{display:inline-flex;align-items:center;gap:.5em}
+.btn .ic{width:18px;height:18px}
+.icbtn{padding:10px;justify-content:center}.icbtn .ic{width:20px;height:20px;margin:0}
+.th{display:flex;align-items:center;gap:.5em}.th .ic{color:var(--a2);width:1em;height:1em}
+.h2i{display:flex;align-items:center;gap:.4em}.h2i .ic{width:.8em;height:.8em;color:var(--a2);stroke-width:2}
+.ico .ic,.xcard .ico .ic{width:34px;height:34px}
+.xcard .ico,.playtile .ico,.role .ico{display:inline-flex;width:58px;height:58px;border-radius:16px;align-items:center;justify-content:center;background:linear-gradient(145deg,hsl(var(--card-hue,210) 60% 18%),#0c0d10);border:1px solid var(--line);color:var(--a2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px -12px var(--a2);transition:transform .25s}
+.xcard:hover .ico,.playtile:hover .ico{transform:translateY(-3px) rotate(-6deg)}
+.playtile{position:relative}.tilelock{position:absolute;top:14px;inset-inline-end:14px;color:var(--mut)}.tilelock .ic{width:20px;height:20px}
+.nav nav a{display:inline-flex;align-items:center;gap:6px}.nav nav a .ic{width:15px;height:15px;opacity:.75}
+.nav nav a[aria-current] .ic{color:var(--a2);opacity:1}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand .logo-mark{transition:transform .4s}.brand:hover .logo-mark{transform:rotate(-12deg) scale(1.06)}
+.lang{display:inline-flex;align-items:center;gap:6px}.lang .ic{width:16px;height:16px}
+.cardchip{display:inline-flex;align-items:center;gap:5px}.cardchip .ic{width:15px;height:15px;color:hsl(var(--card-hue,210) 90% 72%)}
+.lockov .ic{width:46px;height:46px;color:#666}
+.packface .packic{width:30px;height:30px;margin-bottom:4px;color:#ffd24a}
+.banner{display:flex;justify-content:center;align-items:center;gap:10px}.banner .ic{color:#ffd24a}
+.perks li .ic{color:var(--a2)}
+.ok{color:#7ff0ac}.bad{color:#ff6b8b}
+.rico{display:inline-flex;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;background:#121419;border:1px solid var(--line);color:var(--a2)}.rico .ic{width:24px;height:24px}
+.loreic{width:22px;height:22px;color:var(--a2);float:inline-start;margin-inline-end:10px}
+.fcols a{display:flex;align-items:center;gap:8px}.fcols a .ic{width:16px;height:16px}
+#toast{display:flex;align-items:center;gap:8px}#toast .ic{width:18px;height:18px}
+.vote .ic{width:14px;height:14px}
+.icongal{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:8px}
+.icg{background:#0e0f11;border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:12px 4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;transition:border-color .2s,transform .2s}
+.icg:hover{border-color:var(--a2);transform:translateY(-2px);color:var(--a2)}.icg .ic{width:26px;height:26px}
+.logo-mark{flex:none;max-width:none}
+.h2i{gap:.25em}
+.nav{gap:12px}
+@media(max-width:640px){.nav .meter,.nav .sigbars{display:none!important}.lang span{display:none}.lang{padding:7px}.nav{gap:8px}.brand{font-size:21px;gap:7px}.brand .logo-mark{width:30px;height:30px}.cardchip{margin-inline-start:auto}}
+html{overflow-x:hidden}

@@ -5,11 +5,14 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function ext(a, href) { a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
   var filter = "all";
+  var TICON = { all: "sparkle", deliberate: "pen", alleged: "info", court: "scale", science: "flask" };
+  var MICON = { music: "music", tv: "tv", film: "film", law: "scale", science: "flask" };
+  var RICON = { cave: "eye", sim: "terminal", matrix: "film", butterfly: "dreamer", pareidolia: "brain" };
 
   function renderFilters() {
     var box = $("#secFilters"); box.textContent = "";
     ["all", "deliberate", "alleged", "court", "science"].forEach(function (f) {
-      var b = el("button", "chip" + (filter === f ? " on" : ""), t("sc.f." + f)); b.type = "button";
+      var b = NP.ib("button", "chip" + (filter === f ? " on" : ""), t("sc.f." + f), TICON[f]);
       b.addEventListener("click", function () { filter = f; renderFilters(); renderCases(); }); box.appendChild(b);
     });
   }
@@ -18,15 +21,15 @@
     S.cases.filter(function (c) { return filter === "all" || c.type === filter; }).forEach(function (c) {
       var a = el("article", "card case t-" + c.type);
       var top = el("div", "row"); top.style.marginTop = "0";
-      top.appendChild(el("span", "pill tp-" + c.type, t("sc.f." + c.type))); top.appendChild(el("span", "tag", c.year));
+      top.appendChild(NP.ib("span", "pill tp-" + c.type, t("sc.f." + c.type), TICON[c.type])); top.appendChild(NP.ib("span", "tag", c.year, MICON[c.media] || "info"));
       a.appendChild(top);
       a.appendChild(el("h3", "", NP.pick(c.title)));
       [["sc.claim", c.claim], ["sc.witness", c.witness], ["sc.verdict", c.verdict]].forEach(function (r) {
         var p = el("p", ""); var b = el("b", "", t(r[0]) + ": "); p.appendChild(b); p.appendChild(document.createTextNode(NP.pick(r[1]))); a.appendChild(p);
       });
       var links = el("div", "row");
-      c.sources.forEach(function (s) { links.appendChild(ext(el("a", "btn", "📄 " + s[0]), s[1])); });
-      if (c.video) links.appendChild(ext(el("a", "btn", "▶ " + t("sc.video")), "https://www.youtube.com/results?search_query=" + encodeURIComponent(c.video)));
+      c.sources.forEach(function (s) { links.appendChild(ext(NP.ib("a", "btn", s[0], "doc"), s[1])); });
+      if (c.video) links.appendChild(ext(NP.ib("a", "btn", t("sc.video"), "youtube"), "https://www.youtube.com/results?search_query=" + encodeURIComponent(c.video)));
       a.appendChild(links);
       g.appendChild(a);
     });
@@ -35,11 +38,12 @@
     var g = $("#reality"); g.textContent = "";
     S.reality.forEach(function (r) {
       var a = el("article", "card");
+      var ri = el("div", "rico"); ri.innerHTML = NP.icon(RICON[r.id] || "eye"); a.appendChild(ri);
       a.appendChild(el("h3", "", NP.pick(r.title)));
       a.appendChild(el("p", "verdict", NP.pick(r.text)));
       var row = el("div", "row");
-      row.appendChild(ext(el("a", "btn", "📄 " + r.src[0]), r.src[1]));
-      row.appendChild(ext(el("a", "btn", "▶ " + t("sc.video")), "https://www.youtube.com/results?search_query=" + encodeURIComponent(r.video)));
+      row.appendChild(ext(NP.ib("a", "btn", r.src[0], "doc"), r.src[1]));
+      row.appendChild(ext(NP.ib("a", "btn", t("sc.video"), "youtube"), "https://www.youtube.com/results?search_query=" + encodeURIComponent(r.video)));
       a.appendChild(row); g.appendChild(a);
     });
   }
@@ -51,19 +55,19 @@
   function renderLab() {
     var box = $("#labBox"); box.textContent = "";
     if (!labAccess()) {
-      box.appendChild(el("p", "lockmsg", t("sc.labLocked")));
-      var a = el("a", "btn pri", t("sc.getCard")); a.href = "cards.html"; box.appendChild(a); return;
+      box.appendChild(NP.ib("p", "lockmsg", t("sc.labLocked"), "lock"));
+      var a = NP.ib("a", "btn pri", t("sc.getCard"), "cards"); a.href = "cards.html"; box.appendChild(a); return;
     }
     var tier = labTier();
     box.appendChild(el("p", "verdict", t("sc.labHow")));
-    var lbl = el("label", "btn", t("sc.pick")); lbl.setAttribute("for", "labFile"); box.appendChild(lbl);
+    var lbl = NP.ib("label", "btn", t("sc.pick"), "upload"); lbl.setAttribute("for", "labFile"); box.appendChild(lbl);
     var f = el("input"); f.type = "file"; f.id = "labFile"; f.accept = "audio/*"; f.hidden = true; box.appendChild(f);
     var name = el("span", "tag"); box.appendChild(name);
     var cv = el("canvas", "sigcv"); cv.width = 720; cv.height = 140; cv.hidden = tier < 3; box.appendChild(cv);
     var row = el("div", "row"); box.appendChild(row);
-    var pf = el("button", "btn", "▶ " + t("sc.fwd")); pf.type = "button"; pf.disabled = true; row.appendChild(pf);
-    var pr = el("button", "btn pri", "◀ " + t("sc.rev")); pr.type = "button"; pr.disabled = true; row.appendChild(pr);
-    var st = el("button", "btn", "■"); st.type = "button"; row.appendChild(st);
+    var pf = NP.ib("button", "btn", t("sc.fwd"), "play"); pf.disabled = true; row.appendChild(pf);
+    var pr = NP.ib("button", "btn pri", t("sc.rev"), "rewind"); pr.disabled = true; row.appendChild(pr);
+    var st = NP.ib("button", "btn icbtn", "", "stop"); st.setAttribute("aria-label", "Stop"); row.appendChild(st);
     var rate = null;
     if (tier >= 2) { box.appendChild(el("label", "verdict", t("sc.speed"))); rate = el("input"); rate.type = "range"; rate.min = 50; rate.max = 150; rate.value = 100; rate.className = "range"; box.appendChild(rate); }
     var blindNote = null;

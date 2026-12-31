@@ -18,6 +18,18 @@ Static site: plain HTML, CSS and JavaScript. No build step, no npm, no backend.
 - `whitepaper.html`: the whitepaper. The "Print / Save as PDF" button makes a PDF.
 - `join.html`: where to take part, roles, open tasks, rules, brand kit and donations.
 
+## Libraries (open source, loaded from jsDelivr with SRI integrity hashes; the site still works if they fail)
+- Three.js 0.160 (MIT): 3D crowd on the home page.
+- Lenis 1.1.13 (MIT, github.com/darkroomengineering/lenis): smooth scrolling.
+- canvas-confetti 1.9.3 (ISC, github.com/catdad/canvas-confetti): rare-card and victory celebrations.
+- Fonts: Space Grotesk, Noto Kufi Arabic, JetBrains Mono (Google Fonts, OFL).
+- Sounds: synthesized in `js/sfx.js` with the Web Audio API; no audio files. Mute button in the header.
+- The holo card effect is an original implementation (not copied from GPL projects).
+
+## Cards and Card Duel
+- `js/cardart.js` draws each card as a trading card: rarity frame, AWR (HP), type energy, 2 moves, weakness/resistance/retreat, flavour text, set number, and a card back.
+- `js/content-battle.js` holds the types, card stats/moves and the 5-agent ladder. Edit numbers there to rebalance.
+
 ## Design system
 - `js/icons.js`: 75 custom SVG icons drawn on one 24px grid with the same stroke weight, plus the NPCme logo mark. In HTML, write `<span data-icon="cards"></span>`; in JS, call `NPCME_ICON("cards")`. The whole set is shown on `join.html` (Brand kit), where each icon can be downloaded as an SVG.
 - `js/mascot.js` and `js/cardart.js`: the mascot and the card art are generated as vector graphics. Each card's art changes at every tier.

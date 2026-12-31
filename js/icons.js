@@ -43,6 +43,10 @@
     rules: '<path d="M10.5 6H20M10.5 12H20M10.5 18H20M4 6l1.5 1.5L8.2 5M4 12l1.5 1.5L8.2 11M4 18l1.5 1.5L8.2 17"/>',
     vote: '<path d="M7 11l5-6 5 6M12 5v14"/>',
     printer: '<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/>',
+    volume: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/>',
+    mute: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+    swords: '<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 14.5L3 21M3 18l3 3M14.5 9.5L18 6V3h3v3l-3.5 3.5"/>',
+    flip: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
     // site sections
     cards: '<rect x="8" y="4" width="12" height="16" rx="2"/><path d="M8 7.2L5.1 8.3a1.8 1.8 0 0 0-1 2.3l3 8.1"/><path d="M14 8.6l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/>',
     apps: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><circle cx="16.5" cy="16.5" r="3.5"/>',

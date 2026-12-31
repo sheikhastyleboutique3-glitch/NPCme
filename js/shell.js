@@ -121,7 +121,7 @@
     window.dispatchEvent(new CustomEvent("npcme:xp", { detail: { id: id, amount: amt, reason: reason || "" } }));
     if (after > before) {
       var tn = (CAT.tierNames[NP.lang] || CAT.tierNames.en)[after - 1];
-      NP.toast(cname(id) + " → " + tn, "sparkle");
+      NP.toast(cname(id) + " · " + tn, "sparkle");
       window.dispatchEvent(new CustomEvent("npcme:tierup", { detail: { id: id, tier: after } }));
     }
     CARDS.checkMythic(); CARDS.applyFx();
@@ -181,10 +181,15 @@
     h.innerHTML = '<div class="wrap nav"><a class="brand" href="index.html" aria-label="NPCme home">' + (window.NPCME_LOGO ? window.NPCME_LOGO(34) : "") + '<span>$NPC<b>me</b></span></a><nav id="mainNav">' + links + '</nav>' +
       '<span class="sigbars" id="sigBars" hidden><i></i><i></i><i></i><i></i></span><a class="cardchip" id="cardChip" href="cards.html" title="Equipped card"></a>' +
       '<div class="meter" title="Awareness"><span id="lvlLabel"></span><div class="bar"><i></i></div></div>' +
+      '<button class="lang icbtn" id="sfxBtn" type="button" aria-label="Sound"></button>' +
       '<button class="lang" id="langBtn" type="button" aria-label="Language"></button>' +
       '<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>';
     document.body.insertBefore(h, document.body.firstChild);
     $("#langBtn").addEventListener("click", function () { NP.setLang(NP.lang === "ar" ? "en" : "ar"); });
+    var sb = $("#sfxBtn"), SFX = window.NPCME_SFX;
+    function sfxIcon() { if (!SFX) { sb.hidden = true; return; } sb.innerHTML = NP.icon(SFX.on ? "volume" : "mute"); sb.setAttribute("aria-pressed", SFX.on ? "true" : "false"); sb.title = SFX.on ? "Sound on" : "Sound off"; }
+    sfxIcon(); sb.addEventListener("click", function () { if (SFX) { SFX.toggle(); sfxIcon(); } });
+    var bar = document.createElement("div"); bar.id = "scrollProg"; document.body.appendChild(bar);
     $("#burger").addEventListener("click", function () { var o = $("#mainNav").classList.toggle("open"); this.setAttribute("aria-expanded", o ? "true" : "false"); });
     $("#mainNav").addEventListener("click", function (e) { if (e.target.tagName === "A") $("#mainNav").classList.remove("open"); });
   }
@@ -229,6 +234,22 @@
   }
 
   buildHeader(); CARDS.applyFx(); rain();
+  /* UI sounds: soft click on buttons and links (games add their own sounds). */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".btn, .chip, .nav nav a, .lang:not(#sfxBtn), .opt, .vote");
+    if (b && window.NPCME_SFX && !b.closest(".playinner")) window.NPCME_SFX.play("click");
+  }, true);
+  /* Cursor spotlight on cards + scroll progress. */
+  document.addEventListener("pointermove", function (e) {
+    var c = e.target.closest && e.target.closest(".card, .playtile, .xcard, .post"); if (!c) return;
+    var r = c.getBoundingClientRect(); c.style.setProperty("--sx", (e.clientX - r.left) + "px"); c.style.setProperty("--sy", (e.clientY - r.top) + "px");
+  }, { passive: true });
+  addEventListener("scroll", function () { var b = $("#scrollProg"); if (!b) return; var h = document.documentElement.scrollHeight - innerHeight; b.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; }, { passive: true });
+  /* Smooth scrolling (Lenis, MIT, github.com/darkroomengineering/lenis) when loaded and motion is allowed. */
+  document.addEventListener("DOMContentLoaded", function () {
+    if (NP.reduce || !window.Lenis) return;
+    try { var lenis = new window.Lenis({ lerp: 0.12, smoothWheel: true, prevent: function (n) { return !!(n.closest && n.closest("dialog, #mainNav, .playarea textarea")); } }); (function raf(tm) { lenis.raf(tm); requestAnimationFrame(raf); })(performance.now()); NP.lenis = lenis; } catch (e) {}
+  });
   buildFooter();
   NP.init = function () { NP.setLang(NP.lang); CARDS.checkMythic(); CARDS.applyFx(); NP.reveal(document); };
 })();

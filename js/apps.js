@@ -38,7 +38,7 @@
       var sh = NP.ib("a", "btn pri", t("ap.share"), "x"); sh.target = "_blank"; sh.rel = "noopener noreferrer";
       sh.href = NP.shareX("My $NPCme awareness: " + (NP.t("lvl" + lvl)) + " (" + qScore + "/" + (Q.length * 3) + "). Take the quiz."); row.appendChild(sh);
       box.appendChild(row);
-      var gx = NP.cards.onEvent("quiz"); if (gx) box.appendChild(el("p", "tag", "+" + gx + " XP → " + NP.pick(NP.cards.cat(NP.cards.state().eq).name)));
+      var gx = NP.cards.onEvent("quiz"); if (gx) box.appendChild(el("p", "tag", "+" + gx + " XP · " + NP.pick(NP.cards.cat(NP.cards.state().eq).name)));
       return;
     }
     var q = Q[qi];

@@ -44,7 +44,7 @@
       var card = el("article", "phase rv in");
       var head = el("div", "phead");
       head.appendChild(el("h3", "", NP.pick(p.title)));
-      head.appendChild(NP.ib("span", "range", fmtDay(p.offset[0]) + "  →  " + fmtDay(p.offset[1]), "calendar"));
+      head.appendChild(NP.ib("span", "range", fmtDay(p.offset[0]) + "  ·  " + fmtDay(p.offset[1]), "calendar"));
       card.appendChild(head); card.appendChild(el("p", "goal", NP.pick(p.goal)));
       var ul = el("ul", "items");
       p.items.forEach(function (it) {

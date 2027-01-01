@@ -174,12 +174,13 @@
       var info = add(el("div"), el("h2", "", "@" + me.handle), me.bio ? el("p", "", me.bio) : null,
         add(el("div", "row"), link(t("pb.new"), "projects.html#new", "pen", "pri"), pub, me.admin ? link(t("nav.admin"), "admin.html", "shield") : null, btn(t("pn.signOut"), "lock", function () { run(DB.signOut()); })));
       add(root, add(head, av, info));
+      var lvl = el("div"); add(info, lvl); if (window.NPX && window.NPX.level) window.NPX.level(me.handle, lvl);
       var tabs = el("div", "chips tabs");
       ["home", "mine", "follow", "notes", "games", "profile"].forEach(function (k) { add(tabs, btnChip(t("pn.t." + k) + (k === "notes" && unread ? " (" + unread + ")" : ""), tab === k, function () { tab = k; render(); })); });
       add(root, tabs);
       if (tab === "home") {
         var start = el("div", "extras"); add(root, start); firstSteps(start);
-        add(root, add(el("div", "row"), link(t("nav.chat"), "chat.html", "team", "pri"), link(t("nav.people"), "people.html", "user"), link(t("nav.canvas"), "canvas.html", "palette"), link(t("nav.challenge"), "challenge.html", "trophy"), link(t("nav.story"), "story.html", "scroll")));
+        add(root, add(el("div", "row"), link(t("nav.chat"), "chat.html", "team", "pri"), link(t("nav.people"), "people.html", "user"), link(t("nav.arena"), "arena.html", "swords", "pri"), link(t("nav.canvas"), "canvas.html", "palette"), link(t("nav.challenge"), "challenge.html", "trophy"), link(t("nav.story"), "story.html", "scroll")));
         add(root, add(el("div", "stats"), stat(mine.length, t("pn.s.mine")), stat(following.length, t("pn.s.follow")), stat(fans, t("pn.s.fans")), stat(unread, t("pn.s.new"))));
         var owned = 0; try { owned = Object.keys(NP.cards.state().own).length; } catch (e) {}
         var got = { spark: mine.length > 0, watch: following.length >= 3, crowd: fans >= 5, build: mine.some(function (p) { return p.done > 0; }), cards: owned >= 5 };
@@ -193,7 +194,7 @@
         add(root, feed.length ? fx : null, grid(following, "pn.noFollow"));
       } else if (tab === "notes") {
         var nx = section(t("pn.t.notes"));
-        notes.forEach(function (n) { var a = el("a", "note-row" + (n.read ? "" : " new")); a.href = n.project_id ? "projects.html#p=" + n.project_id : "people.html"; add(nx, add(a, el("b", "", t("nt." + n.kind)), el("span", "", n.title || ""), el("small", "", when(n.created_at)))); });
+        notes.forEach(function (n) { var a = el("a", "note-row" + (n.read ? "" : " new")); a.href = n.project_id ? "projects.html#p=" + n.project_id : /^(duel|gift|trade)$/.test(n.kind) ? "arena.html" : n.kind === "star" ? "profile.html#" + me.handle : "people.html"; add(nx, add(a, el("b", "", t("nt." + n.kind)), el("span", "", n.title || ""), el("small", "", when(n.created_at)))); });
         if (!notes.length) add(nx, el("p", "verdict", t("pn.noNotes")));
         add(root, add(nx, unread ? btn(t("pn.markRead"), "check", function () { run(DB.readNotes()); }) : null));
       } else if (tab === "games") renderGames(top);

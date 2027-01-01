@@ -10,7 +10,7 @@ await db.exec(`create role anon; create role authenticated; create schema auth;
 await db.exec(`create schema storage; create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
   create table storage.objects (id bigint generated always as identity primary key, bucket_id text, name text, created_at timestamptz not null default now());
   alter table storage.objects enable row level security; grant usage on schema storage to anon, authenticated; grant all on storage.objects to anon, authenticated;`);
-for (const f of ['setup.sql', 'upgrade-1.sql', 'upgrade-2.sql', 'upgrade-3.sql', 'upgrade-4.sql', 'upgrade-5.sql']) await db.exec(fs.readFileSync(new URL('../supabase/' + f, import.meta.url), 'utf8'));
+for (const f of ['setup.sql', 'upgrade-1.sql', 'upgrade-2.sql', 'upgrade-3.sql', 'upgrade-4.sql', 'upgrade-5.sql', 'upgrade-6.sql']) await db.exec(fs.readFileSync(new URL('../supabase/' + f, import.meta.url), 'utf8'));
 const A = '00000000-0000-0000-0000-00000000000a', B = '00000000-0000-0000-0000-00000000000b', M = '00000000-0000-0000-0000-0000000000ad';
 for (const id of [A, B, M]) await db.query('insert into auth.users values ($1,$2)', [id, id + '@x.test']);
 await db.query('insert into admins values ($1)', [M]);
@@ -144,5 +144,64 @@ await ok('block ends friendship', D, 'select my_friends()', v => v.length === 0)
 await no('blocked cannot message', C, `select send_message(${dm},'hello?',null,null,null)`, 'denied');
 await no('blocked cannot ask again', C, `select friend_ask('dan')`, 'notfound');
 await ok('blocked not in search', C, `select people('dan','')`, v => v.length === 0);
+// duo arena, stars, gifts
+const E = '00000000-0000-0000-0000-00000000000e', F = '00000000-0000-0000-0000-00000000000f';
+await db.exec('reset role');
+for (const [id, h] of [[E, 'eve'], [F, 'finn']]) { await db.query('insert into auth.users values ($1,$2)', [id, h + '@x.test']); await db.query('update profiles set handle=$1 where id=$2', [h, id]); }
+await ok('starter card', E, 'select bag()', v => v.items.dormant === 1 && v.claimed === false);
+await run(F, 'select bag()');
+for (const t of ['inventory', 'matches', 'transfers', 'kudos']) await ok('closed table ' + t, E, `select * from ${t}`, (v, r) => r.length === 0);
+await no('cannot mint items', E, `insert into inventory values ('${E}','child',1)`);
+await no('cannot call give_item', E, `select give_item('${E}','child',1)`, 'permission');
+await ok('daily claim', E, 'select daily_claim()', v => v.length === 3);
+await no('once a day', E, 'select daily_claim()', 'once');
+await no('no gift to stranger', E, `select send_item('finn','dormant',null)`, 'denied');
+await no('no duel with stranger', E, `select duel_invite('finn','versus','dormant')`, 'denied');
+await run(E, `select friend_ask('finn')`); await run(F, `select friend_answer('eve',true)`);
+await db.exec('reset role'); await db.exec(`delete from inventory where user_id in ('${E}','${F}'); insert into inventory values ('${E}','dormant',1),('${E}','loop',2),('${F}','glitch',2),('${F}','dormant',1),('${E}','p:heal',1)`);
+await no('cannot send only copy', E, `select send_item('finn','dormant',null)`, 'noitem');
+await no('cannot send what you lack', E, `select send_item('finn','signal',null)`, 'noitem');
+await no('mythic cannot move', E, `select send_item('finn','child',null)`, 'invalid');
+await ok('gift spare card', E, `select send_item('finn','loop',null)`);
+await ok('received', F, 'select bag()', v => v.items.loop === 1);
+await ok('gift power', E, `select send_item('finn','p:heal',null)`);
+await no('nothing left', E, `select send_item('finn','p:heal',null)`, 'noitem');
+await db.exec('reset role'); await db.exec(`update inventory set qty=2 where user_id='${E}' and item='loop'; insert into inventory values ('${E}','loop',2) on conflict (user_id,item) do update set qty=2`);
+await ok('offer trade', E, `select send_item('finn','loop','glitch')`);
+const tid = (await run(F, 'select bag()'))[0].bag.offers[0].id;
+await no('sender cannot accept', E, `select answer_trade(${tid},true)`, 'notfound');
+await ok('accept trade', F, `select answer_trade(${tid},true)`);
+await ok('swapped', E, 'select bag()', v => v.items.glitch === 1 && v.items.loop === 1);
+await no('cannot accept twice', F, `select answer_trade(${tid},true)`, 'notfound');
+
+await no('cannot use unowned card', E, `select duel_invite('finn','versus','architect')`, 'noitem');
+const play = async mode => {
+  const id = Number((await run(E, `select duel_invite('finn','${mode}','loop')`))[0].duel_invite);
+  await no(mode + ' cannot act before accept', E, `select duel_act(${id},'guard',null)`, 'notfound');
+  await ok(mode + ' accept', F, `select duel_answer(${id},true,'glitch')`);
+  await no(mode + ' not your turn', F, `select duel_act(${id},'guard',null)`, 'turn');
+  await no(mode + ' outsider', M, `select duel_view(${id},0)`, 'notfound');
+  await no(mode + ' no energy', E, `select duel_act(${id},'move2',null)`, 'energy');
+  await no(mode + ' power not owned', E, `select duel_act(${id},'power','boost')`, 'noitem');
+  let n = 0, view;
+  for (;;) {
+    view = (await run(E, `select duel_view(${id},0)`))[0].duel_view;
+    if (view.status !== 'active' || n++ > 200) break;
+    const who = view.turn ? E : F, me = view.state[view.turn ? 'p1' : 'p2'];
+    try { await run(who, `select duel_act(${id},'${me.en >= 3 ? 'move2' : me.en >= 1 ? 'move1' : 'guard'}',null)`); } catch (e) { console.log('FAIL turn', mode, e.message); fail++; break; }
+  }
+  if (view.status === 'done') pass++; else { fail++; console.log('FAIL', mode, 'never ended', JSON.stringify(view.state)); }
+  await ok(mode + ' unchanged view null', E, `select duel_view(${id},${view.ver})`, v => v === null);
+  await no(mode + ' no moves after end', E, `select duel_act(${id},'guard',null)`, 'notfound');
+  return view;
+};
+await play('versus'); const team = await play('team');
+if (['teamwin', 'teamloss'].includes(team.result)) pass++; else { fail++; console.log('FAIL team result', team.result); }
+await ok('listed', E, 'select duel_list()', v => v.length === 2);
+await ok('level', null, `select level('eve')`, v => v.points > 0 && v.next > v.points && v.stars >= 0);
+await ok('give star', F, `select give_star('eve')`);
+await no('one per person per day', F, `select give_star('eve')`, 'once');
+await no('not yourself', F, `select give_star('finn')`, 'own');
+await ok('star counted', null, `select level('eve')`, v => v.kudos === 1);
 await ok('delete account', A, 'select delete_my_account()');
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

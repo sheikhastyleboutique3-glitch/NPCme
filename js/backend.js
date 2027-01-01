@@ -195,7 +195,7 @@
           if (!r.error) return r.data;
           var m = String(r.error.message || "");
           if (r.error.code === "PGRST202") throw new Error("upgrade");
-          if (/^(signin|banned|once|rate|own|closed|denied|notfound|secret|invalid)$/.test(m)) throw new Error(m);
+          if (/^(signin|banned|once|rate|own|closed|denied|notfound|secret|invalid|noitem|turn|energy)$/.test(m)) throw new Error(m);
           throw new Error(/check constraint/i.test(m) ? "invalid" : "server");
         });
       },

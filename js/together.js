@@ -159,6 +159,7 @@
         add(el("div", "row"), NP.shareBtn("@" + p.handle + " · NPCme", "profile.html#" + p.handle)));
       add(root, add(head, face, info));
       var social = el("div", "extras"); add(info, social); if (window.NPX && window.NPX.profile) window.NPX.profile(p, social);
+      var lvl = el("div"); add(info, lvl); if (window.NPX && window.NPX.level) DB.me().then(function (u) { window.NPX.level(p.handle, lvl, !!u && u.handle !== p.handle); }).catch(function () {});
       var stats = el("div", "stats");
       [["pn.s.mine", p.projects.length], ["pn.s.fans", p.followers], ["tg.helped", p.helped], ["tg.pixels", p.pixels], ["tg.lines", p.lines], ["tg.wins", p.wins]].forEach(function (x) { add(stats, add(el("div", "card stat"), el("b", "", String(x[1])), el("span", "", t(x[0])))); });
       add(root, stats);

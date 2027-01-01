@@ -61,6 +61,9 @@ Run [`supabase/upgrade-4.sql`](../supabase/upgrade-4.sql) after upgrade-3.
 ## Talent badges and friends (run once)
 Run [`supabase/upgrade-5.sql`](../supabase/upgrade-5.sql) after upgrade-4.
 
+## Stars, Duo Arena, gifts and trades (run once)
+Run [`supabase/upgrade-6.sql`](../supabase/upgrade-6.sql) after upgrade-5. If you have not run upgrade-5 yet, run [`supabase/upgrade-5-and-6.sql`](../supabase/upgrade-5-and-6.sql) instead of both. Card stats are copied into the database: rebuild them if you change `js/content-battle.js`.
+
 ## Telegram announcements
 1. In Telegram, message **@BotFather**, send `/newbot` and follow the steps. Keep the token private.
 2. Create a channel or group and add the bot as an admin that can post.

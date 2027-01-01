@@ -67,6 +67,9 @@ Run [`supabase/upgrade-6.sql`](../supabase/upgrade-6.sql) after upgrade-5. If yo
 ## Open City (run once)
 Run [`supabase/upgrade-7.sql`](../supabase/upgrade-7.sql) after upgrade-6. Players sync about once a second through the database, which uses free-plan bandwidth: watch **Usage** if many people play.
 
+## Bigger city (run once)
+Run [`supabase/upgrade-8.sql`](../supabase/upgrade-8.sql) after upgrade-7 so other players see you in the outer districts.
+
 ## Telegram announcements
 1. In Telegram, message **@BotFather**, send `/newbot` and follow the steps. Keep the token private.
 2. Create a channel or group and add the bot as an admin that can post.

@@ -14,6 +14,8 @@
   var mine = LS.get("npcme_posts", []); if (!Array.isArray(mine)) mine = [];
   var votes = LS.get("npcme_votes", {}); if (!votes || typeof votes !== "object") votes = {};
   var filter = "all";
+  var DB = C.SUPABASE_URL && C.SUPABASE_ANON_KEY ? window.NPDB : null, shared = [];
+  if (DB && DB.live) { mine = []; SAMPLES = []; DB.wall().then(function (l) { shared = l.map(function (w) { return { id: "w" + w.id, handle: "@" + w.handle, cat: w.cat, text: w.body, votes: 0 }; }); renderAll(); }).catch(function () {}); }
   var HUES = { idea: 48, design: 300, dev: 160, donation: 20, raid: 0 };
   var CICON = { all: "sparkle", idea: "bolt", design: "pen", dev: "code", donation: "heart", raid: "shield" };
   /* Placeholder art for posts without a screenshot: gradient + grid + category icon (pure SVG). */
@@ -27,7 +29,7 @@
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
   function artFor(p) { return p.art && window.NPCME_ART_URL ? window.NPCME_ART_URL(p.art) : glyphSvg(p.cat); }
-  function allPosts() { return mine.concat(SAMPLES); }
+  function allPosts() { return shared.concat(mine, SAMPLES); }
   function buildChips() {
     var box = $("#chips"); box.textContent = "";
     ["all"].concat(CATS).forEach(function (c) {
@@ -64,6 +66,7 @@
   }
   function renderDaily() {
     var list = allPosts(), day = new Date().toISOString().slice(0, 10);
+    $("#daily").hidden = !list.length; if (!list.length) return;
     var p = list[fnv(day) % list.length], box = $("#daily"); box.textContent = "";
     var im = document.createElement("img"); im.className = "shot"; im.alt = ""; im.width = 640; im.height = 400; im.style.borderRadius = "12px"; im.src = p.img || artFor(p);
     var d = document.createElement("div");
@@ -87,6 +90,10 @@
     var handle = $("#fHandle").value.trim().slice(0, 32), text = $("#fText").value.trim().slice(0, 280), cat = $("#fCat").value;
     var msg = $("#fMsg");
     if (!handle || !text || CATS.indexOf(cat) === -1) { msg.textContent = t("form.err"); return; }
+    if (DB && DB.live) { // shared wall: text only, reviewed by a moderator
+      DB.addWall(cat, text).then(function () { msg.textContent = t("nt.pending"); $("#wallForm").reset(); }).catch(function (e2) { msg.textContent = t("er." + e2.message, "") || t("er.server"); });
+      return;
+    }
     var file = $("#fImg").files && $("#fImg").files[0];
     var finish = function (img) {
       var post = { id: "u" + Date.now(), handle: handle, cat: cat, text: text, votes: 0, img: img || "" };

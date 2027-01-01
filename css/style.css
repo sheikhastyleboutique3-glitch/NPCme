@@ -850,3 +850,29 @@ html:not(.rtl) .hero h1{font-size:clamp(36px,6vw,82px)}
 .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px}
 .goals h3{margin:0 0 6px}.goals p{margin:0;color:var(--mut)}
 .board{display:block;margin:18px 0}.board img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+
+/* accounts: panel, project board, admin */
+.userbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line);color:var(--fg)}
+.userbtn .ic{margin:0;width:19px;height:19px}
+#app>*{margin-bottom:16px}
+#app input[type=email]{width:100%;background:#0c0d0f;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:11px;font:inherit}
+.signin{max-width:520px;margin-inline:auto}.signin h3{margin:0}
+.phead2{display:flex;gap:12px;align-items:center}.phead2>div:last-child{min-width:0}
+.face{width:76px;height:76px;flex:none;border-radius:50%;overflow:hidden}.face svg{display:block;width:100%;height:100%}
+.face.s0{filter:grayscale(1) brightness(.75)}.face.s1{filter:grayscale(.5)}.face.s3{box-shadow:0 0 24px rgba(255,210,74,.55)}
+.phero{display:flex;gap:20px;align-items:flex-start}.phero>div:last-child{flex:1;min-width:0}.phero .face{width:140px;height:140px}.phero h2{margin:4px 0;overflow-wrap:anywhere}
+.phero p,.entry p{white-space:pre-wrap;overflow-wrap:anywhere}
+.pbar{height:8px;border-radius:99px;background:#1b1e24;overflow:hidden;margin:8px 0}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#7df9ff,#46d17a);transition:width .4s}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.pcols>div{display:grid;gap:16px;min-width:0}.psec h3{margin-top:0}
+.entry{border-top:1px solid var(--line);padding:10px 0}.entry p{margin:4px 0}.entry h3{margin:4px 0}
+.linkbtn{background:none;border:0;color:#8d94a0;font:inherit;font-size:12px;cursor:pointer;padding:0;text-decoration:underline}
+.composer{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.composer input{flex:1;min-width:150px}
+.mile{display:flex;gap:10px;align-items:center;padding:6px 0}.mile input{width:18px;height:18px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stat{text-align:center}.stat b{display:block;font:900 34px var(--font-hud)}.stat span{color:var(--mut)}
+.badges2{display:flex;flex-wrap:wrap;gap:10px}.bdg{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:12px;border:1px solid var(--line);color:#79808c;font-size:14px}.bdg.on{color:var(--gold);border-color:rgba(255,210,74,.5)}
+.note-row{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none}.note-row.new b{color:var(--hud)}.note-row small{margin-inline-start:auto;color:var(--mut)}
+.btn.danger{border-color:#7a2b33;color:#ff9aa4}.pvbanner a{color:var(--hud)}
+@media(max-width:820px){.pcols{grid-template-columns:1fr}.phero{flex-direction:column;align-items:center}.phero>div:last-child{align-self:stretch}}
+
+/* buttons do not inherit fonts by default, which left Arabic labels to whatever the device had */
+button{font-family:var(--font-b)}

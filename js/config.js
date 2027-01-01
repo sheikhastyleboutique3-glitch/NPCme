@@ -35,5 +35,10 @@ window.NPCME_CONFIG = {
   },
 
   // Optional: form endpoint (e.g. Formspree) so Support Wall submissions reach you.
-  SUBMIT_ENDPOINT: ""
+  SUBMIT_ENDPOINT: "",
+
+  // Accounts. Leave empty for preview mode. Both values are public by design (see docs/ACCOUNTS.md).
+  // NEVER put the "service_role" / secret key here.
+  SUPABASE_URL: "",
+  SUPABASE_ANON_KEY: ""
 };

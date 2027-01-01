@@ -80,6 +80,14 @@ Everyone is welcome. You do not need to know how to code. Contributions are **vo
 
 **No donation wallet is published yet.** Do not send money to anyone who says they collect for NPCme. When a wallet exists, it will appear on the [Join page](https://npcme.onrender.com/join.html) and in this file. A donation is a gift. It buys no ownership, rights or returns. Donating is never needed to take part.
 
+## Your panel and the Project Board
+
+- [**My Panel**](https://npcme.onrender.com/account.html): sign in, manage your profile, follow projects, read notifications, save your games.
+- [**Project Board**](https://npcme.onrender.com/projects.html): start a project, post updates, set milestones, comment and offer help. Projects "wake up" as people join in.
+- **Admin panel:** approve projects and wall posts, handle reports, block members, add checked donation links.
+
+**These are in preview mode today:** everything stays in your own browser. To switch on real accounts, follow [docs/ACCOUNTS.md](docs/ACCOUNTS.md). Until then, use the GitHub board below to post publicly.
+
 ## Post your own project
 
 On the [Community Projects page](https://npcme.onrender.com/community.html) anyone can share a project, idea, talent, request for help or charity effort, for free. Others reply with skills and suggestions.
@@ -146,7 +154,7 @@ The full plan is on the [Roadmap](https://npcme.onrender.com/roadmap.html), and 
 
 ## For developers
 
-Plain HTML, CSS and JavaScript. No build step, no npm, no backend.
+Plain HTML, CSS and JavaScript with no build step. Accounts use an optional [Supabase](https://supabase.com) database.
 
 ```bash
 git clone https://github.com/sheikhastyleboutique3-glitch/NPCme.git
@@ -165,6 +173,7 @@ To contribute: fork the repository, make your change on a branch, test it on des
 | `js/i18n*.js` | English and Arabic interface text |
 | `js/clash.js`, `js/cards.js`, `js/awaken.js` | The games |
 | `js/mascot.js`, `js/cardart.js`, `js/icons.js` | Vector art generated in code |
+| `js/backend.js`, `js/panel.js`, `supabase/` | Accounts, Project Board, admin panel and database rules (`node tools/test-rls.mjs` tests the rules) |
 | `design/`, `assets/design/` | Design tokens, Figma instructions and design boards |
 | `tools/` | Card Duel balance simulator, image renderer |
 | `sw.js` | Offline support. Bump `VERSION` when you add files |

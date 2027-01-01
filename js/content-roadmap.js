@@ -15,6 +15,7 @@ window.NPCME_ROADMAP = [
       { s: "done", en: "Hidden Messages page with sourced cases and the audio Reverse Lab", ar: "صفحة الرسائل الخفية مع حالات موثقة المصادر ومختبر الصوت المعكوس" },
       { s: "done", en: "Community Projects board: post projects and ideas, maintainer approval", ar: "لوحة مشاريع المجتمع: نشر المشاريع والأفكار بموافقة المشرف" },
       { s: "done", en: "Public GitHub repository and public hosting", ar: "مستودع علني على GitHub واستضافة عامة" },
+      { s: "active", en: "Accounts, My Panel, Project Board and admin panel: built, waiting to be switched on", ar: "الحسابات ولوحتي ولوحة المشاريع والإدارة: جاهزة بانتظار التفعيل" },
       { s: "active", en: "Fill official links, contract and tokenomics in the config file", ar: "تعبئة الروابط الرسمية والعقد والتوكنوميكس في ملف الإعداد" },
       { s: "planned", en: "Custom domain", ar: "نطاق خاص" },
       { s: "planned", en: "Announce the relationship with NPC (only after their agreement; date set then)", ar: "إعلان العلاقة مع NPC (بعد موافقتهم فقط؛ يُحدد الموعد حينها)" }

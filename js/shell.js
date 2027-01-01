@@ -14,6 +14,11 @@
   NP.reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   NP.TOTAL = 7;
 
+  /* ----- accounts: load the data layer everywhere when live, so progress is saved from any page ----- */
+  if (C.SUPABASE_URL && C.SUPABASE_ANON_KEY && !document.querySelector('script[src="js/backend.js"]')) {
+    var bs = document.createElement("script"); bs.src = "js/backend.js"; document.body.appendChild(bs);
+  }
+
   /* ----- language ----- */
   NP.lang = NP.LS.get("npcme_lang", (navigator.language || "en").slice(0, 2) === "ar" ? "ar" : "en");
   var listeners = [];
@@ -175,7 +180,7 @@
   var GROUPS = [
     ["nav.awaken", "eye", [["awaken.html", "nav.hub", "eye", "daily glitch puzzle story journey passport quests خلل"], ["awaken.html#script", "aw.t.script", "shield", "scam manipulation"], ["secrets.html", "nav.secrets", "backmask", "reverse music movies"]]],
     ["nav.play", "swords", [["cards.html", "nav.cards", "cards", "pack duel collection بطاقات"], ["game.html", "nav.game", "swords", "fight dragon clash قتال"], ["apps.html", "nav.apps", "apps", "quiz loop meme"], ["apps.html#tools", "nav.tools", "scan", "detector pfp avatar"]]],
-    ["nav.community", "team", [["community.html", "nav.projects", "bolt", "post project idea talent charity donate help مشروع فكرة تبرع"], ["join.html", "nav.join", "team", "developer roles donate"], ["join.html#wall", "nav.wall", "star", "support ideas"]]],
+    ["nav.community", "team", [["projects.html", "nav.board", "bolt", "project follow start help مشروع متابعة"], ["account.html", "nav.panel", "user", "login sign in account panel users admin دخول حساب"], ["community.html", "nav.projects", "bolt", "post project idea talent charity donate help مشروع فكرة تبرع"], ["join.html", "nav.join", "team", "developer roles donate"], ["join.html#wall", "nav.wall", "star", "support ideas"]]],
     ["nav.project", "scroll", [["roadmap.html", "nav.roadmap", "map", "schedule launch"], ["whitepaper.html", "nav.whitepaper", "scroll", "tokenomics risk"]]]
   ];
   function link(n) { var cur = n[0] === path; return '<a href="' + n[0] + '" data-icon="' + n[2] + '" data-i18n="' + n[1] + '"' + (cur ? ' aria-current="page"' : "") + "></a>"; }
@@ -187,7 +192,7 @@
         return '<div class="ngroup' + (on ? " on" : "") + '"><button type="button" class="ntop" aria-expanded="false" data-icon="' + g[1] + '" data-i18n="' + g[0] + '"></button><div class="ndrop">' + g[2].map(link).join("") + "</div></div>";
       }).join("") + '<a href="index.html#buy" class="navbuy" data-icon="wallet" data-i18n="nav.buy"></a>';
     h.innerHTML = '<div class="wrap nav"><a class="brand" href="index.html" aria-label="NPCme home">' + (window.NPCME_LOGO ? window.NPCME_LOGO(34) : "") + '<span>$NPC<b>me</b></span></a><nav id="mainNav">' + links + '</nav>' +
-      '<span class="sigbars" id="sigBars" hidden><i></i><i></i><i></i><i></i></span><a class="cardchip" id="cardChip" href="cards.html" title="Equipped card"></a>' +
+      '<span class="sigbars" id="sigBars" hidden><i></i><i></i><i></i><i></i></span><a class="userbtn" href="account.html" data-icon="user" aria-label="My Panel"></a><a class="cardchip" id="cardChip" href="cards.html" title="Equipped card"></a>' +
       '<div class="meter" title="Awareness"><span id="lvlLabel"></span><div class="bar"><i></i></div></div>' +
       '<button class="lang icbtn" id="searchBtn" type="button" aria-label="Search"></button>' +
       '<button class="lang icbtn" id="sfxBtn" type="button" aria-label="Sound"></button>' +

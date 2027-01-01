@@ -10,6 +10,7 @@ services:
     buildFilter:
       ignoredPaths:
         - tools/**
+        - supabase/**
         - README.md
         - docs/**
     headers:
@@ -71,6 +72,12 @@ services:
       - type: redirect
         source: /community
         destination: /community.html
+      - type: redirect
+        source: /projects
+        destination: /projects.html
+      - type: redirect
+        source: /account
+        destination: /account.html
       - type: redirect
         source: /apps
         destination: /apps.html

@@ -1,6 +1,13 @@
 /* Strings for the 3D game. */
 (function () {
   var T = {
+    "cw.look": ["Swipe the screen to look all around (360°). The eye button changes the view.", "اسحب الشاشة للنظر في كل الاتجاهات (٣٦٠°). زر العين يغير المنظور."],
+    "cw.view": ["Change view", "غيّر المنظور"],
+    "cw.turnL": ["Turn left", "أدِر يسارًا"],
+    "cw.turnR": ["Turn right", "أدِر يمينًا"],
+    "cw.v.behind": ["View: behind you", "المنظور: من خلفك"],
+    "cw.v.eyes": ["View: through your eyes", "المنظور: بعينيك"],
+    "cw.v.sky": ["View: from above", "المنظور: من الأعلى"],
     "ct.title": ["The Open City", "المدينة المفتوحة"],
     "ct.enter": ["Enter the Open City (online)", "ادخل المدينة المفتوحة (متصلة)"],
     "ct.enterHow": ["Meet other members, talk, discover 12 places and learn at 6 street lessons. Sign-in required.", "قابل الأعضاء وتحدث معهم واكتشف ١٢ مكانًا وتعلم في ٦ دروس في الشوارع. يتطلب تسجيل الدخول."],
@@ -22,8 +29,8 @@
     "cw.title": ["Wake City", "مدينة الصحوة"],
     "cw.full": ["Full screen", "ملء الشاشة"],
     "cw.intro": ["You are the child who woke up. The city still follows the script. Wake it, one person at a time.", "أنت الطفل الذي استيقظ. المدينة ما زالت تتبع النص. أيقظها، شخصًا تلو الآخر."],
-    "cw.how": ["Move: WASD or arrows. Jump: Space (twice). Pulse: click or J. Wake: E. Dash: Shift. Look: drag the mouse, or Q and R.", "الحركة: WASD أو الأسهم. القفز: المسافة (مرتين). النبضة: النقر أو J. الإيقاظ: E. الاندفاع: Shift. النظر: اسحب الفأرة أو Q وR."],
-    "cw.howTouch": ["Left stick to move, drag the screen to look, buttons to jump, pulse, wake and dash.", "العصا اليسرى للحركة، اسحب الشاشة للنظر، والأزرار للقفز والنبضة والإيقاظ والاندفاع."],
+    "cw.how": ["Move: WASD or arrows. Jump: Space (twice). Pulse: click or J. Wake: E. Dash: Shift. Look 360°: drag the mouse, or Q and R. View: V. Zoom: mouse wheel.", "الحركة: WASD أو الأسهم. القفز: المسافة (مرتين). النبضة: النقر أو J. الإيقاظ: E. الاندفاع: Shift. النظر: اسحب الفأرة أو Q وR."],
+    "cw.howTouch": ["Left stick to move, swipe to look 360°, pinch to zoom, buttons to jump, pulse, wake and dash.", "العصا اليسرى للحركة، اسحب الشاشة للنظر، والأزرار للقفز والنبضة والإيقاظ والاندفاع."],
     "cw.best": ["Best score:", "أفضل نتيجة:"],
     "cw.start": ["Start", "ابدأ"],
     "cw.menu": ["Missions", "المهام"],

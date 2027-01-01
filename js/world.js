@@ -229,15 +229,29 @@ addEventListener("keydown", e => {
   const k = e.code; keys[k] = true;
   if (k === "Space") { e.preventDefault(); if (!e.repeat) jump(); }
   if (k === "KeyJ" && !e.repeat) pulse(); if (k === "KeyE" && !e.repeat) wake(); if ((k === "ShiftLeft" || k === "ShiftRight") && !e.repeat) dash();
+  if (k === "KeyV" && !e.repeat) nextView();
   if (k.startsWith("Arrow")) e.preventDefault();
 });
 addEventListener("keyup", e => { keys[e.code] = false; });
 addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
 let drag = null;
 renderer.domElement.addEventListener("pointerdown", e => { drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0, t: performance.now() }; renderer.domElement.setPointerCapture(e.pointerId); });
-renderer.domElement.addEventListener("pointermove", e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); camYaw -= dx * .006; camPitch = clamp(camPitch + dy * .004, .08, 1.15); drag.x = e.clientX; drag.y = e.clientY; });
+renderer.domElement.addEventListener("pointermove", e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); camYaw -= dx * .006; pitchBy(dy * .004); drag.x = e.clientX; drag.y = e.clientY; });
 const drop = e => { if (drag && e.pointerId === drag.id) { if (!touch && drag.moved < 5 && e.type === "pointerup") pulse(); drag = null; } };
 renderer.domElement.addEventListener("pointerup", drop); renderer.domElement.addEventListener("pointercancel", drop);
+
+/* camera: look all the way round, up and down, zoom, and switch between three views */
+let zoom = 9.5, view = 0;
+const VIEWS = ["behind", "eyes", "sky"], pinch = new Map(); let pinchD = 0;
+const pitchBy = d => { camPitch = clamp(camPitch + d, view === 1 ? -1.35 : -.55, 1.45); };
+renderer.domElement.addEventListener("wheel", e => { if (!game || game.over) return; e.preventDefault(); zoom = clamp(zoom + Math.sign(e.deltaY) * 1.2, 5, 22); }, { passive: false });
+renderer.domElement.addEventListener("pointerdown", e => { pinch.set(e.pointerId, [e.clientX, e.clientY]); pinchD = 0; });
+renderer.domElement.addEventListener("pointermove", e => {
+  if (!pinch.has(e.pointerId)) return; pinch.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch.size === 2) { const [a, b] = [...pinch.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinchD) zoom = clamp(zoom - (d - pinchD) * .05, 5, 22); pinchD = d; }
+});
+["pointerup", "pointercancel"].forEach(n => renderer.domElement.addEventListener(n, e => { pinch.delete(e.pointerId); pinchD = 0; }));
+function nextView() { view = (view + 1) % VIEWS.length; player.mesh.visible = view !== 1; camPitch = view === 2 ? 1.3 : view === 1 ? 0 : .38; sfx("click"); toast(t("cw.v." + VIEWS[view])); }
 
 /* ---------- HUD ---------- */
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) { e.textContent = text; e.setAttribute("dir", "auto"); } return e; };
@@ -250,6 +264,12 @@ function toast(s) { msg.textContent = s; msg.classList.add("show"); clearTimeout
 const pad = el("div", "cw-pad"), joy = el("div", "cw-joy"), knob = el("i"), acts = el("div", "cw-acts"); joy.appendChild(knob);
 [["jump", "cw.jump", jump], ["pulse", "cw.pulse", pulse], ["wake", "cw.wake", wake], ["dash", "cw.dash", dash]].forEach(a => { const b = el("button", "cw-" + a[0], t(a[1])); b.type = "button"; b.dataset.k = a[1]; b.addEventListener("pointerdown", e => { e.preventDefault(); a[2](); }); acts.appendChild(b); });
 pad.append(joy, acts); hud.appendChild(pad);
+/* on-screen camera buttons: hold to keep turning */
+const camBar = el("div", "cw-cam"), camBtn = (cls, icon, key) => { const b = el("button", cls); b.type = "button"; b.innerHTML = NP.icon(icon); camBar.appendChild(b); if (key) { b.addEventListener("pointerdown", e => { e.preventDefault(); b.setPointerCapture(e.pointerId); keys[key] = true; }); ["pointerup", "pointercancel", "lostpointercapture"].forEach(n => b.addEventListener(n, () => { keys[key] = false; })); } return b; };
+const turnL = camBtn("cw-left", "loop", "KeyQ"), viewBtn = camBtn("cw-view", "eye"), turnR = camBtn("cw-right", "loop", "KeyR");
+viewBtn.addEventListener("click", nextView); hud.appendChild(camBar);
+function camLabels() { turnL.setAttribute("aria-label", t("cw.turnL")); turnR.setAttribute("aria-label", t("cw.turnR")); viewBtn.setAttribute("aria-label", t("cw.view")); }
+camLabels();
 let joyId = null;
 const joyMove = e => { const r = joy.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2), l = Math.max(1, Math.hypot(x, y)); stick.x = x / l; stick.y = y / l; knob.style.transform = "translate(" + stick.x * 34 + "px," + stick.y * 34 + "px)"; };
 joy.addEventListener("pointerdown", e => { e.preventDefault(); joyId = e.pointerId; joy.setPointerCapture(e.pointerId); joyMove(e); });
@@ -300,7 +320,7 @@ function start(i, perks) {
   if (L.goal === "shards") for (let k = 0; k < L.need; k++) addShard(k);
   if (L.goal === "towers") for (let k = 0; k < L.need; k++) addTower(k);
   if (L.goal === "boss") addBoss();
-  panel.hidden = true; hud.classList.add("on"); document.body.classList.add("fighting"); toast(t("cw.b." + L.id)); host.scrollIntoView({ block: "center" });
+  panel.hidden = true; hud.classList.add("on"); document.body.classList.add("fighting"); toast(t("cw.b." + L.id)); setTimeout(() => { if (game && !game.over && !game.online) toast(t("cw.look")); }, 2600); host.scrollIntoView({ block: "center" });
 }
 function end(won) {
   game.over = true; document.body.classList.remove("fighting");
@@ -484,7 +504,7 @@ function enterCity() {
       for (let k = 0; k < (touch ? 14 : 24); k++) addCitizen();
       spots.length = 0; PLACE_AT.forEach((p, i) => addSpot("place", i + 1, p[0], p[1])); LESSON_AT.forEach((p, i) => addSpot("lesson", i + 1, p[0], p[1])); spots.forEach(s => { if (s.found) markSpot(s); });
       chatLog.textContent = ""; buildTools(); chatBox.hidden = false; bars.hidden = true; panel.hidden = true; hud.classList.add("on"); hud.classList.add("online"); document.body.classList.add("fighting");
-      toast(t("ct.welcome")); host.scrollIntoView({ block: "center" }); tickCity();
+      toast(t("ct.welcome")); setTimeout(() => { if (net) toast(t("cw.look")); }, 2600); host.scrollIntoView({ block: "center" }); tickCity();
     });
   }).catch(e => card(t("ct.title"), [el("p", "", t("er." + e.message, "") || t("er.server"))], [[t("cw.menu"), menu]]));
 }
@@ -545,7 +565,12 @@ addEventListener("pagehide", leaveCity);
 /* ---------- camera and loop ---------- */
 const look = new THREE.Vector3(), want = new THREE.Vector3();
 function aim(dt) {
-  const dist = 9.5;
+  if (view === 1) { /* through the child's own eyes: turn a full circle and look up at the sky */
+    camera.position.set(player.pos.x, player.pos.y + 1.95, player.pos.z);
+    camera.lookAt(player.pos.x - Math.sin(camYaw) * Math.cos(camPitch), player.pos.y + 1.95 - Math.sin(camPitch), player.pos.z - Math.cos(camYaw) * Math.cos(camPitch));
+    player.yaw = camYaw + Math.PI; sun.position.set(player.pos.x + 20, 45, player.pos.z + 12); sun.target.position.copy(player.pos); return;
+  }
+  const dist = view === 2 ? zoom * 3 : zoom;
   look.set(player.pos.x, player.pos.y + 1.8, player.pos.z);
   let k = 1;
   /* pull the camera in if a building is in the way */
@@ -554,6 +579,8 @@ function aim(dt) {
     if (buildings.some(b => y < b.h + .3 && Math.abs(x - b.x) < b.w + .3 && Math.abs(z - b.z) < b.w + .3)) { k = Math.max(.18, (s - 1) / 10); break; }
   }
   want.set(look.x + Math.sin(camYaw) * Math.cos(camPitch) * dist * k, look.y + Math.sin(camPitch) * dist * k, look.z + Math.cos(camYaw) * Math.cos(camPitch) * dist * k);
+  if (camPitch < 0) look.y -= camPitch * 14; /* look up */
+  want.y = Math.max(.6, want.y);
   camera.position.lerp(want, Math.min(1, dt * 12)); camera.lookAt(look);
   sun.position.set(player.pos.x + 20, 45, player.pos.z + 12); sun.target.position.copy(player.pos);
 }
@@ -573,7 +600,7 @@ function frame(now) {
 }
 const full = $("#cityFull");
 if (full) { if (!document.fullscreenEnabled) full.hidden = true; full.addEventListener("click", () => { if (document.fullscreenElement) document.exitFullscreen(); else $("#cityWrap").requestFullscreen().catch(() => {}); }); }
-NP.onLang(() => { acts.querySelectorAll("button").forEach(b => { b.textContent = t(b.dataset.k); }); if (!game || game.over) menu(); else if (game.online) buildTools(); });
+NP.onLang(() => { camLabels(); acts.querySelectorAll("button").forEach(b => { b.textContent = t(b.dataset.k); }); if (!game || game.over) menu(); else if (game.online) buildTools(); });
 NP.init(); menu(); resize(); requestAnimationFrame(frame);
 /* read-only peek used by automated tests */
-window.NPCME_CITY = { get online() { return net && { online: net.online, others: [...others.keys()], x: player.pos.x, z: player.pos.z, other: [...others.values()].map(o => [o.mesh.position.x, o.mesh.position.z]) }; }, go(x, z) { player.pos.set(x, 0, z); }, get state() { return game && { level: game.i, woken: game.woken, got: game.got, hp: player.hp, over: game.over, x: player.pos.x, y: player.pos.y, z: player.pos.z, agents: agents.length, crowd: crowd.length }; }, draws: () => renderer.info.render.calls, _test: { near() { const c = crowd.find(x => !x.awake); if (c) c.pos.set(player.pos.x + 1.5, 0, player.pos.z); }, win() { game.woken = game.got = game.broken = game.level.need; game.bossDown = true; } } };
+window.NPCME_CITY = { get cam() { return [camYaw, camPitch]; }, get online() { return net && { online: net.online, others: [...others.keys()], x: player.pos.x, z: player.pos.z, other: [...others.values()].map(o => [o.mesh.position.x, o.mesh.position.z]) }; }, go(x, z) { player.pos.set(x, 0, z); }, get state() { return game && { level: game.i, woken: game.woken, got: game.got, hp: player.hp, over: game.over, x: player.pos.x, y: player.pos.y, z: player.pos.z, agents: agents.length, crowd: crowd.length }; }, draws: () => renderer.info.render.calls, _test: { near() { const c = crowd.find(x => !x.awake); if (c) c.pos.set(player.pos.x + 1.5, 0, player.pos.z); }, win() { game.woken = game.got = game.broken = game.level.need; game.bossDown = true; } } };

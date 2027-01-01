@@ -79,5 +79,14 @@ services:
         source: /account
         destination: /account.html
       - type: redirect
+        source: /canvas
+        destination: /canvas.html
+      - type: redirect
+        source: /challenge
+        destination: /challenge.html
+      - type: redirect
+        source: /story
+        destination: /story.html
+      - type: redirect
         source: /apps
         destination: /apps.html

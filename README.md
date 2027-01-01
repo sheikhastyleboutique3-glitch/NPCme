@@ -88,6 +88,13 @@ Everyone is welcome. You do not need to know how to code. Contributions are **vo
 
 **Accounts are in early testing.** Sign-in emails only reach the project team until an email service is connected (see [docs/ACCOUNTS.md](docs/ACCOUNTS.md)). Until then, everyone else can post on the GitHub board below.
 
+## Do it together
+- **Living Crowd** on the home page: every member wakes one NPC, next to a live count of what the community has built.
+- [**Together Canvas**](https://npcme.onrender.com/canvas.html): one picture, 10 pixels per member per day, with a replay of how it grew.
+- [**Weekly Challenge**](https://npcme.onrender.com/challenge.html): one theme, one entry and one vote each. No prizes.
+- [**Endless Story**](https://npcme.onrender.com/story.html): one line a day, chosen by vote.
+- **Public profiles, project crews and project pictures**, plus a daily Telegram post.
+
 ## Post your own project
 
 On the [Community Projects page](https://npcme.onrender.com/community.html) anyone can share a project, idea, talent, request for help or charity effort, for free. Others reply with skills and suggestions.

@@ -127,6 +127,7 @@
       add(help, f);
     }
     add(root, add(el("div", "pcols"), add(el("div"), miles, ups), add(el("div"), talk, help)));
+    var extra = el("div", "extras"); add(root, extra); if (window.NPX) window.NPX.project(p, extra, render);
     if (p.mine) { var det = el("details", "card"), sm = el("summary", "", t("pb.edit")); add(root, add(det, sm, form(p))); }
   }
 
@@ -163,8 +164,9 @@
       var fans = mine.reduce(function (s, p) { return s + p.followers; }, 0);
       root.textContent = ""; add(root, banner());
       var head = el("div", "card phero"), av = el("div", "face s2"); if (window.npcmeMascot) av.innerHTML = window.npcmeMascot(true, "me", false);
+      var pub = link(t("tg.publicProfile"), "profile.html#" + me.handle, "user");
       var info = add(el("div"), el("h2", "", "@" + me.handle), me.bio ? el("p", "", me.bio) : null,
-        add(el("div", "row"), link(t("pb.new"), "projects.html#new", "pen", "pri"), me.admin ? link(t("nav.admin"), "admin.html", "shield") : null, btn(t("pn.signOut"), "lock", function () { run(DB.signOut()); })));
+        add(el("div", "row"), link(t("pb.new"), "projects.html#new", "pen", "pri"), pub, me.admin ? link(t("nav.admin"), "admin.html", "shield") : null, btn(t("pn.signOut"), "lock", function () { run(DB.signOut()); })));
       add(root, add(head, av, info));
       var tabs = el("div", "chips tabs");
       ["home", "mine", "follow", "notes", "games", "profile"].forEach(function (k) { add(tabs, btnChip(t("pn.t." + k) + (k === "notes" && unread ? " (" + unread + ")" : ""), tab === k, function () { tab = k; render(); })); });
@@ -237,6 +239,7 @@
       var dx = section(t("ad.donate")), f = el("form", "composer"), id = input(t("ad.pid"), 12), url = input(t("ad.url"), 300), go = NP.ib("button", "btn", t("pn.save"), "check"); go.type = "submit"; add(f, id, url, go);
       f.addEventListener("submit", function (e) { e.preventDefault(); if (!/^\d+$/.test(id.value.trim())) return id.focus(); run(DB.setDonate(+id.value, url.value.trim()), function () { NP.toast(t("pn.saved")); }); });
       add(root, add(dx, f));
+      var extra = el("div", "extras"); add(root, extra); if (window.NPX) window.NPX.admin(extra, render);
     });
   }
 

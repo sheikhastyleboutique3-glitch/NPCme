@@ -189,6 +189,16 @@
         if (provider !== "google" && provider !== "x") return fail("invalid");
         return q(function (c) { return c.auth.signInWithOAuth({ provider: provider, options: { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, "account.html") } }); });
       },
+      /* database functions from supabase/upgrade-1.sql */
+      rpc: function (name, args) {
+        return sb().then(function (c) { return c.rpc(name, args || {}); }).then(function (r) {
+          if (!r.error) return r.data;
+          var m = String(r.error.message || "");
+          if (r.error.code === "PGRST202") throw new Error("upgrade");
+          if (/^(signin|banned|once|rate|own|closed|denied|notfound|secret|invalid)$/.test(m)) throw new Error(m);
+          throw new Error(/check constraint/i.test(m) ? "invalid" : "server");
+        });
+      },
       signOut: function () { return sb().then(function (c) { localStorage.removeItem("npcme_sync"); return c.auth.signOut(); }); },
       saveProfile: function (p) { return must().then(function (id) { return q(function (c) { return c.from("profiles").update({ handle: p.handle, bio: p.bio, skills: p.skills }).eq("id", id); }); }); },
       projects: function () {

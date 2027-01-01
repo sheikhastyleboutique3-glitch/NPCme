@@ -45,6 +45,21 @@ Callback URL for both: `https://<project-ref>.supabase.co/auth/v1/callback`
 
 Client secrets go into Supabase only, never into this repository.
 
+## Community features (run once)
+Paste all of [`supabase/upgrade-1.sql`](../supabase/upgrade-1.sql) into the SQL Editor and press **Run**. This switches on the Living Crowd, Together Canvas, Weekly Challenge, Endless Story, member profiles, project crews and pictures.
+Open a challenge from the Weekly Challenge page while signed in as admin.
+
+## Telegram announcements
+1. In Telegram, message **@BotFather**, send `/newbot` and follow the steps. Keep the token private.
+2. Create a channel or group and add the bot as an admin that can post.
+3. In GitHub: repository **Settings > Secrets and variables > Actions > New repository secret**. Add `TELEGRAM_BOT_TOKEN` (from BotFather) and `TELEGRAM_CHAT_ID` (for a public channel, its `@name`).
+4. Open the **Actions** tab, choose **Telegram daily post** and press **Run workflow** to test it. It then runs daily at 15:00 UTC.
+
+## Your own domain
+1. Buy a domain from any registrar.
+2. In Render: your site > **Settings > Custom Domains > Add**, then create the DNS record Render shows at your registrar.
+3. Update the **Site URL** and **Redirect URLs** in Supabase, the **Authorized JavaScript origins** in Google, and the site address in `tools/telegram-post.mjs` and the pages' sharing tags.
+
 ## What is public
-Handle, bio, skills, approved projects and their updates, comments, milestones and help offers, approved wall posts and best scores.
+Handle, bio, skills, approved projects and their updates, comments, milestones and help offers, approved wall posts and best scores, join date, canvas pixels (with your handle), challenge entries, story lines and crew memberships.
 Private: email, cloud save, who you follow, notifications.

@@ -1,8 +1,8 @@
 /* NPCme service worker: offline support + installable app.
    HTML/JS/CSS: network first (updates show immediately), cached copy when offline.
    Images, fonts, CDN libraries: cache first. Bump VERSION to drop old caches. */
-var VERSION = "npcme-v6.4";
-var CORE = ["./", "projects.html", "account.html", "admin.html", "js/backend.js", "js/panel.js", "js/i18n-panel.js", "index.html", "cards.html", "apps.html", "secrets.html", "roadmap.html", "whitepaper.html", "join.html", "404.html", "community.html", "js/community.js", "js/content-community.js", "awaken.html", "js/awaken.js", "js/content-awaken.js", "js/i18n-awaken.js", "js/tools.js", "js/wall.js", "game.html", "js/clash.js",
+var VERSION = "npcme-v7.0";
+var CORE = ["./", "canvas.html", "challenge.html", "story.html", "profile.html", "js/together.js", "projects.html", "account.html", "admin.html", "js/backend.js", "js/panel.js", "js/i18n-panel.js", "index.html", "cards.html", "apps.html", "secrets.html", "roadmap.html", "whitepaper.html", "join.html", "404.html", "community.html", "js/community.js", "js/content-community.js", "awaken.html", "js/awaken.js", "js/content-awaken.js", "js/i18n-awaken.js", "js/tools.js", "js/wall.js", "game.html", "js/clash.js",
   "css/style.css", "manifest.webmanifest", "assets/favicon.svg", "assets/icon-192.png", "assets/icon-512.png",
   "js/config.js", "js/sfx.js", "js/i18n.js", "js/i18n-pages.js", "js/i18n-cards.js", "js/icons.js", "js/mascot.js", "js/illustrations.js",
   "js/content-cards.js", "js/content-battle.js", "js/shell.js", "js/app.js", "js/apps.js", "js/cards.js", "js/cardart.js",

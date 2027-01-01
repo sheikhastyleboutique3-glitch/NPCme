@@ -12,14 +12,14 @@ In **Authentication > URL Configuration**:
 - Redirect URLs: add `https://npcme.onrender.com/account.html`
 
 ## 3. Connect the site
-In the project's API settings copy the **Project URL** and the **anon (publishable) key** into `js/config.js`:
+In the project's API settings copy the **Project URL** and the **publishable key** (`sb_publishable_...`) into `js/config.js`:
 
 ```js
 SUPABASE_URL: "https://xxxxxxxx.supabase.co",
 SUPABASE_ANON_KEY: "..."
 ```
 
-Both are meant to be public. **Never** put the `service_role` / secret key in this repository.
+Both are meant to be public. **Never** put the secret (`sb_secret_...` or `service_role`) key in this repository.
 Then change `VERSION` in `sw.js`, commit and push.
 
 ## 4. Make yourself the admin
@@ -32,7 +32,7 @@ insert into public.admins select id from auth.users where email = 'you@example.c
 The **Admin** button now appears in My Panel.
 
 ## 5. Before inviting people
-- **Email sending.** Supabase's built-in sender allows only a few emails per hour and is meant for testing. Set up your own SMTP provider under Authentication settings.
+- **Email sending is required.** Supabase's built-in sender only delivers to the email addresses of your own Supabase team, about 2 per hour. Nobody else can sign in until you set up your own SMTP provider ([guide](https://supabase.com/docs/guides/auth/auth-smtp)).
 - **Spam.** Consider turning on CAPTCHA protection only after adding a CAPTCHA widget to the sign-in form (not included yet).
 - **Your duties.** You now hold people's email addresses. Answer deletion requests (members can also delete themselves in My Panel), and check the moderation queue often.
 - Free Supabase projects can be paused after a period of inactivity.

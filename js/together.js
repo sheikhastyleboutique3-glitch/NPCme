@@ -93,7 +93,7 @@
   }
   function challengePage(root) {
     return call("entries_with_image", {}).catch(function () { return []; }).then(function (ids) {
-    withPicture = {}; ids.forEach(function (id) { withPicture[id] = 1; });
+    withPicture = {}; (Array.isArray(ids) ? ids : []).forEach(function (id) { withPicture[id] = 1; });
     return load(root, "arena", {}, function (list) {
       if (!list.length) add(root, el("p", "card verdict", t("tg.noChallenge")));
       list.forEach(function (c, n) {
@@ -246,7 +246,7 @@
       function list(title, items, make) { var s = section(title + " (" + items.length + ")"); items.forEach(function (x) { add(s, make(x)); }); if (!items.length) add(s, el("p", "verdict", t("ad.none"))); add(box, s); }
       call("entries_with_image", {}).catch(function () { return []; }).then(function (ids) {
         if (!box.isConnected) return;
-        withPicture = {}; ids.forEach(function (id) { withPicture[id] = 1; });
+        withPicture = {}; (Array.isArray(ids) ? ids : []).forEach(function (id) { withPicture[id] = 1; });
         list(t("tg.entries"), q.entries, function (e) { return add(el("div", "entry"), add(el("div", "tag"), who(e.handle)), el("p", "", e.body), picture(e.id, e.body), row("entry", e.id)); });
       });
       list(t("tg.pictures"), q.images, function (i) { var d = el("div", "entry"), im = el("img", "projpic"); if (/^data:image\/jpeg;base64,/.test(i.data)) im.src = i.data; im.alt = i.title; return add(d, el("p", "", "#" + i.id + " " + i.title), im, row("image", i.id)); });

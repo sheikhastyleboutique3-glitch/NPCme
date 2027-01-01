@@ -47,6 +47,7 @@ Client secrets go into Supabase only, never into this repository.
 
 ## Community features (run once)
 Paste all of [`supabase/upgrade-1.sql`](../supabase/upgrade-1.sql) into the SQL Editor and press **Run**. This switches on the Living Crowd, Together Canvas, Weekly Challenge, Endless Story, member profiles, project crews and pictures.
+Then run [`supabase/upgrade-2.sql`](../supabase/upgrade-2.sql) the same way to allow pictures on challenge entries.
 Open a challenge from the Weekly Challenge page while signed in as admin.
 
 ## Telegram announcements

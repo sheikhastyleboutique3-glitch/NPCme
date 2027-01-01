@@ -7,7 +7,7 @@ await db.exec(`create role anon; create role authenticated; create schema auth;
   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('test.uid', true), '')::uuid $$;
   grant usage on schema auth, public to anon, authenticated; grant execute on function auth.uid() to anon, authenticated;
   alter default privileges in schema public grant all on tables to anon, authenticated;`);
-for (const f of ['setup.sql', 'upgrade-1.sql']) await db.exec(fs.readFileSync(new URL('../supabase/' + f, import.meta.url), 'utf8'));
+for (const f of ['setup.sql', 'upgrade-1.sql', 'upgrade-2.sql']) await db.exec(fs.readFileSync(new URL('../supabase/' + f, import.meta.url), 'utf8'));
 const A = '00000000-0000-0000-0000-00000000000a', B = '00000000-0000-0000-0000-00000000000b', M = '00000000-0000-0000-0000-0000000000ad';
 for (const id of [A, B, M]) await db.query('insert into auth.users values ($1,$2)', [id, id + '@x.test']);
 await db.query('insert into admins values ($1)', [M]);
@@ -105,6 +105,18 @@ await ok('picture public', null, `select project_extras(${pid})`, v => v.image.s
 await ok('replacing needs review', A, `select set_image(${pid},'${img}AA')`);
 await ok('hidden again', null, `select project_extras(${pid})`, v => v.image === null);
 
+await ok('new challenge for pictures', M, `select new_challenge('Mascots','draw one',7)`);
+const c2 = Number((await run(null, 'select arena()'))[0].arena[0].id);
+await no('visitor cannot enter with picture', null, `select enter_with_image(${c2},'my mascot','${img}')`, 'signin');
+await no('bad picture refused', B, `select enter_with_image(${c2},'my mascot','data:text/html;base64,AAAA')`);
+await ok('failed picture leaves no entry', M, 'select mod_queue()', v => v.entries.length === 0);
+await ok('enter with picture', B, `select enter_with_image(${c2},'my mascot','${img}')`);
+const e2 = (await run(M, 'select mod_queue()'))[0].mod_queue.entries[0].id;
+await ok('pending picture private', null, `select entry_image(${e2})`, v => v === null);
+await ok('author sees own', B, `select entry_image(${e2})`, v => v === img);
+await ok('admin sees it', M, 'select entries_with_image()', v => v.length === 1);
+await ok('approve with picture', M, `select moderate_extra('entry',${e2},true)`);
+await ok('picture now public', null, `select entry_image(${e2})`, v => v === img);
 await ok('meter', null, 'select together_stats()', v => v.members === 3 && v.projects === 1);
 await ok('crowd', null, 'select crowd()', v => v.length === 3);
 await ok('delete account', A, 'select delete_my_account()');

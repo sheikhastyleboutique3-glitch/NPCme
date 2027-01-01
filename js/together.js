@@ -75,15 +75,33 @@
   }
 
   /* ---------- Weekly Challenge ---------- */
+  var withPicture = {};
+  function picture(id, alt) {
+    var box = el("div");
+    if (withPicture[id]) call("entry_image", { e: id }).then(function (d) { if (d && /^data:image\/jpeg;base64,/.test(d)) { var im = el("img", "projpic"); im.src = d; im.alt = alt; add(box, im); } }).catch(function () {});
+    return box;
+  }
+  function entryForm(challenge) {
+    var i = field(t("tg.yourEntry"), 600, true), file = el("input"); file.type = "file"; file.accept = "image/*"; file.setAttribute("aria-label", t("tg.addPic"));
+    var f = form([i], t("tg.enter"), function () {
+      var chosen = file.files[0];
+      if (!chosen) return call("enter_challenge", { c: challenge, b: i.value.trim() });
+      return shrink(chosen).then(function (d) { return call("enter_with_image", { c: challenge, b: i.value.trim(), d: d }); });
+    });
+    f.insertBefore(add(el("label", "filepick"), el("span", "", t("tg.addPic")), file), f.lastChild);
+    return f;
+  }
   function challengePage(root) {
+    return call("entries_with_image", {}).catch(function () { return []; }).then(function (ids) {
+    withPicture = {}; ids.forEach(function (id) { withPicture[id] = 1; });
     return load(root, "arena", {}, function (list) {
       if (!list.length) add(root, el("p", "card verdict", t("tg.noChallenge")));
       list.forEach(function (c, n) {
         var s = section(c.title), best = !c.open && c.entries.filter(function (e) { return e.status === "approved"; })[0];
         add(s, el("p", "", c.brief), el("div", "tag", c.open ? t("tg.ends") + " " + new Date(c.ends).toLocaleString(NP.lang === "ar" ? "ar-QA" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : t("tg.closed")));
-        if (best) add(s, add(el("div", "winner"), NP.ib("b", "", t("tg.winner"), "trophy"), who(best.handle), el("p", "", best.body)));
+        if (best) add(s, add(el("div", "winner"), NP.ib("b", "", t("tg.winner"), "trophy"), who(best.handle), el("p", "", best.body), picture(best.id, best.body)));
         c.entries.forEach(function (e) {
-          var d = el("div", "entry"); add(d, add(el("div", "tag"), who(e.handle)), el("p", "", e.body));
+          var d = el("div", "entry"); add(d, add(el("div", "tag"), who(e.handle)), el("p", "", e.body), picture(e.id, e.body));
           if (e.status !== "approved") add(d, el("span", "pill active", t("nt." + e.status)));
           else {
             var row = el("div", "row"); add(row, el("span", "tag", e.votes + " " + t("tg.votes")));
@@ -92,7 +110,7 @@
           }
           add(s, d);
         });
-        if (c.open && !c.entries.some(function (e) { return e.mine; })) { var i = field(t("tg.yourEntry"), 600, true); add(s, form([i], t("tg.enter"), function () { return call("enter_challenge", { c: c.id, b: i.value.trim() }); })); }
+        if (c.open && !c.entries.some(function (e) { return e.mine; })) add(s, entryForm(c.id));
         if (n === 0 || c.open) add(root, s); else { var det = el("details", "card"); add(det, el("summary", "", c.title), s); add(root, det); }
       });
       DB.me().then(function (me) {
@@ -104,6 +122,7 @@
         var s = section(t("tg.newChallenge")), ti = field(t("pb.title_"), 90), br = field(t("tg.brief"), 500, true), dd = field(t("tg.days"), 2); dd.value = "7";
         add(root, add(s, form([ti, br, dd], t("tg.open"), function () { return call("new_challenge", { t: ti.value.trim(), b: br.value.trim(), days: parseInt(dd.value, 10) || 7 }); })));
       }).catch(say);
+    });
     });
   }
   function flagBtn(kind, id) { var b = el("button", "linkbtn", t("pb.report")); b.type = "button"; b.addEventListener("click", function () { act("flag", { k: kind, t: id }, function () { NP.toast(t("pb.reported")); }); }); return b; }
@@ -225,7 +244,11 @@
       if (!box.isConnected) return;
       function row(kind, id) { return add(el("div", "row"), btn(t("ad.approve"), "check", function () { act("moderate_extra", { k: kind, t: id, yes: true }, rerender); }, "pri"), btn(t("ad.hide"), "close", function () { act("moderate_extra", { k: kind, t: id, yes: false }, rerender); })); }
       function list(title, items, make) { var s = section(title + " (" + items.length + ")"); items.forEach(function (x) { add(s, make(x)); }); if (!items.length) add(s, el("p", "verdict", t("ad.none"))); add(box, s); }
-      list(t("tg.entries"), q.entries, function (e) { return add(el("div", "entry"), add(el("div", "tag"), who(e.handle)), el("p", "", e.body), row("entry", e.id)); });
+      call("entries_with_image", {}).catch(function () { return []; }).then(function (ids) {
+        if (!box.isConnected) return;
+        withPicture = {}; ids.forEach(function (id) { withPicture[id] = 1; });
+        list(t("tg.entries"), q.entries, function (e) { return add(el("div", "entry"), add(el("div", "tag"), who(e.handle)), el("p", "", e.body), picture(e.id, e.body), row("entry", e.id)); });
+      });
       list(t("tg.pictures"), q.images, function (i) { var d = el("div", "entry"), im = el("img", "projpic"); if (/^data:image\/jpeg;base64,/.test(i.data)) im.src = i.data; im.alt = i.title; return add(d, el("p", "", "#" + i.id + " " + i.title), im, row("image", i.id)); });
       list(t("tg.flagged"), q.flags, function (f) { return add(el("div", "entry"), el("div", "tag", f.kind + " #" + f.id), el("p", "", f.body), row(f.kind, f.id)); });
       var w = section(t("tg.wipe")), i = field("handle", 24);

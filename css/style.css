@@ -889,3 +889,4 @@ button{font-family:var(--font-b)}
 .projpic{display:block;max-width:100%;max-height:420px;border-radius:12px;margin:8px 0}.extras{display:grid;gap:16px}.extras:empty{display:none}
 .cvwrap{overflow:auto;direction:ltr;border-radius:12px}
 @media(max-width:820px){.cvwrap .tcanvas{width:220%;max-width:none}}
+.filepick{display:grid;gap:6px;width:100%;font-size:14px;color:var(--mut)}

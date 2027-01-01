@@ -181,7 +181,8 @@
       signIn: function (email) { return q(function (c) { return c.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname.replace(/[^/]*$/, "account.html") } }); }); },
       providers: function () {
         return fetch(URL_ + "/auth/v1/settings", { headers: { apikey: KEY } }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (s) {
-          var e = s.external || {}; return ["google", "x"].filter(function (p) { return e[p] === true; });
+          var e = s.external || {}; // Supabase does not report the "x" provider here, so X is switched on with SIGNIN_X in config.js
+          return ["google", "x"].filter(function (p) { return e[p] === true || (p === "x" && C.SIGNIN_X === true); });
         }).catch(function () { return []; });
       },
       signInWith: function (provider) {

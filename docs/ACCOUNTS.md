@@ -38,6 +38,13 @@ The **Admin** button now appears in My Panel.
 - Free Supabase projects can be paused after a period of inactivity.
 - Test with two different email addresses: post, approve, follow, comment.
 
+## Sign in with Google or X (no emails needed)
+Callback URL for both: `https://<project-ref>.supabase.co/auth/v1/callback`
+- **Google:** [Supabase guide](https://supabase.com/docs/guides/auth/social-login/auth-google). The button appears by itself once the provider is enabled. Publish the app under *Audience*, or only test users can sign in.
+- **X:** [Supabase guide](https://supabase.com/docs/guides/auth/social-login/auth-twitter), provider **X / Twitter (OAuth 2.0)**. Then set `SIGNIN_X: true` in `js/config.js`.
+
+Client secrets go into Supabase only, never into this repository.
+
 ## What is public
 Handle, bio, skills, approved projects and their updates, comments, milestones and help offers, approved wall posts and best scores.
 Private: email, cloud save, who you follow, notifications.

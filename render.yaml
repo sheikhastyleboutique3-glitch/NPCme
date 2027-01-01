@@ -97,5 +97,8 @@ services:
         source: /arena
         destination: /arena.html
       - type: redirect
+        source: /world
+        destination: /world.html
+      - type: redirect
         source: /apps
         destination: /apps.html

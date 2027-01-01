@@ -98,6 +98,9 @@ Everyone is welcome. You do not need to know how to code. Contributions are **vo
 ## People, badges and friends
 Members pick up to six talent badges (designer, developer, music maker and more), find each other by talent, add friends and chat one to one.
 
+## Wake City (3D)
+A third-person 3D adventure in the browser: five missions, Agents, jump pads and rooftops, a boss, upgrades between missions and three stars per mission. Signed-in members can also enter the **Open City**: see each other, chat, emote, join a voice room, discover 12 places and take 6 lessons. Play it at [world.html](https://npcme.onrender.com/world.html).
+
 ## Duo Arena and stars
 Duel a friend online or team up against the Agent, collect a free daily card and powers, gift or swap them, and earn up to five stars from what you do. Items are free and have no money value.
 

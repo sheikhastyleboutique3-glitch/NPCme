@@ -96,10 +96,14 @@
         if (n === 0 || c.open) add(root, s); else { var det = el("details", "card"); add(det, el("summary", "", c.title), s); add(root, det); }
       });
       DB.me().then(function (me) {
-        if (!me || !me.admin || !root.isConnected) return;
+        if (!root.isConnected) return;
+        if (!me || !me.admin) { /* say why there is no "new challenge" form */
+          add(root, add(el("p", "note", me ? t("tg.signedAs") + " @" + me.handle + ". " + t("tg.adminOnly") : t("tg.notSigned") + " "), link(t("nav.panel"), "account.html", "who")));
+          return;
+        }
         var s = section(t("tg.newChallenge")), ti = field(t("pb.title_"), 90), br = field(t("tg.brief"), 500, true), dd = field(t("tg.days"), 2); dd.value = "7";
         add(root, add(s, form([ti, br, dd], t("tg.open"), function () { return call("new_challenge", { t: ti.value.trim(), b: br.value.trim(), days: parseInt(dd.value, 10) || 7 }); })));
-      }).catch(function () {});
+      }).catch(say);
     });
   }
   function flagBtn(kind, id) { var b = el("button", "linkbtn", t("pb.report")); b.type = "button"; b.addEventListener("click", function () { act("flag", { k: kind, t: id }, function () { NP.toast(t("pb.reported")); }); }); return b; }

@@ -40,5 +40,5 @@ window.NPCME_CONFIG = {
   // Accounts. Leave empty for preview mode. Both values are public by design (see docs/ACCOUNTS.md).
   // NEVER put the "service_role" / secret key here.
   SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_ANON_KEY: "sb_publishable_pvNVmA2r-d7jQbA6NogG9Q_YkOd1gbg"
 };

@@ -208,7 +208,7 @@
       var bb = NP.ib("button", "btn", t("pl.duel"), "swords"); bb.addEventListener("click", function () { closeModal(); showPlay("duel"); }); row.appendChild(bb);
       if (c.game || c.addon || c.lab) { var pb = NP.ib("button", "btn", t("cd.use"), "bolt"); pb.addEventListener("click", function () { closeModal(); if (c.lab && !c.game) location.href = "secrets.html#lab"; else showPlay(c.game || c.addon); }); row.appendChild(pb); }
       var db = NP.ib("button", "btn", t("cd.dl"), "download"); db.addEventListener("click", function () { exportPng(c, tier); }); row.appendChild(db);
-      var sh = NP.ib("a", "btn", t("ap.share"), "x"); sh.target = "_blank"; sh.rel = "noopener noreferrer";
+      var sh = NP.ib("a", "btn", t("ap.share"), "share"); sh.target = "_blank"; sh.rel = "noopener noreferrer";
       sh.href = NP.shareX("My NPCme card: " + c.name.en + " · " + CAT.rarity[c.rarity].en + " · Tier " + tier + " · AWR " + st.hp + ". Wake up and collect yours."); row.appendChild(sh);
       info.appendChild(row);
     }

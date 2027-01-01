@@ -55,6 +55,7 @@
     row.appendChild(ext(NP.ib("a", "btn", t("cm.suggest"), "pen"), url));
     var d = donation(p.n);
     if (d) { var b = ext(NP.ib("a", "btn donate", t("cm.donate") + " · " + new URL(d).hostname.replace(/^www\./, ""), "heart"), d); b.addEventListener("click", function (e) { if (!confirm(t("cm.leave"))) e.preventDefault(); }); row.appendChild(b); }
+    row.appendChild(NP.shareBtn(p.title + " · NPCme", url));
     a.appendChild(row); return a;
   }
   function render() {

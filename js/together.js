@@ -69,7 +69,8 @@
         });
       });
       var save = btn(t("tg.savePic"), "download", function () { NP.download(cv, "npcme-together.png"); });
-      add(root, el("p", "", t("tg.canvasHelp")), add(el("div", "cvwrap"), cv), status, pal, info, add(el("div", "row"), btn(t("tg.place"), "pen", place, "pri"), replay, save, btn(t("tg.refresh"), "loop", refresh)));
+      var shareIt = btn(t("sh.share"), "share", function () { NP.share({ text: t("tg.canvasS"), url: NP.abs("canvas.html"), canvas: cv, name: "npcme-together.png" }); });
+      add(root, el("p", "", t("tg.canvasHelp")), add(el("div", "cvwrap"), cv), status, pal, info, add(el("div", "row"), btn(t("tg.place"), "pen", place, "pri"), replay, save, shareIt, btn(t("tg.refresh"), "loop", refresh)));
       paint(); note();
     });
   }
@@ -98,7 +99,7 @@
       if (!list.length) add(root, el("p", "card verdict", t("tg.noChallenge")));
       list.forEach(function (c, n) {
         var s = section(c.title), best = !c.open && c.entries.filter(function (e) { return e.status === "approved"; })[0];
-        add(s, el("p", "", c.brief), el("div", "tag", c.open ? t("tg.ends") + " " + new Date(c.ends).toLocaleString(NP.lang === "ar" ? "ar-QA" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : t("tg.closed")));
+        add(s, el("p", "", c.brief), add(el("div", "row"), NP.shareBtn(c.title + " · NPCme " + t("tg.chT"), "challenge.html")), el("div", "tag", c.open ? t("tg.ends") + " " + new Date(c.ends).toLocaleString(NP.lang === "ar" ? "ar-QA" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : t("tg.closed")));
         if (best) add(s, add(el("div", "winner"), NP.ib("b", "", t("tg.winner"), "trophy"), who(best.handle), el("p", "", best.body), picture(best.id, best.body)));
         c.entries.forEach(function (e) {
           var d = el("div", "entry"); add(d, add(el("div", "tag"), who(e.handle)), el("p", "", e.body), picture(e.id, e.body));
@@ -106,7 +107,7 @@
           else {
             var row = el("div", "row"); add(row, el("span", "tag", e.votes + " " + t("tg.votes")));
             if (c.open && !e.mine) add(row, btn(c.my_vote === e.id ? t("tg.voted") : t("tg.vote"), "vote", function () { act("vote_entry", { e: e.id }, refresh); }, c.my_vote === e.id ? "pri" : ""));
-            if (!e.mine) add(row, flagBtn("entry", e.id)); add(d, row);
+            add(row, NP.shareBtn("@" + e.handle + " · " + c.title + ": " + e.body.slice(0, 160), "challenge.html", "linkbtn")); if (!e.mine) add(row, flagBtn("entry", e.id)); add(d, row);
           }
           add(s, d);
         });
@@ -133,12 +134,13 @@
       var s = section(t("tg.theStory")), text = el("div", "storytext");
       add(text, el("p", "", t("tg.opening")));
       d.story.forEach(function (l) { var p = el("p", "", l.body + " "); add(p, who(l.handle)); add(text, p); });
-      add(root, add(s, text));
+      add(root, add(s, text, NP.shareBtn(t("tg.stT") + ": " + (d.story.length ? d.story[d.story.length - 1].body : t("tg.opening")), "story.html")));
       var today = section(t("tg.nextLine"));
       add(today, el("p", "note", t("tg.storyHow")));
       d.today.forEach(function (l) {
         var row = el("div", "row"); add(row, el("span", "tag", l.votes + " " + t("tg.votes")), who(l.handle));
         if (!l.mine) add(row, btn(d.my_vote === l.id ? t("tg.voted") : t("tg.vote"), "vote", function () { act("vote_line", { l: l.id }, refresh); }, d.my_vote === l.id ? "pri" : ""), flagBtn("line", l.id));
+        add(row, NP.shareBtn(l.body, "story.html", "linkbtn"));
         add(today, add(el("div", "entry"), el("p", "", l.body), row));
       });
       if (!d.today.some(function (l) { return l.mine; })) { var i = field(t("tg.yourLine"), 200); add(today, form([i], t("pb.post"), function () { return call("add_line", { b: i.value.trim() }); })); }
@@ -154,7 +156,7 @@
       if (!p) { add(root, el("p", "card verdict", t("er.notfound"))); return; }
       var head = el("div", "card phero"), face = el("div", "face s2"); if (window.npcmeMascot) face.innerHTML = window.npcmeMascot(true, "pf", p.wins > 0);
       var info = add(el("div"), el("h2", "", "@" + p.handle), p.bio ? el("p", "", p.bio) : null, p.skills ? el("p", "proj-help", p.skills) : null,
-        add(el("div", "row"), btn(t("tg.share"), "share", function () { var url = location.href; if (navigator.share) navigator.share({ title: "@" + p.handle + " · NPCme", url: url }).catch(function () {}); else navigator.clipboard.writeText(url).then(function () { NP.toast(t("tg.copied")); }, function () { NP.toast(url); }); })));
+        add(el("div", "row"), NP.shareBtn("@" + p.handle + " · NPCme", "profile.html#" + p.handle)));
       add(root, add(head, face, info));
       var stats = el("div", "stats");
       [["pn.s.mine", p.projects.length], ["pn.s.fans", p.followers], ["tg.helped", p.helped], ["tg.pixels", p.pixels], ["tg.lines", p.lines], ["tg.wins", p.wins]].forEach(function (x) { add(stats, add(el("div", "card stat"), el("b", "", String(x[1])), el("span", "", t(x[0])))); });
@@ -182,7 +184,7 @@
         else { a.href = "account.html"; a.title = t("tg.wakeOne"); a.setAttribute("aria-label", t("tg.wakeOne")); a.tabIndex = i === names.length ? 0 : -1; }
         add(grid, a);
       }
-      add(box, meter, grid, add(el("div", "row"), link(t("tg.wakeOne"), "account.html", "btn pri"), link(t("nav.canvas"), "canvas.html", "btn"), link(t("nav.challenge"), "challenge.html", "btn"), link(t("nav.story"), "story.html", "btn")));
+      add(box, meter, grid, add(el("div", "row"), link(t("tg.wakeOne"), "account.html", "btn pri"), link(t("nav.canvas"), "canvas.html", "btn"), link(t("nav.challenge"), "challenge.html", "btn"), link(t("nav.story"), "story.html", "btn"), NP.shareBtn(t("tg.crowdS"), "index.html#crowd")));
     }).catch(function () { sec.hidden = true; });
   }
 

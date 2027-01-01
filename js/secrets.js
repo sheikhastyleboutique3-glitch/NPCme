@@ -32,6 +32,7 @@
       var links = el("div", "row");
       c.sources.forEach(function (s) { links.appendChild(ext(NP.ib("a", "btn", s[0], "doc"), s[1])); });
       if (c.video) links.appendChild(ext(NP.ib("a", "btn", t("sc.video"), "youtube"), "https://www.youtube.com/results?search_query=" + encodeURIComponent(c.video)));
+      links.appendChild(NP.shareBtn(NP.pick(c.title) + " · " + t("sc.f." + c.type), "secrets.html"));
       a.appendChild(links);
       g.appendChild(a);
     });
@@ -47,6 +48,7 @@
       var row = el("div", "row");
       row.appendChild(ext(NP.ib("a", "btn", r.src[0], "doc"), r.src[1]));
       row.appendChild(ext(NP.ib("a", "btn", t("sc.video"), "youtube"), "https://www.youtube.com/results?search_query=" + encodeURIComponent(r.video)));
+      row.appendChild(NP.shareBtn(NP.pick(r.title), "secrets.html"));
       a.appendChild(row); g.appendChild(a);
     });
   }

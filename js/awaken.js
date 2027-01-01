@@ -72,7 +72,7 @@
       var row3 = el("div", "row center");
       var cp = NP.ib("button", "btn pri", t("dg.share"), "copy");
       cp.addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { NP.toast(t("dg.copied"), "check"); }, function () {}); });
-      var x = NP.ib("a", "btn", t("dg.shareX"), "x"); x.target = "_blank"; x.rel = "noopener noreferrer"; x.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(text);
+      var x = NP.ib("a", "btn", t("dg.shareX"), "share"); x.target = "_blank"; x.rel = "noopener noreferrer"; x.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(text);
       row3.appendChild(cp); row3.appendChild(x); box.appendChild(row3);
       var h = Math.ceil((Date.parse(today()) + 86400000 - Date.now()) / 3600000);
       box.appendChild(el("p", "tag center", t("dg.next") + " " + Math.max(1, h) + "h"));
@@ -130,7 +130,7 @@
     body.appendChild(el("div", "tag", t("st.you")));
     var h = el("h3", "st-type", v[0]); h.style.color = ty.c; body.appendChild(h);
     body.appendChild(el("p", "", v[1]));
-    if (withShare) { var a = NP.ib("a", "btn", t("st.share"), "x"); a.target = "_blank"; a.rel = "noopener noreferrer"; a.href = NP.shareX("I woke up as " + ty.en[0] + " in the $NPCme Journey. What are you?"); body.appendChild(a); }
+    if (withShare) { var a = NP.ib("a", "btn", t("st.share"), "share"); a.target = "_blank"; a.rel = "noopener noreferrer"; a.href = NP.shareX("I woke up as " + ty.en[0] + " in the $NPCme Journey. What are you?"); body.appendChild(a); }
   }
 
   /* ================= Spot the Script ================= */
@@ -213,6 +213,7 @@
   $("#ppName").value = String(LS.get("npcme_name", ""));
   $("#ppName").addEventListener("input", function () { LS.set("npcme_name", this.value.slice(0, 24)); drawPass(); });
   $("#ppDl").addEventListener("click", function () { NP.download($("#ppCv"), "npcme-passport.png"); });
+  $("#ppPic").addEventListener("click", function () { NP.share({ text: "My $NPCme Passport", url: NP.abs("awaken.html"), canvas: $("#ppCv"), name: "npcme-passport.png" }); });
 
   NP.onLang(function () { renderDaily(); renderStory(); renderScript(); renderQuests(); renderPass(); });
   NP.init();

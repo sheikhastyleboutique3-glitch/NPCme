@@ -35,7 +35,7 @@
       box.appendChild(el("p", "verdict", qScore + " / " + (Q.length * 3)));
       var row = el("div", "row");
       var again = NP.ib("button", "btn", t("ap.again"), "loop"); again.addEventListener("click", quizStart); row.appendChild(again);
-      var sh = NP.ib("a", "btn pri", t("ap.share"), "x"); sh.target = "_blank"; sh.rel = "noopener noreferrer";
+      var sh = NP.ib("a", "btn pri", t("ap.share"), "share"); sh.target = "_blank"; sh.rel = "noopener noreferrer";
       sh.href = NP.shareX("My $NPCme awareness: " + (NP.t("lvl" + lvl)) + " (" + qScore + "/" + (Q.length * 3) + "). Take the quiz."); row.appendChild(sh);
       box.appendChild(row);
       var gx = NP.cards.onEvent("quiz"); if (gx) box.appendChild(el("p", "tag", "+" + gx + " XP · " + NP.pick(NP.cards.cat(NP.cards.state().eq).name)));
@@ -123,6 +123,7 @@
   [1, 2, 3].forEach(function (i) { $("#tpl" + i).addEventListener("click", function () { setTpl(i); }); });
   $("#memeTop").addEventListener("input", drawMeme); $("#memeBot").addEventListener("input", drawMeme);
   $("#memeDl").addEventListener("click", function () { NP.download(mc, "npcme-meme.png"); });
+  $("#memeShare").addEventListener("click", function () { NP.share({ text: "NPC meme", url: NP.abs("apps.html"), canvas: mc, name: "npcme-meme.png" }); });
   $("#memeTop").value = "everyone: follows the script"; $("#memeBot").value = "me: notices the script";
 
   /* ================= hub + tabs ================= */

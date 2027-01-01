@@ -87,6 +87,7 @@
     img.src = url;
   });
   $("#pfpDl").addEventListener("click", function () { download(pfp, "npcme-pfp.png"); });
+  $("#pfpShare").addEventListener("click", function () { NP.share({ text: "My $NPCme profile picture", url: NP.abs("apps.html"), canvas: pfp, name: "npcme-pfp.png" }); });
 
   setMode("awake");
 })();

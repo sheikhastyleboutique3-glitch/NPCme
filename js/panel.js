@@ -33,7 +33,7 @@
     if (p.need) add(a, el("p", "proj-help", t("cm.needs") + ": " + p.need.slice(0, 160)));
     if (p.total) add(a, bar(p.done, p.total));
     add(a, el("div", "tag", p.followers + " " + t("pb.followers") + " · " + p.done + "/" + p.total + " " + t("pb.miles")));
-    return add(a, add(el("div", "row"), link(t("pb.helpers") + " · " + p.offers, "projects.html#p=" + p.id, "team", "pri"), p.mine ? null : followBtn(p)));
+    return add(a, add(el("div", "row"), link(t("pb.helpers") + " · " + p.offers, "projects.html#p=" + p.id, "team", "pri"), p.mine ? null : followBtn(p), p.status === "approved" ? NP.shareBtn(p.title + " · NPCme", "projects.html#p=" + p.id) : null));
   }
   function grid(list, emptyKey) { var g = el("div", "grid3"); list.forEach(function (p) { add(g, card(p)); }); if (!list.length) add(g, add(el("div", "card empty"), el("p", "verdict", t(emptyKey)))); return g; }
 
@@ -96,7 +96,7 @@
     add(info, el("div", "tag", t("cm.c." + p.cat) + " · #" + p.id + " · @" + p.handle + " · " + t("st." + stage(p))), el("h2", "", p.title), el("p", "proj-what", p.summary));
     if (p.need) add(info, el("p", "proj-help", t("cm.needs") + ": " + p.need));
     if (p.status !== "approved") add(info, el("span", "pill active", t("nt." + p.status)));
-    var row = el("div", "row"); add(row, p.mine ? null : followBtn(p), el("span", "tag", p.followers + " " + t("pb.followers")), p.mine || !me ? null : reportBtn("projects", p.id));
+    var row = el("div", "row"); add(row, p.mine ? null : followBtn(p), p.status === "approved" ? NP.shareBtn(p.title + " · NPCme", "projects.html#p=" + p.id) : null, el("span", "tag", p.followers + " " + t("pb.followers")), p.mine || !me ? null : reportBtn("projects", p.id));
     var url = p.donate_url;
     if (url && /^https:\/\//.test(url)) { var host = new URL(url).hostname.replace(/^www\./, ""), a = link(t("pb.donate") + " " + host, url, "heart", "donate"); a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; a.addEventListener("click", function (e) { if (!confirm(t("pb.leave"))) e.preventDefault(); }); add(row, a); }
     add(root, add(head, face(p), add(info, row)));

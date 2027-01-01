@@ -83,6 +83,49 @@
   };
   NP.shareX = function (msg) { return "https://x.com/intent/tweet?text=" + encodeURIComponent(msg) + "&url=" + encodeURIComponent(location.href.split("#")[0]); };
 
+  /* ----- share sheet: one menu for everything that can be shared ----- */
+  var phone = /android|iphone|ipad|ipod|iemobile|blackberry|opera mini|webos/i.test(navigator.userAgent), sheet = null;
+  NP.abs = function (u) { return new URL(u || "", location.origin + location.pathname).href; };
+  NP.pageUrl = function () { return location.origin + location.pathname + (/^#[\w=.-]{1,40}$/.test(location.hash) ? location.hash : ""); }; /* never carries ?code= and friends */
+  NP.shareTargets = function (text, url) {
+    var u = encodeURIComponent(url), m = text.indexOf(url) === -1 ? text + "\n" + url : text, e = encodeURIComponent(m), tx = encodeURIComponent(text.replace(url, "").trim());
+    return [["whatsapp", "WhatsApp", (phone ? "whatsapp://send?text=" : "https://wa.me/?text=") + e, !phone],
+      ["telegram", "Telegram", "https://t.me/share/url?url=" + u + "&text=" + tx, true],
+      ["x", "X", "https://x.com/intent/tweet?text=" + tx + "&url=" + u, true],
+      ["share", "Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u, true]];
+  };
+  NP.share = function (o) {
+    var url = o.url || NP.pageUrl(), text = String(o.text || document.title).slice(0, 280);
+    if (!sheet) { sheet = document.createElement("dialog"); sheet.className = "sharesheet"; document.body.appendChild(sheet); sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); }); }
+    var box = sheet; box.textContent = "";
+    function node(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) { e.textContent = txt; e.setAttribute("dir", "auto"); } return e; }
+    box.appendChild(node("h3", "", NP.t("sh.title"))); box.appendChild(node("p", "tag", text));
+    var grid = node("div", "shgrid"); box.appendChild(grid);
+    NP.shareTargets(text, url).forEach(function (s) {
+      var a = NP.ib("a", "btn", s[1], s[0]); a.href = s[2]; if (s[3]) { a.target = "_blank"; a.rel = "noopener noreferrer"; } a.setAttribute("data-share", "1"); grid.appendChild(a);
+    });
+    var cp = NP.ib("button", "btn", NP.t("sh.copy"), "copy");
+    cp.addEventListener("click", function () { var full = text.indexOf(url) === -1 ? text + "\n" + url : text; (navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject()).then(function () { NP.toast(NP.t("sh.copied"), "check"); box.close(); }, function () { NP.toast(url); }); });
+    grid.appendChild(cp);
+    if (navigator.share) { var more = NP.ib("button", "btn", NP.t("sh.more"), "share"); more.addEventListener("click", function () { navigator.share({ title: "NPCme", text: text.replace(url, "").trim(), url: url }).catch(function () {}); }); grid.appendChild(more); }
+    if (phone) { var w = node("a", "small", NP.t("sh.waWeb")); w.href = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + url); w.target = "_blank"; w.rel = "noopener noreferrer"; w.setAttribute("data-share", "1"); box.appendChild(w); }
+    if (o.canvas && navigator.canShare) o.canvas.toBlob(function (b) {  /* prepared now so the tap can share it at once */
+      if (!b) return; var file = new File([b], o.name || "npcme.png", { type: "image/png" }); if (!navigator.canShare({ files: [file] })) return;
+      var pic = NP.ib("button", "btn pri", NP.t("sh.picture"), "share"); pic.addEventListener("click", function () { navigator.share({ files: [file], text: text + "\n" + url }).catch(function () {}); }); grid.insertBefore(pic, grid.firstChild);
+    }, "image/png");
+    var close = NP.ib("button", "btn", NP.t("sh.close"), "close"); close.addEventListener("click", function () { box.close(); }); box.appendChild(close);
+    if (box.showModal) { if (!box.open) box.showModal(); } else box.setAttribute("open", "");
+  };
+  NP.shareBtn = function (text, url, cls) {
+    var b = NP.ib("button", cls || "btn", NP.t("sh.share"), "share");
+    b.addEventListener("click", function () { NP.share({ text: text, url: url ? NP.abs(url) : "" }); }); return b;
+  };
+  /* every older "share on X" link opens the same menu instead */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="https://x.com/intent/tweet"]'); if (!a || a.getAttribute("data-share")) return;
+    e.preventDefault(); var q = new URL(a.href).searchParams; NP.share({ text: q.get("text") || "", url: q.get("url") || "" });
+  }, true);
+
   /* ----- awareness (shared across pages) ----- */
   var found = NP.LS.get("npcme_found", []); if (!Array.isArray(found)) found = [];
   NP.found = function () { return found; };
@@ -251,6 +294,11 @@
       '<div><h4 data-i18n="ft.legal"></h4><p class="small" data-i18n="risk"></p><p class="small" data-i18n="ft.privacy"></p></div></div>' +
       '<div class="row center"><button class="btn" id="installBtn" type="button" data-icon="download" data-i18n="ft.install" hidden>Install app</button></div><div class="copy" data-i18n="ft.copy"></div></div>';
     document.body.appendChild(f);
+    var page = document.body.getAttribute("data-page");
+    if (page !== "account" && page !== "admin" && !/(account|admin|404)\.html$/.test(location.pathname)) {
+      var fab = document.createElement("button"); fab.type = "button"; fab.id = "shareFab"; fab.innerHTML = NP.icon("share"); fab.setAttribute("aria-label", "Share this page");
+      fab.addEventListener("click", function () { NP.share({ text: document.title }); }); document.body.appendChild(fab);
+    }
     NP.setLink($("#fX"), C.X_URL); NP.setLink($("#fTg"), C.TELEGRAM_URL); NP.setLink($("#fGh"), C.GITHUB_URL); NP.setLink($("#fFa"), C.FATHER_X);
   }
 

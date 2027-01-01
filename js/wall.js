@@ -56,7 +56,7 @@
     var count = (p.votes || 0) + (votes[p.id] ? 1 : 0);
     vb.innerHTML = NP.icon("vote"); vb.appendChild(document.createTextNode(t("wall.vote") + " · " + count));
     vb.addEventListener("click", function () { if (votes[p.id]) delete votes[p.id]; else votes[p.id] = 1; LS.set("npcme_votes", votes); renderWall(); });
-    ft.appendChild(sp); ft.appendChild(vb);
+    ft.appendChild(sp); if (!p.sample) ft.appendChild(NP.shareBtn(p.handle + ": " + p.text, "join.html#wall", "linkbtn")); ft.appendChild(vb);
     body.appendChild(tg); body.appendChild(tx); body.appendChild(ft);
     art.appendChild(sw); art.appendChild(body); return art;
   }

@@ -16,6 +16,7 @@
     "tg.entries": ["Challenge entries waiting", "مشاركات التحدي بالانتظار"], "tg.pictures": ["Pictures waiting", "صور بالانتظار"], "tg.flagged": ["Reported entries and lines", "مشاركات وسطور مبلّغ عنها"], "tg.wipe": ["Remove all pixels by a member (handle)", "أزل كل نقاط عضو (المعرّف)"],
     "tg.signedAs": ["Signed in as", "أنت مسجّل باسم"], "tg.adminOnly": ["Only the admin account can open a new challenge.", "حساب المشرف وحده يفتح تحديًا جديدًا."], "tg.notSigned": ["You are not signed in on this browser. The admin signs in to open a challenge.", "لم تسجّل الدخول في هذا المتصفح. يسجّل المشرف الدخول لفتح تحدٍّ."],
     "tg.addPic": ["Add a picture (optional, reviewed before others see it)", "أضف صورة (اختياري، تُراجع قبل أن يراها الآخرون)"],
+    "sh.title": ["Share", "مشاركة"], "sh.share": ["Share", "شارك"], "sh.copy": ["Copy link", "انسخ الرابط"], "sh.copied": ["Copied.", "تم النسخ."], "sh.more": ["More apps", "تطبيقات أخرى"], "sh.picture": ["Share picture", "شارك الصورة"], "sh.close": ["Close", "إغلاق"], "sh.waWeb": ["WhatsApp did not open? Use WhatsApp web", "لم يفتح واتساب؟ استخدم نسخة الويب"],
     "nav.panel": ["My Panel", "لوحتي"], "nav.board": ["Project Board", "لوحة المشاريع"], "nav.admin": ["Admin", "الإدارة"],
     "pn.preview": ["Preview mode: accounts are not switched on yet. Everything you do here stays in this browser and nobody else sees it.", "وضع المعاينة: الحسابات لم تُفعّل بعد. كل ما تفعله هنا يبقى في هذا المتصفح ولا يراه أحد."],
     "pn.publicBoard": ["Open the public board on GitHub", "افتح اللوحة العلنية على GitHub"],

@@ -758,7 +758,7 @@
     var row = el("div", "row center"); r.appendChild(row);
     var again = NP.ib("button", "btn pri", t("cl.rematch"), "swords"); again.addEventListener("click", function () { start(P.def, E.def, arena, E.lvl); }); row.appendChild(again);
     var back = NP.ib("button", "btn", t("cl.select"), "user"); back.addEventListener("click", showSelect); row.appendChild(back);
-    var sh = NP.ib("a", "btn", t("ap.share"), "x"); sh.target = "_blank"; sh.rel = "noopener noreferrer"; sh.href = NP.shareX((won ? "I won" : "I fought") + " an NPC Power Clash as " + P.def.name.en + " vs " + E.def.name.en + ". Wake up."); row.appendChild(sh);
+    var sh = NP.ib("a", "btn", t("ap.share"), "share"); sh.target = "_blank"; sh.rel = "noopener noreferrer"; sh.href = NP.shareX((won ? "I won" : "I fought") + " an NPC Power Clash as " + P.def.name.en + " vs " + E.def.name.en + ". Wake up."); row.appendChild(sh);
     renderSelect();
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }

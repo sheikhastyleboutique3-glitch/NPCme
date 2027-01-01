@@ -179,7 +179,7 @@
       add(root, tabs);
       if (tab === "home") {
         var start = el("div", "extras"); add(root, start); firstSteps(start);
-        add(root, add(el("div", "row"), link(t("nav.chat"), "chat.html", "team", "pri"), link(t("nav.canvas"), "canvas.html", "palette"), link(t("nav.challenge"), "challenge.html", "trophy"), link(t("nav.story"), "story.html", "scroll")));
+        add(root, add(el("div", "row"), link(t("nav.chat"), "chat.html", "team", "pri"), link(t("nav.people"), "people.html", "user"), link(t("nav.canvas"), "canvas.html", "palette"), link(t("nav.challenge"), "challenge.html", "trophy"), link(t("nav.story"), "story.html", "scroll")));
         add(root, add(el("div", "stats"), stat(mine.length, t("pn.s.mine")), stat(following.length, t("pn.s.follow")), stat(fans, t("pn.s.fans")), stat(unread, t("pn.s.new"))));
         var owned = 0; try { owned = Object.keys(NP.cards.state().own).length; } catch (e) {}
         var got = { spark: mine.length > 0, watch: following.length >= 3, crowd: fans >= 5, build: mine.some(function (p) { return p.done > 0; }), cards: owned >= 5 };
@@ -193,7 +193,7 @@
         add(root, feed.length ? fx : null, grid(following, "pn.noFollow"));
       } else if (tab === "notes") {
         var nx = section(t("pn.t.notes"));
-        notes.forEach(function (n) { var a = el("a", "note-row" + (n.read ? "" : " new")); a.href = "projects.html#p=" + n.project_id; add(nx, add(a, el("b", "", t("nt." + n.kind)), el("span", "", n.title || ""), el("small", "", when(n.created_at)))); });
+        notes.forEach(function (n) { var a = el("a", "note-row" + (n.read ? "" : " new")); a.href = n.project_id ? "projects.html#p=" + n.project_id : "people.html"; add(nx, add(a, el("b", "", t("nt." + n.kind)), el("span", "", n.title || ""), el("small", "", when(n.created_at)))); });
         if (!notes.length) add(nx, el("p", "verdict", t("pn.noNotes")));
         add(root, add(nx, unread ? btn(t("pn.markRead"), "check", function () { run(DB.readNotes()); }) : null));
       } else if (tab === "games") renderGames(top);
@@ -240,6 +240,7 @@
     var f = el("form", "card formgrid"), h = input("handle", 24, me.handle), b = input(t("pn.bio"), 300, me.bio, true), s = input(t("pn.skills"), 200, me.skills), go = NP.ib("button", "btn pri", t("pn.save"), "check"); go.type = "submit";
     [h, b, s].forEach(function (x) { x.classList.add("full"); }); add(f, h, b, s, add(el("div", "full"), go));
     f.addEventListener("submit", function (e) { e.preventDefault(); run(DB.saveProfile({ handle: h.value.trim(), bio: b.value.trim(), skills: s.value.trim() }), function () { NP.toast(t("pn.saved")); }); });
+    var badges = el("div", "extras"); add(root, badges); if (window.NPX && window.NPX.badgePicker) window.NPX.badgePicker(badges, me.handle);
     add(root, f, add(el("div", "row"),
       btn(t("pn.export"), "download", function () { DB.exportData().then(function (d) { var a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" })); a.download = "npcme-my-data.json"; document.body.appendChild(a); a.click(); a.remove(); }).catch(say); }),
       btn(t("pn.delete"), "close", function () { if (prompt(t("pn.deleteSure")) === "DELETE") run(DB.deleteAccount()); }, "danger")));

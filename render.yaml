@@ -91,5 +91,8 @@ services:
         source: /chat
         destination: /chat.html
       - type: redirect
+        source: /people
+        destination: /people.html
+      - type: redirect
         source: /apps
         destination: /apps.html

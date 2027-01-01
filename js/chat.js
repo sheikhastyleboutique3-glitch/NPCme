@@ -63,7 +63,7 @@
         side.textContent = "";
         d.mine.forEach(function (r) {
           var a = el("a", "chroom" + (r.id === room ? " on" : "")); a.href = "#r=" + r.id;
-          add(a, NP.ib("span", "", r.name, r.kind === "lobby" ? "globe" : r.kind === "project" ? "bolt" : "team"), r.unread && r.id !== room ? el("b", "unread", String(r.unread)) : null);
+          add(a, NP.ib("span", "", r.name, r.kind === "lobby" ? "globe" : r.kind === "project" ? "bolt" : r.kind === "direct" ? "user" : "team"), r.unread && r.id !== room ? el("b", "unread", String(r.unread)) : null);
           side.appendChild(a);
         });
         var make = el("details", "chmake"); make.open = !!open;

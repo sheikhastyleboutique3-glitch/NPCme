@@ -925,3 +925,9 @@ button{font-family:var(--font-b)}
 html:not(.rtl) .chback .ic,html.rtl .icb.send .ic{transform:scaleX(-1)}
 .userbtn{position:relative}.ubadge{position:absolute;top:-6px;inset-inline-end:-6px;min-width:18px;padding:0 5px;border-radius:99px;background:#ff4f8b;color:#fff;font:700 11px/18px var(--font-b);text-align:center}
 .btn.step{width:100%;margin-top:8px;justify-content:flex-start}.btn.step.ok{opacity:.55;text-decoration:line-through}
+
+/* talent badges and people */
+.tbadges{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.tbadge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;border:1px solid hsl(var(--bh,200) 80% 60% / .55);background:hsl(var(--bh,200) 80% 50% / .12);color:hsl(var(--bh,200) 90% 80%);font-size:13px}.tbadge .ic{width:15px;height:15px;margin:0}
+button.tbadge{cursor:pointer;opacity:.5;min-height:38px}button.tbadge.on{opacity:1;box-shadow:0 0 0 2px hsl(var(--bh,200) 80% 60%)}
+.b-designer{--bh:300}.b-developer{--bh:150}.b-coder{--bh:120}.b-donor{--bh:345}.b-supporter{--bh:20}.b-music{--bh:265}.b-artist{--bh:320}.b-animator{--bh:185}.b-video{--bh:0}.b-writer{--bh:45}.b-translator{--bh:210}.b-marketer{--bh:35}.b-idea{--bh:55}.b-gamer{--bh:100}.b-tester{--bh:170}.b-builder{--bh:225}.b-teacher{--bh:75}.b-photographer{--bh:240}.b-voice{--bh:285}
+.person{display:flex;flex-direction:column;gap:6px}.person .face{width:56px;height:56px}.person p{margin:0;overflow-wrap:anywhere}

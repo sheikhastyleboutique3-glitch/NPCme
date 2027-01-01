@@ -58,6 +58,9 @@ Paste all of [`supabase/upgrade-3.sql`](../supabase/upgrade-3.sql) into the SQL 
 ## Upload limit, badge and first steps (run once)
 Run [`supabase/upgrade-4.sql`](../supabase/upgrade-4.sql) after upgrade-3.
 
+## Talent badges and friends (run once)
+Run [`supabase/upgrade-5.sql`](../supabase/upgrade-5.sql) after upgrade-4.
+
 ## Telegram announcements
 1. In Telegram, message **@BotFather**, send `/newbot` and follow the steps. Keep the token private.
 2. Create a channel or group and add the bot as an admin that can post.

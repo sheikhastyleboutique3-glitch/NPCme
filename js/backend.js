@@ -199,6 +199,11 @@
           throw new Error(/check constraint/i.test(m) ? "invalid" : "server");
         });
       },
+      /* private chat attachments (bucket "chat") */
+      uid: function () { return must(); },
+      upload: function (path, file, type) { return sb().then(function (c) { return c.storage.from("chat").upload(path, file, { contentType: type, upsert: false }); }).then(function (r) { if (r.error) throw new Error(/size|large/i.test(r.error.message) ? "filesize" : "server"); }); },
+      fileUrl: function (path) { return sb().then(function (c) { return c.storage.from("chat").createSignedUrl(path, 3600); }).then(function (r) { if (r.error) throw new Error("notfound"); return r.data.signedUrl; }); },
+      removeFiles: function (paths) { return sb().then(function (c) { return c.storage.from("chat").remove(paths); }); },
       signOut: function () { return sb().then(function (c) { localStorage.removeItem("npcme_sync"); return c.auth.signOut(); }); },
       saveProfile: function (p) { return must().then(function (id) { return q(function (c) { return c.from("profiles").update({ handle: p.handle, bio: p.bio, skills: p.skills }).eq("id", id); }); }); },
       projects: function () {
@@ -278,7 +283,7 @@
             .then(function (r) { return { profile: r[0][0], projects: r[1], updates: r[2], comments: r[3], offers: r[4], wall: r[5], follows: r[6], save: r[7][0], scores: r[8] }; });
         });
       },
-      deleteAccount: function () { return must().then(function () { return q(function (c) { return c.rpc("delete_my_account"); }); }).then(function () { return sb(); }).then(function (c) { localStorage.removeItem("npcme_sync"); return c.auth.signOut({ scope: "local" }); }); }
+      deleteAccount: function () { return must().then(function () { return api.rpc("my_files").then(function (f) { return f && f.length ? api.removeFiles(f) : null; }).catch(function () {}); }).then(function () { return q(function (c) { return c.rpc("delete_my_account"); }); }).then(function () { return sb(); }).then(function (c) { localStorage.removeItem("npcme_sync"); return c.auth.signOut({ scope: "local" }); }); }
     };
     return api;
   }

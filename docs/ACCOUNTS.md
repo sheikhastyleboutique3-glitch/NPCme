@@ -50,6 +50,11 @@ Paste all of [`supabase/upgrade-1.sql`](../supabase/upgrade-1.sql) into the SQL 
 Then run [`supabase/upgrade-2.sql`](../supabase/upgrade-2.sql) the same way to allow pictures on challenge entries.
 Open a challenge from the Weekly Challenge page while signed in as admin.
 
+## Members Chat (run once)
+Paste all of [`supabase/upgrade-3.sql`](../supabase/upgrade-3.sql) into the SQL Editor and press **Run**. It also creates a private storage space for attachments (10 MB per file).
+- Voice and video calls open on https://meet.jit.si. The person who starts a call has to sign in there.
+- Check reports in the Admin panel often. Free Supabase storage is limited, so watch usage under **Storage**.
+
 ## Telegram announcements
 1. In Telegram, message **@BotFather**, send `/newbot` and follow the steps. Keep the token private.
 2. Create a channel or group and add the bot as an admin that can post.

@@ -96,7 +96,7 @@
     add(info, el("div", "tag", t("cm.c." + p.cat) + " · #" + p.id + " · @" + p.handle + " · " + t("st." + stage(p))), el("h2", "", p.title), el("p", "proj-what", p.summary));
     if (p.need) add(info, el("p", "proj-help", t("cm.needs") + ": " + p.need));
     if (p.status !== "approved") add(info, el("span", "pill active", t("nt." + p.status)));
-    var row = el("div", "row"); add(row, p.mine ? null : followBtn(p), p.status === "approved" ? NP.shareBtn(p.title + " · NPCme", "projects.html#p=" + p.id) : null, el("span", "tag", p.followers + " " + t("pb.followers")), p.mine || !me ? null : reportBtn("projects", p.id));
+    var row = el("div", "row"); add(row, p.mine ? null : followBtn(p), me && DB.rpc ? link(t("ch.projectChat"), "chat.html#p=" + p.id, "team", "pri") : null, p.status === "approved" ? NP.shareBtn(p.title + " · NPCme", "projects.html#p=" + p.id) : null, el("span", "tag", p.followers + " " + t("pb.followers")), p.mine || !me ? null : reportBtn("projects", p.id));
     var url = p.donate_url;
     if (url && /^https:\/\//.test(url)) { var host = new URL(url).hostname.replace(/^www\./, ""), a = link(t("pb.donate") + " " + host, url, "heart", "donate"); a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; a.addEventListener("click", function (e) { if (!confirm(t("pb.leave"))) e.preventDefault(); }); add(row, a); }
     add(root, add(head, face(p), add(info, row)));

@@ -95,6 +95,9 @@ Everyone is welcome. You do not need to know how to code. Contributions are **vo
 - [**Endless Story**](https://npcme.onrender.com/story.html): one line a day, chosen by vote.
 - **Public profiles, project crews and project pictures**, plus a daily Telegram post.
 
+## Members Chat
+A lobby, private or open groups and a room for each project, with NPC emojis, reactions, photos, files, voice messages, and voice or video calls (through meet.jit.si). Run [`supabase/upgrade-3.sql`](supabase/upgrade-3.sql) to switch it on.
+
 ## Post your own project
 
 On the [Community Projects page](https://npcme.onrender.com/community.html) anyone can share a project, idea, talent, request for help or charity effort, for free. Others reply with skills and suggestions.

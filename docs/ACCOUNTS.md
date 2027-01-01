@@ -55,6 +55,9 @@ Paste all of [`supabase/upgrade-3.sql`](../supabase/upgrade-3.sql) into the SQL 
 - Voice and video calls open on https://meet.jit.si. The person who starts a call has to sign in there.
 - Check reports in the Admin panel often. Free Supabase storage is limited, so watch usage under **Storage**.
 
+## Upload limit, badge and first steps (run once)
+Run [`supabase/upgrade-4.sql`](../supabase/upgrade-4.sql) after upgrade-3.
+
 ## Telegram announcements
 1. In Telegram, message **@BotFather**, send `/newbot` and follow the steps. Keep the token private.
 2. Create a channel or group and add the bot as an admin that can post.

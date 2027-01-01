@@ -38,7 +38,7 @@ window.NPCME_WP = {
       "NPC Power Clash: a 2D fighting game with parody world leaders and rival meme animals. All are fictional parodies.",
       "Together features (with an account): the Living Crowd, a shared pixel canvas, a weekly challenge, a story written one line a day, member profiles and project crews. None of them carries money or prizes.",
       "Members Chat: a lobby, groups and project rooms with NPC emojis, attachments and voice messages. Voice and video calls open on meet.jit.si, an outside service. Chat is not end-to-end encrypted; moderators see reported messages.",
-      "Community Projects: a free public board, run on GitHub Issues, where anyone can post a project or idea and others can help. A maintainer approves each post before it appears.",
+      "Project Board: members post a project or idea, others follow it and offer help. A moderator approves each project before it appears.",
       "Support Wall: a public gallery of community ideas, designs, code, raids and donations, with a daily randomly featured contribution.",
       "NPC Cards: free digital trading cards. Each card is an access pass to its own games, add-ons and site powers, instead of a paid 'pro' plan. Cards earn XP from play and transform through 4 tiers with new art and animations. One Mythic card, The Awakened Child, can only be earned. Cards live in the visitor's browser, are not tokens or NFTs, and have no cash value.",
       "Hidden Messages: a sourced library of songs, films and TV played backwards. Every case is labelled deliberate, alleged, court or science, with its source and the witness record. The Reverse Lab (a Backmasker card power) lets visitors reverse their own audio and test claims themselves.",
@@ -46,7 +46,7 @@ window.NPCME_WP = {
     ] },
     { id: "contribution", h: "7. Contribution Model", p: [
       "Anyone can contribute: developers, designers, writers, translators, meme artists, moderators and supporters.",
-      "Projects and ideas can be posted on the Community Projects page. NPCme never holds or moves money. A donate button appears on a post only after a maintainer checks the link, and no NPCme donation wallet is published.",
+      "Projects and ideas can be posted on the Project Board. NPCme never holds or moves money. A donate button appears on a post only after a maintainer checks the link, and no NPCme donation wallet is published.",
       "Contributions are shown on the Support Wall with the contributor's handle and category. Votes on the wall show what the community values and may guide priorities, but they are non-binding.",
       "Any rewards for work are decided case by case by the community and the team, are not guaranteed, and must never be presented as an investment return."
     ] },
@@ -78,7 +78,7 @@ window.NPCME_WP = {
     ] },
     { id: "privacy", h: "13. Privacy", p: [
       "No cookies, no analytics, no third-party trackers on this website. Progress, votes and posts you create are stored in your own browser's local storage. Images you pick for the PFP or meme tools are processed on your device and are not uploaded.",
-      "Your browser does contact other services: Google Fonts and jsDelivr for fonts and code libraries, and the GitHub API when you open Community Projects. Those services, and the site host, can see your IP address. Anything you post on Community Projects goes through GitHub and is public.",
+      "Your browser does contact other services: Google Fonts and jsDelivr for fonts and code libraries, and meet.jit.si when you join a call. Those services, and the site host, can see your IP address. What you post on public pages is visible to everyone.",
       "Accounts are optional and in early testing. If you sign in, the service (hosted on Supabase) stores your email for sign-in (and, if you use Google or X, the basic profile they send), your profile, your posts and your saved game progress. Your handle and approved posts are public; your email is not shown. You can download or delete your data in My Panel.",
       "If a form endpoint is enabled later for Support Wall submissions, this section will say exactly what is sent."
     ] },
@@ -130,7 +130,7 @@ window.NPCME_WP = {
       "صراع القوة: لعبة قتال ثنائية الأبعاد بمحاكاة ساخرة لقادة عالم وحيوانات ميم منافسة. كلها شخصيات خيالية.",
       "ميزات جماعية (بحساب): الحشد الحي ولوحة رسم مشتركة وتحدٍّ أسبوعي وحكاية تُكتب سطرًا كل يوم وملفات للأعضاء وفِرق للمشاريع. لا أموال ولا جوائز في أي منها.",
       "دردشة الأعضاء: ردهة ومجموعات وغرف للمشاريع مع رموز NPC ومرفقات ورسائل صوتية. المكالمات الصوتية والمرئية تُفتح على meet.jit.si وهي خدمة خارجية. الدردشة غير مشفرة من طرف إلى طرف، ويرى المشرفون الرسائل المبلّغ عنها.",
-      "مشاريع المجتمع: لوحة علنية مجانية تعمل على GitHub Issues، ينشر فيها أي شخص مشروعًا أو فكرة ويساعده الآخرون. يوافق المشرف على كل منشور قبل ظهوره.",
+      "لوحة المشاريع: ينشر الأعضاء مشروعًا أو فكرة، ويتابعه الآخرون ويعرضون المساعدة. يوافق المشرف على كل مشروع قبل ظهوره.",
       "جدار الدعم: معرض علني لأفكار المجتمع وتصاميمه وبرمجته وحملاته وتبرعاته، مع مساهمة تُختار عشوائيًا كل يوم.",
       "بطاقات NPC: بطاقات تداول رقمية مجانية. كل بطاقة تصريح دخول إلى ألعابها وإضافاتها وقواها في الموقع، بدل اشتراك «برو» مدفوع. تكسب البطاقات خبرة من اللعب وتتحول عبر ٤ مستويات برسوم وحركات جديدة. وهناك بطاقة خرافية واحدة، «الطفل المستيقظ»، لا تُنال إلا بالجهد. تعيش البطاقات في متصفح الزائر، وليست عملات ولا NFT، ولا قيمة نقدية لها.",
       "الرسائل الخفية: مكتبة موثقة المصادر لأغانٍ وأفلام ومسلسلات تُشغّل بالعكس. كل حالة معلّمة: متعمدة أو مزعومة أو محكمة أو علم، مع مصدرها وسجل الشهود. ومختبر العكس (قوة بطاقة قارئ المعكوس) يتيح للزائر عكس ملفاته الصوتية واختبار الادعاءات بنفسه.",
@@ -138,7 +138,7 @@ window.NPCME_WP = {
     ] },
     { id: "contribution", h: "٧. نموذج المساهمة", p: [
       "يمكن لأي شخص المساهمة: مبرمجون ومصممون وكتّاب ومترجمون وفنانو ميمز ومشرفون وداعمون.",
-      "يمكن نشر المشاريع والأفكار في صفحة مشاريع المجتمع. لا يحتفظ NPCme بالأموال ولا ينقلها. لا يظهر زر التبرع على منشور إلا بعد أن يتحقق المشرف من الرابط، ولم تُنشر أي محفظة تبرعات لـ NPCme.",
+      "يمكن نشر المشاريع والأفكار في لوحة المشاريع. لا يحتفظ NPCme بالأموال ولا ينقلها. لا يظهر زر التبرع على منشور إلا بعد أن يتحقق المشرف من الرابط، ولم تُنشر أي محفظة تبرعات لـ NPCme.",
       "تظهر المساهمات على جدار الدعم مع معرّف صاحبها وفئتها. تُظهر الأصوات على الجدار ما يقدّره المجتمع وقد توجّه الأولويات، لكنها غير ملزمة.",
       "أي مكافآت على العمل يقررها المجتمع والفريق حالة بحالة، وهي غير مضمونة، ويجب ألا تُقدَّم أبدًا على أنها عائد استثماري."
     ] },
@@ -170,7 +170,7 @@ window.NPCME_WP = {
     ] },
     { id: "privacy", h: "١٣. الخصوصية", p: [
       "لا ملفات تعريف ارتباط ولا تحليلات ولا متتبعات من أطراف ثالثة في هذا الموقع. يُحفظ تقدمك وأصواتك والمنشورات التي تنشئها في التخزين المحلي لمتصفحك. الصور التي تختارها لأدوات الصورة الشخصية أو الميمز تُعالج على جهازك ولا تُرفع.",
-      "يتصل متصفحك بخدمات أخرى: Google Fonts وjsDelivr للخطوط ومكتبات الشيفرة، وواجهة GitHub عند فتح مشاريع المجتمع. تستطيع هذه الخدمات ومستضيف الموقع رؤية عنوان IP الخاص بك. كل ما تنشره في مشاريع المجتمع يمر عبر GitHub ويكون علنيًا.",
+      "يتصل متصفحك بخدمات أخرى: Google Fonts وjsDelivr للخطوط ومكتبات الشيفرة، وmeet.jit.si عند الانضمام إلى مكالمة. تستطيع هذه الخدمات ومستضيف الموقع رؤية عنوان IP الخاص بك. ما تنشره في الصفحات العامة يراه الجميع.",
       "الحسابات اختيارية وفي مرحلة اختبار أولي. إذا سجّلت الدخول تخزّن الخدمة (المستضافة على Supabase) بريدك لتسجيل الدخول (وبيانات الملف الأساسية التي ترسلها Google أو X إن استخدمتهما) وملفك ومنشوراتك وتقدمك المحفوظ. معرّفك ومنشوراتك المعتمدة علنية، وبريدك لا يُعرض. يمكنك تنزيل بياناتك أو حذفها من «لوحتي».",
       "إذا فُعّل لاحقًا مسار إرسال لمساهمات جدار الدعم فسيذكر هذا القسم بدقة ما يُرسل."
     ] },

@@ -8,9 +8,9 @@ await db.exec(`create role anon; create role authenticated; create schema auth;
   grant usage on schema auth, public to anon, authenticated; grant execute on function auth.uid() to anon, authenticated;
   alter default privileges in schema public grant all on tables to anon, authenticated;`);
 await db.exec(`create schema storage; create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
-  create table storage.objects (id bigint generated always as identity primary key, bucket_id text, name text);
+  create table storage.objects (id bigint generated always as identity primary key, bucket_id text, name text, created_at timestamptz not null default now());
   alter table storage.objects enable row level security; grant usage on schema storage to anon, authenticated; grant all on storage.objects to anon, authenticated;`);
-for (const f of ['setup.sql', 'upgrade-1.sql', 'upgrade-2.sql', 'upgrade-3.sql']) await db.exec(fs.readFileSync(new URL('../supabase/' + f, import.meta.url), 'utf8'));
+for (const f of ['setup.sql', 'upgrade-1.sql', 'upgrade-2.sql', 'upgrade-3.sql', 'upgrade-4.sql']) await db.exec(fs.readFileSync(new URL('../supabase/' + f, import.meta.url), 'utf8'));
 const A = '00000000-0000-0000-0000-00000000000a', B = '00000000-0000-0000-0000-00000000000b', M = '00000000-0000-0000-0000-0000000000ad';
 for (const id of [A, B, M]) await db.query('insert into auth.users values ($1,$2)', [id, id + '@x.test']);
 await db.query('insert into admins values ($1)', [M]);
@@ -105,5 +105,16 @@ await no('hidden project closes room', B, `select chat_poll(${pr},0)`, 'denied')
 await run(M, `insert into banned select id from profiles where id='${B}'`);
 await no('banned out', B, 'select chat_rooms()', 'banned');
 await no('banned cannot upload', B, `insert into storage.objects (bucket_id,name) values ('chat','${og}/${B}/z.png')`);
+await run(M, 'delete from banned');
+await ok('inbox counts', A, 'select inbox()', v => typeof Number(v.chat) === 'number' && v.steps.chat === true && v.steps.pixel === false && v.steps.name === false);
+await ok('visitor has no inbox', null, 'select inbox()', v => v === null);
+await no('cannot pose as admin', B, `update profiles set handle='NPCme_Admin' where id='${B}'`, 'not allowed');
+await ok('normal rename', B, `update profiles set handle='bob_builds' where id='${B}' returning handle`, v => v === 'bob_builds');
+await ok('name step done', B, 'select inbox()', v => v.steps.name === true);
+await ok('admin may use reserved name', M, `update profiles set handle='npcme_admin' where id='${M}' returning handle`, v => v === 'npcme_admin');
+for (let i = 0; i < 45; i++) { try { await run(M, `insert into storage.objects (bucket_id,name) values ('chat','${lobby}/${M}/q${i}.png')`); } catch (e) {} }
+await db.exec('reset role');
+const n = Number((await db.query(`select count(*) n from storage.objects where name like '%/${M}/q%'`)).rows[0].n);
+if (n === 40) pass++; else { fail++; console.log('FAIL upload quota', n); }
 await ok('delete account', A, 'select delete_my_account()');
 console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);

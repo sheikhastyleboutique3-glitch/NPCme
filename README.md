@@ -86,7 +86,7 @@ Everyone is welcome. You do not need to know how to code. Contributions are **vo
 - [**Project Board**](https://npcme.onrender.com/projects.html): start a project, post updates, set milestones, comment and offer help. Projects "wake up" as people join in.
 - **Admin panel:** approve projects and wall posts, handle reports, block members, add checked donation links.
 
-**Accounts are in early testing.** Sign-in emails only reach the project team until an email service is connected (see [docs/ACCOUNTS.md](docs/ACCOUNTS.md)). Until then, everyone else can post on the GitHub board below.
+**Accounts are in early testing.** Sign in with Google. Sign-in by email only reaches the project team until an email service is connected (see [docs/ACCOUNTS.md](docs/ACCOUNTS.md)).
 
 ## Do it together
 - **Living Crowd** on the home page: every member wakes one NPC, next to a live count of what the community has built.
@@ -100,17 +100,9 @@ A lobby, private or open groups and a room for each project, with NPC emojis, re
 
 ## Post your own project
 
-On the [Community Projects page](https://npcme.onrender.com/community.html) anyone can share a project, idea, talent, request for help or charity effort, for free. Others reply with skills and suggestions.
+Sign in on the [Project Board](https://npcme.onrender.com/projects.html) and share a project, idea, talent, request for help or charity effort, for free. A moderator approves it, then others can follow it and offer help.
 
-[**Post a project or idea**](https://github.com/sheikhastyleboutique3-glitch/NPCme/issues/new?template=project.yml) (needs a free GitHub account)
-
-NPCme never holds or moves money. A project may link to its own page on an established donation platform, and that button appears only after a maintainer checks it.
-
-### For the maintainer
-
-1. **Approve a post:** open the issue and add the label `approved`. It appears on the site within a few minutes.
-2. **Remove a post:** close the issue, or add the label `hidden`.
-3. **Allow a donate button:** check who is behind the page, then add `issueNumber: "https://..."` to `verifiedDonations` in `js/content-community.js`.
+NPCme never holds or moves money. The admin can add a link to an established donation page after checking it.
 
 ## What you can try today
 

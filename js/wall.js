@@ -101,10 +101,6 @@
       if (!LS.set("npcme_posts", mine)) { post.img = ""; LS.set("npcme_posts", mine); }
       renderWall(); renderDaily();
       msg.textContent = t("form.ok");
-      if (safeUrl(C.SUBMIT_ENDPOINT)) {
-        fetch(C.SUBMIT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ handle: handle, category: cat, text: text }) })
-          .then(function (r) { if (r.ok) msg.textContent = t("form.okSent"); }).catch(function () {});
-      }
       $("#wallForm").reset();
     };
     if (file && /^image\//.test(file.type) && file.size <= 4 * 1024 * 1024) shrink(file, finish); else finish("");

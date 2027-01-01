@@ -16,7 +16,7 @@
   function when(s) { return s ? new Date(s).toLocaleDateString(NP.lang === "ar" ? "ar-QA" : "en-GB", { day: "numeric", month: "short" }) : ""; }
   function banner() {
     if (DB.live) return null;
-    var d = el("div", "risk pvbanner", t("pn.preview")), a = el("a", "", " " + t("pn.publicBoard")); a.href = "community.html"; return add(d, a);
+    return el("div", "risk pvbanner", t("pn.preview"));
   }
 
   /* a project "wakes up" as people follow, help and finish milestones */
@@ -77,8 +77,14 @@
         out.textContent = ""; add(out, grid(shown, matchOnly ? "pb.noMatch" : "pb.empty"));
       }
       s.addEventListener("input", function () { query = s.value.trim().toLowerCase(); paint(); });
-      add(root, s, chips, out, el("p", "note", t("st.how_"))); paint();
+      add(root, s, chips, out, el("p", "note", t("st.how_")), charities()); paint();
     });
+  }
+  function charities() {
+    var C = window.NPCME_COMMUNITY; if (!C) return null;
+    var s = section(t("cm.charity")); s.id = "charity"; add(s, el("p", "note", t("cm.charityHow")));
+    var g = el("div", "row"); C.charities.forEach(function (c) { var a = link(c.name, c.url, "heart"); a.target = "_blank"; a.rel = "noopener noreferrer"; a.title = NP.pick(c); add(g, a); });
+    return add(s, g);
   }
   function btnChip(label, on, fn) { var b = el("button", "chip" + (on ? " on" : ""), label); b.type = "button"; b.setAttribute("aria-pressed", on); b.addEventListener("click", fn); return b; }
   function reportBtn(kind, id) { var b = el("button", "linkbtn", t("pb.report")); b.type = "button"; b.addEventListener("click", function () { DB.report(kind, id).then(function () { NP.toast(t("pb.reported")); }).catch(say); }); return b; }
@@ -172,6 +178,8 @@
       ["home", "mine", "follow", "notes", "games", "profile"].forEach(function (k) { add(tabs, btnChip(t("pn.t." + k) + (k === "notes" && unread ? " (" + unread + ")" : ""), tab === k, function () { tab = k; render(); })); });
       add(root, tabs);
       if (tab === "home") {
+        var start = el("div", "extras"); add(root, start); firstSteps(start);
+        add(root, add(el("div", "row"), link(t("nav.chat"), "chat.html", "team", "pri"), link(t("nav.canvas"), "canvas.html", "palette"), link(t("nav.challenge"), "challenge.html", "trophy"), link(t("nav.story"), "story.html", "scroll")));
         add(root, add(el("div", "stats"), stat(mine.length, t("pn.s.mine")), stat(following.length, t("pn.s.follow")), stat(fans, t("pn.s.fans")), stat(unread, t("pn.s.new"))));
         var owned = 0; try { owned = Object.keys(NP.cards.state().own).length; } catch (e) {}
         var got = { spark: mine.length > 0, watch: following.length >= 3, crowd: fans >= 5, build: mine.some(function (p) { return p.done > 0; }), cards: owned >= 5 };
@@ -191,6 +199,23 @@
       } else if (tab === "games") renderGames(top);
       else renderProfile();
     });
+  }
+  /* a short path for new members; hidden once everything is done */
+  function firstSteps(box) {
+    if (!DB.rpc) return;
+    DB.rpc("inbox").then(function (d) {
+      if (!d || !box.isConnected) return;
+      var steps = [["name", "account.html"], ["chat", "chat.html"], ["pixel", "canvas.html"], ["story", "story.html"], ["challenge", "challenge.html"], ["project", "projects.html"]];
+      var done = steps.filter(function (s) { return d.steps[s[0]]; }).length;
+      if (done === steps.length) return;
+      var s = section(t("fs.title") + " · " + done + "/" + steps.length); add(s, bar(done, steps.length));
+      steps.forEach(function (x) {
+        var a = link(t("fs." + x[0]), x[1], d.steps[x[0]] ? "check" : "arrow", "step" + (d.steps[x[0]] ? " ok" : ""));
+        if (x[0] === "name") a.addEventListener("click", function (e) { e.preventDefault(); tab = "profile"; render(); });
+        add(s, a);
+      });
+      add(box, s);
+    }).catch(function () {});
   }
   function renderGames(top) {
     var sv = section(t("pn.saveTitle")), out = el("div", "row");

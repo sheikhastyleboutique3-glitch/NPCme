@@ -17,6 +17,7 @@ window.NPCME_ROADMAP = [
       { s: "done", en: "Public GitHub repository and public hosting", ar: "مستودع علني على GitHub واستضافة عامة" },
       { s: "active", en: "Accounts, My Panel, Project Board and admin panel: switched on, now in testing", ar: "الحسابات ولوحتي ولوحة المشاريع والإدارة: مفعّلة وقيد الاختبار" },
       { s: "active", en: "Living Crowd, Together Canvas, Weekly Challenge, Endless Story, profiles and crews", ar: "الحشد الحي واللوحة المشتركة وتحدي الأسبوع والحكاية المستمرة والملفات والفِرق" },
+      { s: "active", en: "Members Chat: lobby, groups, project rooms, voice notes and calls", ar: "دردشة الأعضاء: ردهة ومجموعات وغرف مشاريع ورسائل صوتية ومكالمات" },
       { s: "active", en: "Fill official links, contract and tokenomics in the config file", ar: "تعبئة الروابط الرسمية والعقد والتوكنوميكس في ملف الإعداد" },
       { s: "planned", en: "Custom domain", ar: "نطاق خاص" },
       { s: "planned", en: "Announce the relationship with NPC (only after their agreement; date set then)", ar: "إعلان العلاقة مع NPC (بعد موافقتهم فقط؛ يُحدد الموعد حينها)" }
@@ -32,7 +33,7 @@ window.NPCME_ROADMAP = [
   { id: "p2", offset: [7, 30], title: { en: "Phase 2 · Wake the Crowd", ar: "المرحلة ٢ · إيقاظ الحشد" },
     goal: { en: "Turn visitors into participants.", ar: "تحويل الزوار إلى مشاركين." },
     items: [
-      { s: "planned", en: "Shared, moderated Support Wall (backend) so all visitors see the same posts", ar: "جدار دعم مشترك ومُراجَع (خلفية) ليرى كل الزوار المنشورات نفسها" },
+      { s: "done", en: "Shared, moderated Support Wall (backend) so all visitors see the same posts", ar: "جدار دعم مشترك ومُراجَع (خلفية) ليرى كل الزوار المنشورات نفسها" },
       { s: "planned", en: "Weekly Random Support featured on X", ar: "إبراز دعم الأسبوع العشوائي على إكس" },
       { s: "planned", en: "First community poll: what to build next", ar: "أول استطلاع مجتمعي: ماذا نبني تاليًا" },
       { s: "planned", en: "Meme and art contest #1", ar: "مسابقة ميمز وفن رقم ١" }
@@ -42,7 +43,7 @@ window.NPCME_ROADMAP = [
     items: [
       { s: "planned", en: "Choose a licence and list beginner-friendly tasks", ar: "اختيار ترخيص وإدراج مهام مناسبة للمبتدئين" },
       { s: "planned", en: "Task board with sizes and statuses", ar: "لوحة مهام بأحجام وحالات" },
-      { s: "planned", en: "Contributor recognition (non-transferable badges, hall of fame)", ar: "تقدير المساهمين (شارات غير قابلة للنقل وقاعة مشاهير)" },
+      { s: "done", en: "Contributor recognition (non-transferable badges, public profiles)", ar: "تقدير المساهمين (شارات غير قابلة للنقل وقاعة مشاهير)" },
       { s: "planned", en: "More glitches and levels for the Awakening game", ar: "المزيد من الأخطاء والمستويات للعبة الصحوة" },
       { s: "planned", en: "Card Season 2: new cards and games designed and voted by the community", ar: "الموسم ٢ للبطاقات: بطاقات وألعاب جديدة يصممها المجتمع ويصوّت عليها" },
       { s: "planned", en: "Hidden Messages: community-researched cases (each one needs a source)", ar: "الرسائل الخفية: حالات يبحثها المجتمع (كل حالة تحتاج مصدرًا)" }
@@ -52,7 +53,7 @@ window.NPCME_ROADMAP = [
     items: [
       { s: "done", en: "Installable mobile app (PWA) with offline mode, the daily Loop Breaker and your NPC cards", ar: "تطبيق جوال قابل للتثبيت (PWA) مع كاسر الحلقة اليومي وبطاقات NPC" },
       { s: "done", en: "Card backup code: move your collection to another device", ar: "رمز نسخ احتياطي للبطاقات: انقل مجموعتك إلى جهاز آخر" },
-      { s: "planned", en: "Telegram bot: daily glitch and streaks", ar: "بوت تيليجرام: خلل يومي وسلاسل أيام" },
+      { s: "active", en: "Telegram daily post: built, waiting for the bot to be created", ar: "منشور تيليجرام اليومي: جاهز بانتظار إنشاء البوت" },
       { s: "planned", en: "More languages (community translators)", ar: "لغات أكثر (مترجمو المجتمع)" },
       { s: "planned", en: "Joint events with the NPC community, if agreed", ar: "فعاليات مشتركة مع مجتمع NPC إن تم الاتفاق" }
     ] },

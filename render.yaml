@@ -71,7 +71,7 @@ services:
         destination: /awaken.html
       - type: redirect
         source: /community
-        destination: /community.html
+        destination: /projects.html
       - type: redirect
         source: /projects
         destination: /projects.html

@@ -11,7 +11,6 @@ window.NPCME_CONFIG = {
   GITHUB_URL: "https://github.com/sheikhastyleboutique3-glitch/NPCme",
   DONATION_ADDRESS: "[ADD COMMUNITY WALLET - only if you collect donations]",
 
-  // Launch day, format YYYY-MM-DD. Leave empty and the roadmap shows "Day +N" instead of dates.
   LAUNCH_DATE: "",
 
   // Relationship with NPC official. Change to "confirmed" ONLY after they agree.
@@ -34,8 +33,6 @@ window.NPCME_CONFIG = {
     liquidityLocked: "[TBA]"
   },
 
-  // Optional: form endpoint (e.g. Formspree) so Support Wall submissions reach you.
-  SUBMIT_ENDPOINT: "",
 
   // Accounts. Leave empty for preview mode. Both values are public by design (see docs/ACCOUNTS.md).
   // NEVER put the "service_role" / secret key here.

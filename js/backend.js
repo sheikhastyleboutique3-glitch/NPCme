@@ -159,7 +159,7 @@
     function ok(r) {
       if (!r.error) return r.data;
       var m = r.error.message || "";
-      throw new Error(/not allowed/i.test(m) ? "secret" : /too many/i.test(m) ? "rate" : r.error.code === "23505" ? "taken" : /row-level|permission/i.test(m) ? "denied" : /check constraint/i.test(m) ? "invalid" : "server");
+      throw new Error(/name is not allowed/i.test(m) ? "handle" : /not allowed/i.test(m) ? "secret" : /too many/i.test(m) ? "rate" : r.error.code === "23505" ? "taken" : /row-level|permission/i.test(m) ? "denied" : /check constraint/i.test(m) ? "invalid" : "server");
     }
     function q(fn) { return sb().then(fn).then(ok); }
     function uid() { return sb().then(function (c) { return c.auth.getSession(); }).then(function (r) { return r.data.session ? r.data.session.user.id : null; }); }
@@ -299,6 +299,17 @@
       busy = true; DB.sync().then(function (r) { busy = false; if (r === "restored" && reload) location.reload(); }).catch(function () { busy = false; });
     };
     auto(true);
+    var badge = function () {
+      var target = document.querySelector(".userbtn");
+      if (!target || document.visibilityState !== "visible" || !Object.keys(localStorage).some(function (k) { return /^sb-.*-auth-token$/.test(k); })) return;
+      DB.rpc("inbox").then(function (d) {
+        var n = d ? Number(d.chat) + Number(d.notes) : 0, b = target.querySelector(".ubadge");
+        if (!n) { if (b) b.remove(); return; }
+        if (!b) { b = document.createElement("b"); b.className = "ubadge"; target.appendChild(b); }
+        b.textContent = n > 99 ? "99+" : String(n);
+      }).catch(function () {});
+    };
+    setTimeout(badge, 1200); setInterval(badge, 45000);
     document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") auto(false); });
   }
 })();

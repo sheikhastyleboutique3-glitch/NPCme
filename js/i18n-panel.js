@@ -2,6 +2,7 @@
 (function () {
   var T = {
     "wall.subLive": ["Ideas, designs, code, raids and donations from the community. Sign in to post; a moderator approves each post before it appears.", "أفكار المجتمع وتصاميمه وبرمجته وحملاته وتبرعاته. سجّل الدخول لتنشر، ويوافق مشرف على كل منشور قبل ظهوره."],
+    "pn.with.google": ["Continue with Google", "المتابعة بحساب Google"], "pn.with.x": ["Continue with X", "المتابعة بحساب X"], "pn.or": ["or get a link by email", "أو احصل على رابط بالبريد"],
     "nav.panel": ["My Panel", "لوحتي"], "nav.board": ["Project Board", "لوحة المشاريع"], "nav.admin": ["Admin", "الإدارة"],
     "pn.preview": ["Preview mode: accounts are not switched on yet. Everything you do here stays in this browser and nobody else sees it.", "وضع المعاينة: الحسابات لم تُفعّل بعد. كل ما تفعله هنا يبقى في هذا المتصفح ولا يراه أحد."],
     "pn.publicBoard": ["Open the public board on GitHub", "افتح اللوحة العلنية على GitHub"],

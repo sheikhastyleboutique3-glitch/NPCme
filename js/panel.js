@@ -145,6 +145,13 @@
       go.disabled = true; DB.signIn(i.value.trim()).then(function () { NP.toast(t("pn.sent")); f.appendChild(el("p", "verdict full", t("pn.sent"))); }).catch(function (e2) { go.disabled = false; say(e2); });
     });
     add(root, f);
+    if (DB.providers) DB.providers().then(function (list) {
+      if (!f.isConnected || !list.length) return;
+      var box = el("div", "full oauth");
+      list.forEach(function (p) { add(box, btn(t("pn.with." + p), "user", function () { DB.signInWith(p).catch(say); }, "pri")); });
+      add(box, el("p", "note", t("pn.or")));
+      f.insertBefore(box, i);
+    });
   }
   function stat(n, label) { return add(el("div", "card stat"), el("b", "", String(n)), el("span", "", label)); }
   function renderPanel(mineTurn) {
@@ -244,4 +251,7 @@
   window.addEventListener("hashchange", function () { render().then(function () { window.scrollTo(0, 0); }); });
   NP.onLang(render);
   NP.init(); render();
+  /* a cancelled or failed Google / X sign-in comes back with the reason in the address */
+  var failed = /[?&#]error_description=([^&]*)/.exec(location.search + location.hash);
+  if (failed) NP.toast(decodeURIComponent(failed[1].replace(/\+/g, " ")).slice(0, 160));
 })();

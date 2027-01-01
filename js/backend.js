@@ -179,6 +179,15 @@
         });
       },
       signIn: function (email) { return q(function (c) { return c.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + location.pathname.replace(/[^/]*$/, "account.html") } }); }); },
+      providers: function () {
+        return fetch(URL_ + "/auth/v1/settings", { headers: { apikey: KEY } }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (s) {
+          var e = s.external || {}; return ["google", "x"].filter(function (p) { return e[p] === true; });
+        }).catch(function () { return []; });
+      },
+      signInWith: function (provider) {
+        if (provider !== "google" && provider !== "x") return fail("invalid");
+        return q(function (c) { return c.auth.signInWithOAuth({ provider: provider, options: { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, "account.html") } }); });
+      },
       signOut: function () { return sb().then(function (c) { localStorage.removeItem("npcme_sync"); return c.auth.signOut(); }); },
       saveProfile: function (p) { return must().then(function (id) { return q(function (c) { return c.from("profiles").update({ handle: p.handle, bio: p.bio, skills: p.skills }).eq("id", id); }); }); },
       projects: function () {

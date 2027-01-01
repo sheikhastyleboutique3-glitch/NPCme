@@ -852,6 +852,7 @@ html:not(.rtl) .hero h1{font-size:clamp(36px,6vw,82px)}
 .board{display:block;margin:18px 0}.board img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
 
 /* accounts: panel, project board, admin */
+.oauth{display:grid;gap:10px;text-align:center}.oauth .btn{justify-content:center}.oauth .note{margin:4px 0 0}
 .userbtn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line);color:var(--fg)}
 .userbtn .ic{margin:0;width:19px;height:19px}
 #app>*{margin-bottom:16px}

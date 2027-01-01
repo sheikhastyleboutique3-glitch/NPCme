@@ -86,7 +86,7 @@ Everyone is welcome. You do not need to know how to code. Contributions are **vo
 - [**Project Board**](https://npcme.onrender.com/projects.html): start a project, post updates, set milestones, comment and offer help. Projects "wake up" as people join in.
 - **Admin panel:** approve projects and wall posts, handle reports, block members, add checked donation links.
 
-**These are in preview mode today:** everything stays in your own browser. To switch on real accounts, follow [docs/ACCOUNTS.md](docs/ACCOUNTS.md). Until then, use the GitHub board below to post publicly.
+**Accounts are in early testing.** Sign-in emails only reach the project team until an email service is connected (see [docs/ACCOUNTS.md](docs/ACCOUNTS.md)). Until then, everyone else can post on the GitHub board below.
 
 ## Post your own project
 

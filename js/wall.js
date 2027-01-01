@@ -15,7 +15,7 @@
   var votes = LS.get("npcme_votes", {}); if (!votes || typeof votes !== "object") votes = {};
   var filter = "all";
   var DB = C.SUPABASE_URL && C.SUPABASE_ANON_KEY ? window.NPDB : null, shared = [];
-  if (DB && DB.live) { mine = []; SAMPLES = []; DB.wall().then(function (l) { shared = l.map(function (w) { return { id: "w" + w.id, handle: "@" + w.handle, cat: w.cat, text: w.body, votes: 0 }; }); renderAll(); }).catch(function () {}); }
+  if (DB && DB.live) { mine = []; SAMPLES = []; var sb = $("[data-i18n='wall.sub']"); if (sb) sb.setAttribute("data-i18n", "wall.subLive"); DB.wall().then(function (l) { shared = l.map(function (w) { return { id: "w" + w.id, handle: "@" + w.handle, cat: w.cat, text: w.body, votes: 0 }; }); renderAll(); }).catch(function () {}); }
   var HUES = { idea: 48, design: 300, dev: 160, donation: 20, raid: 0 };
   var CICON = { all: "sparkle", idea: "bolt", design: "pen", dev: "code", donation: "heart", raid: "shield" };
   /* Placeholder art for posts without a screenshot: gradient + grid + category icon (pure SVG). */

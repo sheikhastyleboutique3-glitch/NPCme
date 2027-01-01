@@ -77,7 +77,7 @@ window.NPCME_WP = {
     { id: "privacy", h: "13. Privacy", p: [
       "No cookies, no analytics, no third-party trackers on this website. Progress, votes and posts you create are stored in your own browser's local storage. Images you pick for the PFP or meme tools are processed on your device and are not uploaded.",
       "Your browser does contact other services: Google Fonts and jsDelivr for fonts and code libraries, and the GitHub API when you open Community Projects. Those services, and the site host, can see your IP address. Anything you post on Community Projects goes through GitHub and is public.",
-      "Accounts are optional and not yet switched on. When they are, the service (hosted on Supabase) stores your email for sign-in, your profile, your posts and your saved game progress. Your handle and approved posts are public; your email is not shown. You can download or delete your data in My Panel.",
+      "Accounts are optional and in early testing. If you sign in, the service (hosted on Supabase) stores your email for sign-in, your profile, your posts and your saved game progress. Your handle and approved posts are public; your email is not shown. You can download or delete your data in My Panel.",
       "If a form endpoint is enabled later for Support Wall submissions, this section will say exactly what is sent."
     ] },
     { id: "faq", h: "14. FAQ", p: [
@@ -167,7 +167,7 @@ window.NPCME_WP = {
     { id: "privacy", h: "١٣. الخصوصية", p: [
       "لا ملفات تعريف ارتباط ولا تحليلات ولا متتبعات من أطراف ثالثة في هذا الموقع. يُحفظ تقدمك وأصواتك والمنشورات التي تنشئها في التخزين المحلي لمتصفحك. الصور التي تختارها لأدوات الصورة الشخصية أو الميمز تُعالج على جهازك ولا تُرفع.",
       "يتصل متصفحك بخدمات أخرى: Google Fonts وjsDelivr للخطوط ومكتبات الشيفرة، وواجهة GitHub عند فتح مشاريع المجتمع. تستطيع هذه الخدمات ومستضيف الموقع رؤية عنوان IP الخاص بك. كل ما تنشره في مشاريع المجتمع يمر عبر GitHub ويكون علنيًا.",
-      "الحسابات اختيارية ولم تُفعّل بعد. عند تفعيلها تخزّن الخدمة (المستضافة على Supabase) بريدك لتسجيل الدخول وملفك ومنشوراتك وتقدمك المحفوظ. معرّفك ومنشوراتك المعتمدة علنية، وبريدك لا يُعرض. يمكنك تنزيل بياناتك أو حذفها من «لوحتي».",
+      "الحسابات اختيارية وفي مرحلة اختبار أولي. إذا سجّلت الدخول تخزّن الخدمة (المستضافة على Supabase) بريدك لتسجيل الدخول وملفك ومنشوراتك وتقدمك المحفوظ. معرّفك ومنشوراتك المعتمدة علنية، وبريدك لا يُعرض. يمكنك تنزيل بياناتك أو حذفها من «لوحتي».",
       "إذا فُعّل لاحقًا مسار إرسال لمساهمات جدار الدعم فسيذكر هذا القسم بدقة ما يُرسل."
     ] },
     { id: "faq", h: "١٤. أسئلة شائعة", p: [
